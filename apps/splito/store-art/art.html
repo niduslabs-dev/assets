@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Splito store art, final set</title>
+<link rel="stylesheet" href="fonts/fonts.css" />
+<style>
+  /* Splito's store art: the source of apps/splito/screenshots and the Play feature graphic.
+     Render with `npm run render:splito` (scripts/render-splito-store-art.mjs). Query: ?f=1…6 or fg, &p=play.
+     Store art may leave the app's design kit (splito/AGENTS.md › Design deviations); the screens stay real captures.
+     Authored on a 440-point-wide frame: App Store renders at 3x (1320 × 2868), Play at 2.4545x
+     (1080 × 1920), the feature graphic is 512 × 250 at 2x (1024 × 500). One grid for every frame:
+     margin 30, eyebrow at 72, display at 104, sub under it, device top at --dev-top, centred, 320 wide. */
+  :root {
+    --m: 30px; --dev-w: 320px; --dev-top: 372px;
+    --ink-green: #062A1D; --green: #19C98A;
+    --yellow: #FFD43B; --ink-yellow: #231B00;
+    --orange: #FF8752; --ink-orange: #3A1206;
+    --purple: #6B5CF0; --lilac: #C9C3FF; --ink-lilac: #1D1A45;
+    --night: #17142E; --brand: #6559B3;
+    --paper: #FFFDF6;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #000; overflow: hidden; }
+  .frame { position: relative; width: 440px; height: var(--h, 956px); overflow: hidden; font-family: Manrope, system-ui, sans-serif; }
+  .play { --h: 782.2222px; --dev-top: 352px; --dev-w: 296px; }
+  .eyebrow { position: absolute; left: var(--m); top: 72px; font-size: 24px; font-weight: 700; letter-spacing: -0.2px; opacity: .86; }
+  .display { position: absolute; left: calc(var(--m) - 6px); top: 102px; font-size: 104px; font-weight: 800; letter-spacing: -6px; line-height: 1; white-space: nowrap; }
+  .display .cur { font-size: 70px; vertical-align: 15px; margin-right: 2px; letter-spacing: 0; }
+  .display small { font-size: 44px; letter-spacing: -2px; vertical-align: 44px; margin-left: 4px; }
+  .display .word { font-size: 56px; letter-spacing: -2.4px; margin-left: 10px; }
+  .words { position: absolute; left: var(--m); right: var(--m); top: 104px; font-size: 56px; font-weight: 800; letter-spacing: -2.4px; line-height: 1; }
+  .sub { position: absolute; left: var(--m); top: 228px; width: 360px; font-size: 22px; font-weight: 600; line-height: 1.24; letter-spacing: -0.3px; }
+  .words + .sub { top: 236px; }
+  .mark { position: absolute; right: var(--m); top: 70px; width: 32px; height: 32px; }
+  .device { position: absolute; left: calc(50% - var(--dev-w) / 2); top: var(--dev-top); width: var(--dev-w); border-radius: 50px; background: #0E0E12; padding: 8px;
+    box-shadow: 0 0 0 1.5px rgba(255,255,255,.14) inset, 0 28px 56px rgba(0,0,0,.30), 0 6px 14px rgba(0,0,0,.18); }
+  .device img { display: block; width: 100%; border-radius: 43px; }
+  .play .device { border-radius: 40px; } .play .device img { border-radius: 33px; }
+
+  .f-green { background: var(--green); color: var(--ink-green); }
+  .f-yellow { background: var(--yellow); color: var(--ink-yellow); }
+  .f-orange { background: var(--orange); color: var(--ink-orange); }
+  .f-purple { background: var(--purple); color: #fff; }
+  .f-purple .eyebrow { opacity: 1; }
+  .f-lilac { background: var(--lilac); color: var(--ink-lilac); }
+  .f-night { background: radial-gradient(90% 60% at 50% 30%, #3A3180 0%, var(--night) 70%); color: #fff; }
+
+  /* C: chat bubbles in the display zone */
+  .bub { position: absolute; max-width: 320px; padding: 12px 19px; border-radius: 24px; font-size: 24px; font-weight: 700; line-height: 1.15; letter-spacing: -0.4px; box-shadow: 0 6px 0 rgba(90,70,0,.14); }
+  .them { left: var(--m); background: #fff; color: var(--ink-yellow); border-bottom-left-radius: 7px; }
+  .me { right: var(--m); background: var(--brand); color: #fff; border-bottom-right-radius: 7px; }
+  .who { position: absolute; left: calc(var(--m) + 6px); font-size: 14px; font-weight: 700; color: #4A3D00; }
+
+  /* B: torn strips, SVG */
+  .strip { position: absolute; filter: drop-shadow(0 14px 16px rgba(80,20,0,.30)) drop-shadow(0 2px 2px rgba(80,20,0,.18)); }
+  .pill { position: absolute; display: flex; align-items: center; gap: 7px; padding: 6px 13px 6px 6px; border-radius: 999px; font-size: 16px; font-weight: 800; white-space: nowrap; background: #fff; color: var(--ink-lilac); box-shadow: 0 8px 16px rgba(80,20,0,.25); }
+  .pill b { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; color: #fff; }
+
+  /* Feature graphic */
+  .fg { width: 512px; height: 250px; position: relative; overflow: hidden; background: var(--purple); color: #fff; font-family: Manrope, system-ui, sans-serif; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+const q = new URLSearchParams(location.search);
+const f = q.get("f") || "1";
+const play = q.get("p") === "play";
+const S = "captures/";
+/** Captures from one state: the reseeded local stack, 2026-11-22, with the Fisherman's Wharf bill added and Vikram settled. */
+const shot = (ios, and) => S + (play ? and : ios);
+const markSvg = (a, b) => `<svg class="mark" viewBox="0 0 100 100"><path d="M46 12 A34 34 0 0 0 46 80 Z" fill="${a}"/><path d="M54 20 A34 34 0 0 1 54 88 Z" fill="${b}"/></svg>`;
+const device = (src, extra = "") => `<div class="device" style="${extra}"><img src="${src}" alt=""></div>`;
+
+/** Frame 5: the settled card, lifted out of the capture at 1.5x its in-device size, over its own place. */
+function lift(src) {
+  const iosShot = !play;
+  const capW = iosShot ? 1206 : 1080, card = iosShot ? { x: 47, y: 830, w: 1107, h: 157 } : { x: 42, y: 703, w: 994, h: 135 };
+  const inDevice = ((play ? 296 : 320) - 16) / capW;
+  const k = inDevice * 1.5, w = card.w * k, h = card.h * k;
+  const top = (play ? 352 : 372) + 24 + 8 + card.y * inDevice - (h - card.h * inDevice) / 2;
+  return `<div style="position:absolute;left:${(440 - w) / 2}px;top:${top}px;width:${w}px;height:${h}px;border-radius:${18 * k * 3}px;overflow:hidden;background:url(${src}) ${-card.x * k}px ${-card.y * k}px / ${capW * k}px auto no-repeat #fff;box-shadow:0 18px 36px rgba(29,26,69,.28),0 3px 8px rgba(29,26,69,.14)"></div>`;
+}
+/** Seeded jagged edge, so every render tears the same way. */
+function rng(seed) { let s = seed; return () => ((s = (s * 16807) % 2147483647) / 2147483647); }
+function tornPath(w, h, seed) {
+  const r = rng(seed), top = [], bot = [];
+  for (let x = 0; x <= w; x += 6 + r() * 7) top.push([x, 2 + r() * 7]);
+  top.push([w, 3 + r() * 5]);
+  for (let x = w; x >= 0; x -= 5 + r() * 8) bot.push([x, h - 2 - r() * 8]);
+  bot.push([0, h - 4]);
+  return "M" + top.map((p) => p.join(" ")).join(" L") + " L" + bot.map((p) => p.join(" ")).join(" L") + " Z";
+}
+function strip({ x, y, rot, seed, who, colour, initial, rows, total, w = 176 }) {
+  const lh = 22, h = 52 + rows.length * lh + 46;
+  const d = tornPath(w, h, seed);
+  const id = "s" + seed;
+  const text = rows.map(([a, b], i) => `<text x="12" y="${44 + i * lh}">${a}</text><text x="${w - 12}" y="${44 + i * lh}" text-anchor="end">${b}</text>`).join("");
+  const ty = 44 + rows.length * lh + 6;
+  return `<div class="strip" style="left:${x}px;top:${y}px;transform:rotate(${rot}deg)">
+  <svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
+    <defs>
+      <filter id="n${id}" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="${seed}"/><feColorMatrix values="0 0 0 0 0.45  0 0 0 0 0.38  0 0 0 0 0.25  0 0 0 0.10 0"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+      <linearGradient id="g${id}" x1="0" x2="1"><stop offset="0" stop-color="#EFE8D8"/><stop offset=".12" stop-color="${"#FFFDF6"}"/><stop offset=".86" stop-color="#FFFDF6"/><stop offset="1" stop-color="#F1EBDD"/></linearGradient>
+      <clipPath id="c${id}"><path d="${d}"/></clipPath>
+    </defs>
+    <path d="${d}" fill="url(#g${id})"/>
+    <rect width="${w}" height="${h}" fill="#fff" filter="url(#n${id})" clip-path="url(#c${id})"/>
+    <path d="${d}" fill="none" stroke="#fff" stroke-width="1.6" opacity=".9" clip-path="url(#c${id})"/>
+    <g font-family="JetBrains Mono, monospace" font-size="11" fill="#2A2620">${text}
+      <line x1="12" x2="${w - 12}" y1="${ty}" y2="${ty}" stroke="#2A2620" stroke-width="1.2" stroke-dasharray="3 3" opacity=".55"/>
+      <text x="12" y="${ty + 22}" font-weight="700">SHARE</text><text x="${w - 12}" y="${ty + 22}" text-anchor="end" font-weight="700">${total}</text></g>
+  </svg>
+  <div class="pill" style="left:-2px;top:-20px"><b style="background:${colour}">${initial}</b>${who}</div></div>`;
+}
+
+const F = {
+  1: `<div class="frame f-green">${markSvg("#062A1D", "#fff")}
+      <div class="eyebrow">Overall, you're owed</div>
+      <div class="display"><span class="cur">₹</span>5,872<small>.76</small></div>
+      <div class="sub">See who owes what, across every trip, flat and dinner.</div>
+      ${device(shot("ios-friends.png", "and-friends.png"))}</div>`,
+  2: `<div class="frame f-yellow">${markSvg("#6559B3", "#fff")}
+      <div class="eyebrow">Goa Trip 2026</div>
+      <div class="who" style="top:116px">Rudy</div>
+      <div class="bub them" style="top:134px">who paid for dinner??</div>
+      <div class="who" style="top:196px">Krrish</div>
+      <div class="bub them" style="top:214px">wait how much do I owe</div>
+      <div class="bub me" style="top:286px">It's all in Splito.</div>
+      ${device(shot("ios-goa-dark.png", "and-goa-dark.png"), "top:calc(var(--dev-top) + 18px)")}</div>`,
+  3: `<div class="frame f-orange">${markSvg("#3A1206", "#fff")}
+      <div class="eyebrow">Scan a bill, split it</div>
+      <div class="words">By items.</div>
+      ${device(shot("ios-expense.png", "and-expense.png"))}
+      ${strip({ x: 8, y: 182, rot: -5, seed: 11, w: 140, who: "Rudy", colour: "#4E7FC4", initial: "R", rows: [["Prawns", "493.33"], ["Fish thali", "256.00"], ["Beer", "346.67"]], total: "₹1,096.00" })}
+      ${strip({ x: 292, y: 176, rot: 5, seed: 29, w: 140, who: "Krrish", colour: "#A35BB0", initial: "K", rows: [["Prawns", "493.33"], ["Fish thali", "256.00"], ["Beer", "346.67"]], total: "₹1,096.00" })}
+      ${strip({ x: 150, y: 232, rot: -1.5, seed: 7, w: 142, who: "You", colour: "#0E9E6B", initial: "J", rows: [["Prawns", "493.34"], ["Fish thali", "256.00"], ["Crab xacuti", "530.00"]], total: "₹1,279.34" })}
+    </div>`,
+  4: `<div class="frame f-purple">${markSvg("#fff", "#C9C3FF")}
+      <div class="eyebrow">Five friends, one trip</div>
+      <div class="display">4<span class="word">payments</span></div>
+      <div class="sub">settle the whole group. The fewest, worked out for you.</div>
+      ${device(shot("ios-plan-dark.png", "and-plan-dark.png"))}</div>`,
+  5: `<div class="frame f-lilac">${markSvg("#6559B3", "#fff")}
+      <div class="eyebrow">You and Vikram</div>
+      <div class="display"><span class="cur">₹</span>0</div>
+      <div class="sub">Record it when they pay you back.</div>
+      ${device(shot("ios-settled.png", "and-settled.png"), "top:calc(var(--dev-top) + 24px)")}
+      ${lift(shot("ios-settled.png", "and-settled.png"))}</div>`,
+  6: `<div class="frame f-night">${markSvg("#928AF5", "#fff")}
+      <div class="eyebrow">Activity</div>
+      <div class="words">Who did what.</div>
+      <div class="sub">Every change in one feed.</div>
+      ${device(shot("ios-activity-dark.png", "and-activity-dark.png"))}</div>`,
+  fg: `<div class="fg">
+      <img src="splito-wordmark.svg" style="position:absolute;left:40px;top:62px;height:42px" alt="">
+      <div style="position:absolute;left:42px;top:120px;width:280px;font-size:23px;font-weight:800;letter-spacing:-0.8px;line-height:1.08">Split bills with friends.</div>
+      <div style="position:absolute;left:42px;top:160px"><span style="background:#19C98A;color:#062A1D;border-radius:999px;padding:5px 11px;font-size:12.5px;font-weight:800">You're owed ₹5,872.76</span></div>
+      <div style="position:absolute;left:360px;top:20px;width:98px;transform:rotate(-5deg);border-radius:18px;background:#0E0E12;padding:3.5px;box-shadow:0 14px 24px rgba(0,0,0,.35)"><img src="${S}ios-friends.png" style="display:block;width:100%;border-radius:15px" alt=""></div>
+      <div style="position:absolute;left:318px;top:96px;transform:scale(.6);transform-origin:0 0">${strip({ x: 0, y: 0, rot: -6, seed: 7, w: 148, who: "You", colour: "#0E9E6B", initial: "J", rows: [["Prawns", "493.34"], ["Fish thali", "256.00"], ["Crab xacuti", "530.00"]], total: "₹1,279.34" })}</div>
+    </div>`,
+};
+document.getElementById("root").innerHTML = F[f];
+if (play) { document.querySelector(".frame")?.classList.add("play"); document.body.style.zoom = String(360 / 440); }
+</script>
+</body>
+</html>

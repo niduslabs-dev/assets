@@ -348,10 +348,9 @@ write('social/github-social-preview.png', png(socialCard(1280, 640), 1280));
 write('stores/google-play-header.png', opaquePng(banner(4096, 2304), 4096));
 write('stores/google-play-icon-512.png', opaquePng(icon(512, { ground: ink, colors: dark, share: 0.5 }), 512));
 
-// Splito: store artwork, drawn from the app icon's own shapes and the app's font.
+// Splito: the Play icon, drawn from the app icon's own shapes. The screenshots and the
+// feature graphic come from apps/splito/store-art (npm run render:splito).
 const splito = tokens.apps.splito;
-const jakartaExtraBold = font('PlusJakartaSans_800ExtraBold.ttf');
-const jakartaMedium = font('PlusJakartaSans_500Medium.ttf');
 
 /**
  * Splito's mark in the icon's 1024 box: two half-discs, white on the left and
@@ -371,87 +370,7 @@ function splitoIcon(side) {
   );
 }
 
-/** The 1024×500 feature graphic: mark, name and tagline, centred. */
-function splitoFeatureGraphic(width, height) {
-  const markSize = 210;
-  const nameSize = 112;
-  const taglineSize = 40;
-  const gap = 56;
-  const name = textPath(jakartaExtraBold, splito.name, 0, 0, nameSize, -0.02);
-  const tagline = textPath(jakartaMedium, splito.tagline, 0, 0, taglineSize, -0.01);
-  const textWidth = Math.max(name.width, tagline.width);
-  const left = (width - (markSize + gap + textWidth)) / 2;
-  const markTop = (height - markSize) / 2;
-  const textLeft = left + markSize + gap;
-  const capHeight = (jakartaExtraBold.tables.os2.sCapHeight / jakartaExtraBold.unitsPerEm) * nameSize;
-  const block = capHeight + 28 + taglineSize;
-  const nameBaseline = (height - block) / 2 + capHeight;
-  const taglineBaseline = nameBaseline + 28 + taglineSize;
-  const scale = markSize / 484;
-  return svgDoc(
-    width,
-    height,
-    `<g transform="translate(${left} ${markTop}) scale(${scale}) translate(-270 -270)">${splitoMark}</g>` +
-      `<path d="${textPath(jakartaExtraBold, splito.name, textLeft, nameBaseline, nameSize, -0.02).d}" fill="${splito.color.onPrimary}"/>` +
-      `<path d="${textPath(jakartaMedium, splito.tagline, textLeft, taglineBaseline, taglineSize, -0.01).d}" fill="${splito.color.brandLilac}"/>`,
-    splito.color.primary,
-  );
-}
-
 write('apps/splito/google-play-icon-512.png', opaquePng(splitoIcon(512), 512));
-write('apps/splito/google-play-feature-graphic.png', opaquePng(splitoFeatureGraphic(1024, 500), 1024));
-
-/** Splito's Play Store phone screenshots: captures from apps/splito/screenshots/raw, captioned. */
-const phoneShots = [
-  ['01-friends', 'Split bills, stay friends', 'See who owes whom at a glance'],
-  ['02-group', 'Every trip, sorted', 'One ledger for the whole group'],
-  ['03-add-expense', 'Add an expense like a sentence', 'Paid by you, split equally. Done.'],
-  ['04-settle-up', 'Settle up over UPI', 'Pay from any UPI app in a tap'],
-  ['05-activity', 'See what everyone added', 'Every expense and payment as it happens'],
-];
-
-/** One line of outlined text centred on `width`, shrunk until it fits `maxWidth`. */
-function centredLine(face, text, width, baseline, size, maxWidth, letterSpacing) {
-  const probe = textPath(face, text, 0, 0, size, letterSpacing);
-  const fitted = probe.width > maxWidth ? (size * maxWidth) / probe.width : size;
-  const line = textPath(face, text, 0, 0, fitted, letterSpacing);
-  return textPath(face, text, (width - line.width) / 2, baseline, fitted, letterSpacing).d;
-}
-
-/**
- * A 1080×1920 phone screenshot: caption and subline on Splito purple, then the
- * capture (1080×2400) scaled to fit below them with rounded corners.
- */
-function splitoPhoneShot(capture, title, subline) {
-  const width = 1080;
-  const height = 1920;
-  const margin = 72;
-  const titleBaseline = 196;
-  const sublineBaseline = 268;
-  const shotTop = 336;
-  const shotHeight = height - shotTop - margin;
-  const shotWidth = (shotHeight * 1080) / 2400;
-  const shotLeft = (width - shotWidth) / 2;
-  const radius = 44;
-  const data = readFileSync(join(root, 'apps/splito/screenshots/raw', capture)).toString('base64');
-  const box = `x="${shotLeft}" y="${shotTop}" width="${shotWidth}" height="${shotHeight}" rx="${radius}"`;
-  return svgDoc(
-    width,
-    height,
-    `<defs><clipPath id="shot"><rect ${box}/></clipPath>` +
-      `<filter id="shadow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="24"/></filter></defs>` +
-      `<rect ${box} fill="#1E1747" opacity="0.45" filter="url(#shadow)" transform="translate(0 16)"/>` +
-      `<path d="${centredLine(jakartaExtraBold, title, width, titleBaseline, 76, width - margin * 2, -0.02)}" fill="${splito.color.onPrimary}"/>` +
-      `<path d="${centredLine(jakartaMedium, subline, width, sublineBaseline, 38, width - margin * 2, -0.01)}" fill="${splito.color.brandLilac}"/>` +
-      `<image x="${shotLeft}" y="${shotTop}" width="${shotWidth}" height="${shotHeight}" clip-path="url(#shot)" href="data:image/png;base64,${data}"/>` +
-      `<rect ${box} fill="none" stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="3"/>`,
-    splito.color.primary,
-  );
-}
-
-for (const [name, title, subline] of phoneShots) {
-  write(`apps/splito/screenshots/${name}.png`, opaquePng(splitoPhoneShot(`${name}.png`, title, subline), 1080));
-}
 
 // Drop: the macOS app icon ("The Slot"), drawn on Apple's 1024 grid.
 

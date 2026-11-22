@@ -18,7 +18,8 @@ The studio's logo, icons and social images. *Nidus* is Latin for "nest": the mar
 | `web/` | `favicon.svg`, `favicon.ico` (16, 32, 48), `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png` | Websites and web app manifests. |
 | `social/` | `og-image.png` (1200×630), `github-social-preview.png` (1280×640) | Link previews and the GitHub social preview. |
 | `stores/` | `google-play-header.png` (4096×2304), `google-play-icon-512.png` | The Google Play developer page. 24-bit PNGs, since Play refuses transparency. |
-| `apps/splito/` | `google-play-icon-512.png`, `google-play-feature-graphic.png` (1024×500) | Splito's store listing: its icon redrawn from the app's shapes, and its name in Plus Jakarta Sans, the app's typeface. |
+| `apps/splito/` | `google-play-icon-512.png`, `google-play-feature-graphic.png` (1024×500), `screenshots/app-store/` (six at 1320×2868), `screenshots/play/` (six at 1080×1920) | Splito's store listing. The icon is redrawn from the app's shapes by `npm run build`. The screenshots and the feature graphic are rendered from `store-art/` by `npm run render:splito` (below). All 24-bit RGB, no alpha. |
+| `apps/splito/store-art/` | `art.html`, `captures/` (real iOS and Android captures), `fonts/` (Manrope, JetBrains Mono; OFL), `splito-wordmark.svg` | The source of Splito's store art. It may leave the app's design kit (Splito's `AGENTS.md` › Design deviations), but every screen in it is a real capture. |
 | `apps/drop/` | `icon.svg`, `icon-small.svg`, `Drop.iconset/` (every macOS size), `Drop.icns` | Drop's app icon, "The Slot": an app tile carrying the Nidus mark drops into a glowing moss slot, on Apple's 1024 grid. The small cut is used at 32 px and below. `Drop.icns` is packed from the iconset with `iconutil -c icns apps/drop/Drop.iconset -o apps/drop/Drop.icns` after `npm run build`. |
 | `apps/pane/` | `icon.svg`, `icon-32.svg`, `icon-16.svg`, `png/` (1024, 512, 256, 128), `Pane.iconset/`, `Pane.icns`, `AppIcon.appiconset/`, `favicon.svg`, `favicon-32.png` | Pane's app icon, "Phone behind glass": a phone with a moss screen behind a clear tilted pane of glass, the Nidus seed on the glass, on a paper tile on Apple's 1024 grid. Drawn in `scripts/pane-icon.mjs`. 32 px and 16 px have their own pixel-grid cuts (16 drops the seed). `npm run build` also packs `Pane.icns` (on a Mac). The favicon is the 32 px cut on a tile that fills the canvas. |
 | `apps/artifacts/` | `icon.svg`, `favicon-32.png` | artifacts.niduslabs.dev's favicon and project icon: the Artifacts mark in one file that follows `prefers-color-scheme`, plus a 32 px PNG fallback for browsers without SVG favicons: the mark on the solid ink favicon tile (as `web/favicon.*`), so it reads on light and dark tab bars. |
@@ -73,3 +74,15 @@ npm run build
 ```
 
 The build outlines text from the Manrope and Plus Jakarta Sans files in `scripts/fonts/` (both SIL Open Font License; see the `OFL-*.txt` files there) and renders the PNGs with resvg.
+
+### Splito's store art
+
+```sh
+npm run render:splito
+```
+
+`scripts/render-splito-store-art.mjs` renders `apps/splito/store-art/art.html` to `apps/splito/screenshots/app-store/` (01–06, 1320×2868), `apps/splito/screenshots/play/` (01–06, 1080×1920) and `apps/splito/google-play-feature-graphic.png` (1024×500), re-encoded as 24-bit RGB with `pngjs`. Run it by hand after changing the art or its captures; `npm run build` doesn't touch these files.
+
+- **Engine:** Helium, through the `agent-browser` CLI (it must be on `PATH`). The art is HTML and CSS (shadows, SVG paper filters, web fonts), which resvg can't draw. The script serves the folder on a free localhost port, renders in its own agent-browser session, then closes the session and the server. Never Playwright or headless Chrome.
+- **Preview:** serve `apps/splito/store-art/` (any static server) and open `art.html?f=1` to `?f=6`, or `?f=fg` for the feature graphic; add `&p=play` for the Play layout.
+- **Captures:** `captures/` holds the screens shown in the frames, all from one state of the local Splito stack, so the numbers agree across frames. Retaking one means retaking all from the same state, and checking frame 3's strips against the bill's breakdown.
