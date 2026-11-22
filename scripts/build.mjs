@@ -323,6 +323,16 @@ const tile = (side, { small = false, shapes } = {}) =>
 write('apps/artifacts/icon.svg', artifactsMarkAdaptive());
 write('apps/artifacts/favicon-32.png', png(tile(32, { shapes: artifactsShapes }), 32));
 
+// The installed web app (Add to Home Screen, install on the Mac): the mark on a full ink
+// square, as the studio's web icons; iOS and the OS round the corners. The maskable icon
+// keeps the mark inside the centre circle a mask may crop to.
+const artifactsAppIcon = (side, share) =>
+  png(icon(side, { ground: ink, colors: dark, share, shapes: artifactsShapes }), side);
+write('apps/artifacts/apple-touch-icon.png', artifactsAppIcon(180, 0.56));
+write('apps/artifacts/icon-192.png', artifactsAppIcon(192, 0.56));
+write('apps/artifacts/icon-512.png', artifactsAppIcon(512, 0.56));
+write('apps/artifacts/icon-maskable-512.png', artifactsAppIcon(512, 0.44));
+
 // Avatars (GitHub, npm, social profiles): ink square, mark inside the circle crop.
 const avatar = (side) => icon(side, { ground: ink, colors: dark, share: 0.5 });
 write('avatar/avatar.svg', avatar(1024));
