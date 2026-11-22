@@ -851,7 +851,6 @@ export const tokens = {
           "bezel": 10,
           "bodyRadius": 46,
           "screenRadius": 36,
-          "punchHole": 11,
           "buttonDepth": 3,
           "buttonDepthNear": 7,
           "buttonDepthPressed": 1,

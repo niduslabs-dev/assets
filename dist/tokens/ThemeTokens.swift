@@ -447,7 +447,6 @@ enum ThemeTokens {
                     static let bezel: CGFloat = 10
                     static let bodyRadius: CGFloat = 46
                     static let screenRadius: CGFloat = 36
-                    static let punchHole: CGFloat = 11
                     static let buttonDepth: CGFloat = 3
                     static let buttonDepthNear: CGFloat = 7
                     static let buttonDepthPressed: CGFloat = 1

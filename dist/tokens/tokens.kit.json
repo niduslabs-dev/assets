@@ -2096,10 +2096,6 @@
       "type": "dimension",
       "value": 36
     },
-    "app.pane.size.frame.punchHole": {
-      "type": "dimension",
-      "value": 11
-    },
     "app.pane.size.frame.buttonDepth": {
       "type": "dimension",
       "value": 3
