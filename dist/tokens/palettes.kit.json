@@ -189,6 +189,12 @@
           "lightContrast": "#FFFFFF",
           "darkContrast": "#0D0D0E"
         },
+        "switchTrackWhiteKnob": {
+          "light": "#685CB7",
+          "dark": "#716CAB",
+          "lightContrast": "#6356B0",
+          "darkContrast": "#7A75B5"
+        },
         "actionSecondary": {
           "light": "#F2F3F4",
           "dark": "rgba(38, 40, 41, 0.9)",
@@ -629,6 +635,27 @@
             "pass": true
           },
           {
+            "fg": "#FFFFFF",
+            "bg": "switchTrackWhiteKnob",
+            "min": 3,
+            "ratio": 5.52,
+            "pass": true
+          },
+          {
+            "fg": "switchTrackWhiteKnob",
+            "bg": "surfaceBaseSolid",
+            "min": 3,
+            "ratio": 5.42,
+            "pass": true
+          },
+          {
+            "fg": "switchTrackWhiteKnob",
+            "bg": "surfaceCard on surfaceBaseSolid",
+            "min": 3,
+            "ratio": 5.24,
+            "pass": true
+          },
+          {
             "fg": "toolbarIcon",
             "bg": "surfacePill",
             "min": 3,
@@ -910,6 +937,27 @@
             "bg": "actionPrimary",
             "min": 3,
             "ratio": 8.25,
+            "pass": true
+          },
+          {
+            "fg": "#FFFFFF",
+            "bg": "switchTrackWhiteKnob",
+            "min": 3,
+            "ratio": 4.73,
+            "pass": true
+          },
+          {
+            "fg": "switchTrackWhiteKnob",
+            "bg": "surfaceBaseSolid",
+            "min": 3,
+            "ratio": 4.1,
+            "pass": true
+          },
+          {
+            "fg": "switchTrackWhiteKnob",
+            "bg": "surfaceCard on surfaceBaseSolid",
+            "min": 3,
+            "ratio": 3.78,
             "pass": true
           },
           {
@@ -1197,6 +1245,27 @@
             "pass": true
           },
           {
+            "fg": "#FFFFFF",
+            "bg": "switchTrackWhiteKnob",
+            "min": 3,
+            "ratio": 6.01,
+            "pass": true
+          },
+          {
+            "fg": "switchTrackWhiteKnob",
+            "bg": "surfaceBaseSolid",
+            "min": 3,
+            "ratio": 5.91,
+            "pass": true
+          },
+          {
+            "fg": "switchTrackWhiteKnob",
+            "bg": "surfaceCard on surfaceBaseSolid",
+            "min": 3,
+            "ratio": 5.71,
+            "pass": true
+          },
+          {
             "fg": "toolbarIcon",
             "bg": "surfacePill",
             "min": 3,
@@ -1481,6 +1550,27 @@
             "pass": true
           },
           {
+            "fg": "#FFFFFF",
+            "bg": "switchTrackWhiteKnob",
+            "min": 3,
+            "ratio": 4.16,
+            "pass": true
+          },
+          {
+            "fg": "switchTrackWhiteKnob",
+            "bg": "surfaceBaseSolid",
+            "min": 3,
+            "ratio": 4.66,
+            "pass": true
+          },
+          {
+            "fg": "switchTrackWhiteKnob",
+            "bg": "surfaceCard on surfaceBaseSolid",
+            "min": 3,
+            "ratio": 4.3,
+            "pass": true
+          },
+          {
             "fg": "toolbarIcon",
             "bg": "surfacePill",
             "min": 3,
@@ -1695,6 +1785,12 @@
           "dark": "#0C0E0D",
           "lightContrast": "#FFFFFF",
           "darkContrast": "#0C0E0D"
+        },
+        "switchTrackWhiteKnob": {
+          "light": "#4C7747",
+          "dark": "#5F7C5B",
+          "lightContrast": "#477142",
+          "darkContrast": "#688664"
         },
         "actionSecondary": {
           "light": "#F2F3F2",
@@ -2136,6 +2232,27 @@
             "pass": true
           },
           {
+            "fg": "#FFFFFF",
+            "bg": "switchTrackWhiteKnob",
+            "min": 3,
+            "ratio": 5.2,
+            "pass": true
+          },
+          {
+            "fg": "switchTrackWhiteKnob",
+            "bg": "surfaceBaseSolid",
+            "min": 3,
+            "ratio": 5.2,
+            "pass": true
+          },
+          {
+            "fg": "switchTrackWhiteKnob",
+            "bg": "surfaceCard on surfaceBaseSolid",
+            "min": 3,
+            "ratio": 4.94,
+            "pass": true
+          },
+          {
             "fg": "toolbarIcon",
             "bg": "surfacePill",
             "min": 3,
@@ -2417,6 +2534,27 @@
             "bg": "actionPrimary",
             "min": 3,
             "ratio": 8.3,
+            "pass": true
+          },
+          {
+            "fg": "#FFFFFF",
+            "bg": "switchTrackWhiteKnob",
+            "min": 3,
+            "ratio": 4.64,
+            "pass": true
+          },
+          {
+            "fg": "switchTrackWhiteKnob",
+            "bg": "surfaceBaseSolid",
+            "min": 3,
+            "ratio": 4.16,
+            "pass": true
+          },
+          {
+            "fg": "switchTrackWhiteKnob",
+            "bg": "surfaceCard on surfaceBaseSolid",
+            "min": 3,
+            "ratio": 3.84,
             "pass": true
           },
           {
@@ -2704,6 +2842,27 @@
             "pass": true
           },
           {
+            "fg": "#FFFFFF",
+            "bg": "switchTrackWhiteKnob",
+            "min": 3,
+            "ratio": 5.66,
+            "pass": true
+          },
+          {
+            "fg": "switchTrackWhiteKnob",
+            "bg": "surfaceBaseSolid",
+            "min": 3,
+            "ratio": 5.66,
+            "pass": true
+          },
+          {
+            "fg": "switchTrackWhiteKnob",
+            "bg": "surfaceCard on surfaceBaseSolid",
+            "min": 3,
+            "ratio": 5.37,
+            "pass": true
+          },
+          {
             "fg": "toolbarIcon",
             "bg": "surfacePill",
             "min": 3,
@@ -2988,6 +3147,27 @@
             "pass": true
           },
           {
+            "fg": "#FFFFFF",
+            "bg": "switchTrackWhiteKnob",
+            "min": 3,
+            "ratio": 4.05,
+            "pass": true
+          },
+          {
+            "fg": "switchTrackWhiteKnob",
+            "bg": "surfaceBaseSolid",
+            "min": 3,
+            "ratio": 4.77,
+            "pass": true
+          },
+          {
+            "fg": "switchTrackWhiteKnob",
+            "bg": "surfaceCard on surfaceBaseSolid",
+            "min": 3,
+            "ratio": 4.4,
+            "pass": true
+          },
+          {
             "fg": "toolbarIcon",
             "bg": "surfacePill",
             "min": 3,
@@ -3199,6 +3379,12 @@
           "dark": "#0F0D0B",
           "lightContrast": "#FFFFFF",
           "darkContrast": "#0F0D0B"
+        },
+        "switchTrackWhiteKnob": {
+          "light": "#AC5327",
+          "dark": "#A06543",
+          "lightContrast": "#A64E20",
+          "darkContrast": "#AB6E4C"
         },
         "actionSecondary": {
           "light": "#F4F2F1",
@@ -3640,6 +3826,27 @@
             "pass": true
           },
           {
+            "fg": "#FFFFFF",
+            "bg": "switchTrackWhiteKnob",
+            "min": 3,
+            "ratio": 5.22,
+            "pass": true
+          },
+          {
+            "fg": "switchTrackWhiteKnob",
+            "bg": "surfaceBaseSolid",
+            "min": 3,
+            "ratio": 5.13,
+            "pass": true
+          },
+          {
+            "fg": "switchTrackWhiteKnob",
+            "bg": "surfaceCard on surfaceBaseSolid",
+            "min": 3,
+            "ratio": 4.96,
+            "pass": true
+          },
+          {
             "fg": "toolbarIcon",
             "bg": "surfacePill",
             "min": 3,
@@ -3921,6 +4128,27 @@
             "bg": "actionPrimary",
             "min": 3,
             "ratio": 8.25,
+            "pass": true
+          },
+          {
+            "fg": "#FFFFFF",
+            "bg": "switchTrackWhiteKnob",
+            "min": 3,
+            "ratio": 4.73,
+            "pass": true
+          },
+          {
+            "fg": "switchTrackWhiteKnob",
+            "bg": "surfaceBaseSolid",
+            "min": 3,
+            "ratio": 4.09,
+            "pass": true
+          },
+          {
+            "fg": "switchTrackWhiteKnob",
+            "bg": "surfaceCard on surfaceBaseSolid",
+            "min": 3,
+            "ratio": 3.8,
             "pass": true
           },
           {
@@ -4208,6 +4436,27 @@
             "pass": true
           },
           {
+            "fg": "#FFFFFF",
+            "bg": "switchTrackWhiteKnob",
+            "min": 3,
+            "ratio": 5.62,
+            "pass": true
+          },
+          {
+            "fg": "switchTrackWhiteKnob",
+            "bg": "surfaceBaseSolid",
+            "min": 3,
+            "ratio": 5.52,
+            "pass": true
+          },
+          {
+            "fg": "switchTrackWhiteKnob",
+            "bg": "surfaceCard on surfaceBaseSolid",
+            "min": 3,
+            "ratio": 5.35,
+            "pass": true
+          },
+          {
             "fg": "toolbarIcon",
             "bg": "surfacePill",
             "min": 3,
@@ -4492,6 +4741,27 @@
             "pass": true
           },
           {
+            "fg": "#FFFFFF",
+            "bg": "switchTrackWhiteKnob",
+            "min": 3,
+            "ratio": 4.14,
+            "pass": true
+          },
+          {
+            "fg": "switchTrackWhiteKnob",
+            "bg": "surfaceBaseSolid",
+            "min": 3,
+            "ratio": 4.67,
+            "pass": true
+          },
+          {
+            "fg": "switchTrackWhiteKnob",
+            "bg": "surfaceCard on surfaceBaseSolid",
+            "min": 3,
+            "ratio": 4.34,
+            "pass": true
+          },
+          {
             "fg": "toolbarIcon",
             "bg": "surfacePill",
             "min": 3,
@@ -4703,6 +4973,12 @@
           "dark": "#0C0D0F",
           "lightContrast": "#FFFFFF",
           "darkContrast": "#0C0D0F"
+        },
+        "switchTrackWhiteKnob": {
+          "light": "#1771AF",
+          "dark": "#4479A4",
+          "lightContrast": "#0D6CAA",
+          "darkContrast": "#4E82AE"
         },
         "actionSecondary": {
           "light": "#F2F3F4",
@@ -5144,6 +5420,27 @@
             "pass": true
           },
           {
+            "fg": "#FFFFFF",
+            "bg": "switchTrackWhiteKnob",
+            "min": 3,
+            "ratio": 5.22,
+            "pass": true
+          },
+          {
+            "fg": "switchTrackWhiteKnob",
+            "bg": "surfaceBaseSolid",
+            "min": 3,
+            "ratio": 5.22,
+            "pass": true
+          },
+          {
+            "fg": "switchTrackWhiteKnob",
+            "bg": "surfaceCard on surfaceBaseSolid",
+            "min": 3,
+            "ratio": 4.96,
+            "pass": true
+          },
+          {
             "fg": "toolbarIcon",
             "bg": "surfacePill",
             "min": 3,
@@ -5425,6 +5722,27 @@
             "bg": "actionPrimary",
             "min": 3,
             "ratio": 8.31,
+            "pass": true
+          },
+          {
+            "fg": "#FFFFFF",
+            "bg": "switchTrackWhiteKnob",
+            "min": 3,
+            "ratio": 4.64,
+            "pass": true
+          },
+          {
+            "fg": "switchTrackWhiteKnob",
+            "bg": "surfaceBaseSolid",
+            "min": 3,
+            "ratio": 4.18,
+            "pass": true
+          },
+          {
+            "fg": "switchTrackWhiteKnob",
+            "bg": "surfaceCard on surfaceBaseSolid",
+            "min": 3,
+            "ratio": 3.86,
             "pass": true
           },
           {
@@ -5712,6 +6030,27 @@
             "pass": true
           },
           {
+            "fg": "#FFFFFF",
+            "bg": "switchTrackWhiteKnob",
+            "min": 3,
+            "ratio": 5.61,
+            "pass": true
+          },
+          {
+            "fg": "switchTrackWhiteKnob",
+            "bg": "surfaceBaseSolid",
+            "min": 3,
+            "ratio": 5.61,
+            "pass": true
+          },
+          {
+            "fg": "switchTrackWhiteKnob",
+            "bg": "surfaceCard on surfaceBaseSolid",
+            "min": 3,
+            "ratio": 5.33,
+            "pass": true
+          },
+          {
             "fg": "toolbarIcon",
             "bg": "surfacePill",
             "min": 3,
@@ -5993,6 +6332,27 @@
             "bg": "actionPrimary",
             "min": 3,
             "ratio": 9,
+            "pass": true
+          },
+          {
+            "fg": "#FFFFFF",
+            "bg": "switchTrackWhiteKnob",
+            "min": 3,
+            "ratio": 4.09,
+            "pass": true
+          },
+          {
+            "fg": "switchTrackWhiteKnob",
+            "bg": "surfaceBaseSolid",
+            "min": 3,
+            "ratio": 4.74,
+            "pass": true
+          },
+          {
+            "fg": "switchTrackWhiteKnob",
+            "bg": "surfaceCard on surfaceBaseSolid",
+            "min": 3,
+            "ratio": 4.38,
             "pass": true
           },
           {

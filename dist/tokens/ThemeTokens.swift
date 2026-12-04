@@ -57,6 +57,8 @@ enum ThemeTokens {
             static let switchOff = ThemeColour(light: .init(0xD8D7DE), dark: .init(0x4A4952), lightContrast: .init(0xD8D7DE), darkContrast: .init(0x4A4952))
             /// An on switch's knob, on the solid (actionPrimary): white in light; in a palette with a glowing dark solid, the solid's own label colour (onAction) in dark, since white on a light fill is about 2.3:1. The off knob stays white on switchOff.
             static let switchKnob = ThemeColour(fixed: .init(0xFFFFFF))
+            /// An on switch's track where the platform draws the knob white and can't recolour it (SwiftUI's Toggle on iOS): the solid in light; in a palette with a glowing dark solid, the accent's step 8 in dark, so the white knob stands 3:1 off it. The shared moss solid already carries white, so here it is the solid.
+            static let switchTrackWhiteKnob = ThemeColour(light: .init(0x4F7A4A), dark: .init(0x4F7A4A), lightContrast: .init(0x3B5D38), darkContrast: .init(0x4F7A4A))
             /// Hovered or keyboard-highlighted menu row.
             static let highlight = ThemeColour(light: .init(0x4F7A4A, alpha: 0.1), dark: .init(0x8DBB82, alpha: 0.16), lightContrast: .init(0x4F7A4A, alpha: 0.2), darkContrast: .init(0x8DBB82, alpha: 0.3))
             /// The soft ring a select wears while its menu is open.

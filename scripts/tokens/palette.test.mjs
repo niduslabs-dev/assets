@@ -67,11 +67,11 @@ test("the dark solid is designed for dark, not the light one reused", () => {
   }
 });
 
-test('every palette passes the gate: 34 pairs in each look', () => {
+test('every palette passes the gate: 37 pairs in each look', () => {
   for (const [name, { roles }] of Object.entries(built)) {
     for (const mode of MODES) {
       const rows = gate(roles, mode);
-      assert.equal(rows.length, 34);
+      assert.equal(rows.length, 37);
       assert.deepEqual(rows.filter((row) => !row.pass), [], `${name} ${mode}`);
       for (const row of rows.filter((r) => r.min === 4.5)) assert.ok(row.lc > 0, `${name} ${mode} ${row.fg}: no APCA figure`);
     }
@@ -148,6 +148,18 @@ test("an on switch's knob stands 3:1 off the solid in every look: white in light
   // The knob the gate replaced: white on the glowing dark solid.
   const { roles } = built.drop;
   assert.ok(contrast(parse('#FFFFFF'), roles.actionPrimary.dark) < CONTROL_MIN, 'a white knob on the glow should fail');
+});
+
+test("a white knob's track stands 3:1 off its knob, the page and a card: the solid in light, accent step 8 in dark", () => {
+  for (const [name, { roles, scales }] of Object.entries(built)) {
+    for (const mode of MODES) {
+      const rows = gate(roles, mode).filter((r) => r.fg === 'switchTrackWhiteKnob' || r.bg === 'switchTrackWhiteKnob');
+      assert.equal(rows.length, 3, `${name} ${mode}`);
+      for (const row of rows) assert.ok(row.pass, `${name} ${mode}: ${row.fg} on ${row.bg} ${row.ratio.toFixed(2)}`);
+    }
+    assert.equal(css(roles.switchTrackWhiteKnob.light), css(roles.actionPrimary.light), `${name}: the solid in light`);
+    assert.equal(css(roles.switchTrackWhiteKnob.dark), css(scales.dark.accent[7]), `${name}: accent step 8 in dark`);
+  }
 });
 
 /** The off knob is drawn white in every app; on the off track it is the platform's look, measured here. */

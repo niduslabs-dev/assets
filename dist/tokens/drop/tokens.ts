@@ -149,6 +149,12 @@ export const tokens = {
         "lightContrast": "#FFFFFF",
         "darkContrast": "#0C0E0D"
       },
+      "switchTrackWhiteKnob": {
+        "light": "#4C7747",
+        "dark": "#5F7C5B",
+        "lightContrast": "#477142",
+        "darkContrast": "#688664"
+      },
       "highlight": {
         "light": "#E2EEE4",
         "dark": "#253328",

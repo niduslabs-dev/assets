@@ -199,6 +199,14 @@
       "darkContrast": "#FFFFFF",
       "description": "An on switch's knob, on the solid (actionPrimary): white in light; in a palette with a glowing dark solid, the solid's own label colour (onAction) in dark, since white on a light fill is about 2.3:1. The off knob stays white on switchOff."
     },
+    "color.role.switchTrackWhiteKnob": {
+      "type": "color",
+      "light": "#4F7A4A",
+      "dark": "#4F7A4A",
+      "lightContrast": "#3B5D38",
+      "darkContrast": "#4F7A4A",
+      "description": "An on switch's track where the platform draws the knob white and can't recolour it (SwiftUI's Toggle on iOS): the solid in light; in a palette with a glowing dark solid, the accent's step 8 in dark, so the white knob stands 3:1 off it. The shared moss solid already carries white, so here it is the solid."
+    },
     "color.role.highlight": {
       "type": "color",
       "light": "rgba(79, 122, 74, 0.1)",

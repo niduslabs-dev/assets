@@ -272,6 +272,10 @@ export const ROLE_MAP = {
   // The knob of an on switch sits on the solid, so it takes the solid's label colour: white in light, the near-black
   // ground in dark, where a white knob on the glowing solid was about 2.3:1. The off knob stays white on switchOff.
   switchKnob: { light: ['fixed', '#FFFFFF'], dark: ['onSolid'] },
+  // An on switch's track where the platform draws the knob white and won't recolour it (SwiftUI's Toggle on iOS):
+  // the solid in light, and in dark the accent's step 8, the deepest that still reads as the accent, since white on
+  // the glowing solid is about 2.3:1.
+  switchTrackWhiteKnob: { light: ['a', 9], dark: ['a', 8] },
   actionSecondary: { light: ['n', 3], dark: ['n', 4, 0.9], more: { dark: ['n', 4] } },
   surfaceBase: { light: ['n', 1], dark: ['n', 1, 0.86], more: { dark: ['n', 1] } },
   surfaceBaseSolid: { light: ['n', 1], dark: ['n', 1] },
@@ -444,16 +448,21 @@ export const TEXT_MIN = 4.5;
 export const CONTROL_MIN = 3;
 /** A surface that must read as apart from the one under it (a selected segment on its track), without text on it. */
 export const SEPARATION_MIN = 1.15;
+/** A gate foreground that is no role: the white knob a platform switch draws whatever the palette (SwiftUI's Toggle). */
+export const FIXED_WHITE = '#FFFFFF';
 /** APCA goals, reported beside the gate: body text and secondary text (Lc, absolute). */
 export const APCA_BODY = 75;
 export const APCA_SECONDARY = 60;
 
 /**
- * The contrast gate: 34 pairs, each measured on the surfaces it sits on, glass
+ * The contrast gate: 37 pairs, each measured on the surfaces it sits on, glass
  * over pure black and pure white with the worst figure kept. The solid must
  * also stand 3:1 off the page and a card (buttons, switches' on track), which
  * a deep dark solid failed. The selected segment must stand apart from its track
- * (SEPARATION_MIN). An on switch's knob must stand 3:1 off the solid it sits on. One row per pair,
+ * (SEPARATION_MIN). An on switch's knob must stand 3:1 off the solid it sits on,
+ * and a fixed white knob 3:1 off `switchTrackWhiteKnob`, which must also stand
+ * 3:1 off the opaque page and a card on it (it is an iOS control, never on
+ * glass; a mid-tone track can't clear glass over white too). One row per pair,
  * with the APCA Lc (worst ground, absolute) and its goal for text pairs.
  */
 export function gate(palette, mode) {
@@ -496,16 +505,20 @@ export function gate(palette, mode) {
     ['controlBoundary', 'surfaceBase', base, CONTROL_MIN],
     ['controlBoundary', 'surfaceRaised', raised, CONTROL_MIN],
     ['switchKnob', 'actionPrimary', [p('actionPrimary')], CONTROL_MIN],
+    [FIXED_WHITE, 'switchTrackWhiteKnob', [p('switchTrackWhiteKnob')], CONTROL_MIN],
+    ['switchTrackWhiteKnob', 'surfaceBaseSolid', solid, CONTROL_MIN],
+    ['switchTrackWhiteKnob', 'surfaceCard on surfaceBaseSolid', on('surfaceCard', solid), CONTROL_MIN],
     ['toolbarIcon', 'surfacePill', pill, CONTROL_MIN],
     ['toolbarIcon', 'surfaceBase', base, CONTROL_MIN],
     ['recording', 'surfacePill', pill, CONTROL_MIN],
     ['surfacePill', 'track', on('track', base), SEPARATION_MIN],
   ];
+  const colour = (name) => (name === FIXED_WHITE ? parse(FIXED_WHITE) : p(name));
   return pairs.map(([fg, bg, under, min]) => {
-    const ratio = Math.min(...under.map((g) => contrast(over(p(fg), g), g)));
+    const ratio = Math.min(...under.map((g) => contrast(over(colour(fg), g), g)));
     const row = { fg, bg, min, ratio, pass: ratio >= min };
     if (min === TEXT_MIN) {
-      row.lc = Math.min(...under.map((g) => Math.abs(apcaContrast(over(p(fg), g), g))));
+      row.lc = Math.min(...under.map((g) => Math.abs(apcaContrast(over(colour(fg), g), g))));
       row.lcGoal = fg === 'textPrimary' ? APCA_BODY : APCA_SECONDARY;
     }
     return row;

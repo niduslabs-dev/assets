@@ -262,6 +262,7 @@
   --color-role-focus-ring: #AC5327;
   --color-role-switch-off: #D8D2CD;
   --color-role-switch-knob: #FFFFFF;
+  --color-role-switch-track-white-knob: #AC5327;
   --color-role-highlight: #FBE6D9;
   --color-role-open-ring: #E9BDA2;
   --color-role-track: #EFECE9;
@@ -341,6 +342,7 @@
   --color-role-focus-ring: #F5B38F;
   --color-role-switch-off: #4C4642;
   --color-role-switch-knob: #0F0D0B;
+  --color-role-switch-track-white-knob: #A06543;
   --color-role-highlight: #3F2A19;
   --color-role-open-ring: #684122;
   --color-role-track: #2B2723;
@@ -400,6 +402,7 @@
   --color-role-control-boundary: #807974;
   --color-role-focus-ring: #A64E20;
   --color-role-switch-off: #D2CBC6;
+  --color-role-switch-track-white-knob: #A64E20;
   --color-role-highlight: #F8DBCA;
   --color-role-open-ring: #C5876C;
   --color-role-scrim: rgba(20, 15, 12, 0.2);
@@ -456,6 +459,7 @@
   --color-role-focus-ring: #FEBB97;
   --color-role-switch-off: #56504C;
   --color-role-switch-knob: #0F0D0B;
+  --color-role-switch-track-white-knob: #AB6E4C;
   --color-role-highlight: #4A301C;
   --color-role-open-ring: #AB6E4C;
   --color-role-track: #2B2723;
@@ -536,6 +540,7 @@
     --color-role-focus-ring: #F5B38F;
     --color-role-switch-off: #4C4642;
     --color-role-switch-knob: #0F0D0B;
+    --color-role-switch-track-white-knob: #A06543;
     --color-role-highlight: #3F2A19;
     --color-role-open-ring: #684122;
     --color-role-track: #2B2723;
@@ -597,6 +602,7 @@
     --color-role-control-boundary: #807974;
     --color-role-focus-ring: #A64E20;
     --color-role-switch-off: #D2CBC6;
+    --color-role-switch-track-white-knob: #A64E20;
     --color-role-highlight: #F8DBCA;
     --color-role-open-ring: #C5876C;
     --color-role-scrim: rgba(20, 15, 12, 0.2);
@@ -655,6 +661,7 @@
     --color-role-focus-ring: #FEBB97;
     --color-role-switch-off: #56504C;
     --color-role-switch-knob: #0F0D0B;
+    --color-role-switch-track-white-knob: #AB6E4C;
     --color-role-highlight: #4A301C;
     --color-role-open-ring: #AB6E4C;
     --color-role-track: #2B2723;
