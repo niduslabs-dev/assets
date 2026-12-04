@@ -143,6 +143,12 @@ export const tokens = {
         "lightContrast": "#CACDCB",
         "darkContrast": "#4F5250"
       },
+      "switchKnob": {
+        "light": "#FFFFFF",
+        "dark": "#0C0E0D",
+        "lightContrast": "#FFFFFF",
+        "darkContrast": "#0C0E0D"
+      },
       "highlight": {
         "light": "#E2EEE4",
         "dark": "#253328",

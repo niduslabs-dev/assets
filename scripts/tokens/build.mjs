@@ -21,7 +21,7 @@ import { swiftFile } from './emit-swift.mjs';
 import { typescriptFile } from './emit-ts.mjs';
 import { splitoFile } from './emit-splito.mjs';
 import { flatten, rgba, scopedGroups } from './model.mjs';
-import { MODES, STEPS, checkRoles, gate, generate, isPaletteInput, paletteInputs } from './palette.mjs';
+import { MODES, STEPS, appGate, checkRoles, gate, generate, isPaletteInput, paletteInputs } from './palette.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const outDir = join(root, 'dist', 'tokens');
@@ -59,6 +59,10 @@ for (const [name, input] of Object.entries(inputs)) {
     for (const row of gates[mode].filter((r) => !r.pass)) {
       fail(`contrast: ${name} ${mode}: ${row.fg} on ${row.bg} ${row.ratio.toFixed(2)}:1, needs ${row.min}:1`);
     }
+  }
+  const ownGate = appGate(palette, input.gate, all);
+  for (const row of ownGate.filter((r) => !r.pass)) {
+    fail(`contrast: ${name} ${row.mode}: ${row.fg} on ${row.bg} ${row.ratio.toFixed(2)}:1, needs ${row.min}:1 (${row.why})`);
   }
   for (const [path, role] of Object.entries(input.matches)) {
     const token = all.find((t) => t.path === path);

@@ -191,6 +191,14 @@
       "darkContrast": "#4A4952",
       "description": "An off switch's track."
     },
+    "color.role.switchKnob": {
+      "type": "color",
+      "light": "#FFFFFF",
+      "dark": "#FFFFFF",
+      "lightContrast": "#FFFFFF",
+      "darkContrast": "#FFFFFF",
+      "description": "An on switch's knob, on the solid (actionPrimary): white in light; in a palette with a glowing dark solid, the solid's own label colour (onAction) in dark, since white on a light fill is about 2.3:1. The off knob stays white on switchOff."
+    },
     "color.role.highlight": {
       "type": "color",
       "light": "rgba(79, 122, 74, 0.1)",

@@ -28,10 +28,10 @@
             "#DBE0FE",
             "#CED4F9",
             "#BDC4F3",
-            "#9A97D5",
-            "#6C60BB",
-            "#6156AD",
-            "#5B519F",
+            "#9995D3",
+            "#685CB7",
+            "#5E52A8",
+            "#594F9C",
             "#28244A"
           ],
           "neutral": [
@@ -88,9 +88,9 @@
             "#DBE0FE",
             "#C8CEF3",
             "#B5BCEA",
-            "#9490CE",
-            "#675BB6",
-            "#5D51A7",
+            "#928ECC",
+            "#6356B0",
+            "#584CA2",
             "#514794",
             "#1D183D"
           ],
@@ -154,30 +154,36 @@
           "darkContrast": "#C9CBCD"
         },
         "link": {
-          "light": "#5B519F",
+          "light": "#594F9C",
           "dark": "#BFBBFF",
           "lightContrast": "#514794",
           "darkContrast": "#C7C4FF"
         },
         "actionPrimary": {
-          "light": "#6C60BB",
+          "light": "#685CB7",
           "dark": "#A79EFB",
-          "lightContrast": "#675BB6",
+          "lightContrast": "#6356B0",
           "darkContrast": "#AEA7FF"
         },
         "actionPrimaryHover": {
-          "light": "#6156AD",
+          "light": "#5E52A8",
           "dark": "#B3ADFF",
-          "lightContrast": "#5D51A7",
+          "lightContrast": "#584CA2",
           "darkContrast": "#BAB5FF"
         },
         "actionPrimaryPressed": {
-          "light": "#574BA0",
+          "light": "#54479C",
           "dark": "#9B93EB",
-          "lightContrast": "#53469B",
+          "lightContrast": "#4E4196",
           "darkContrast": "#A29AF3"
         },
         "onAction": {
+          "light": "#FFFFFF",
+          "dark": "#0D0D0E",
+          "lightContrast": "#FFFFFF",
+          "darkContrast": "#0D0D0E"
+        },
+        "switchKnob": {
           "light": "#FFFFFF",
           "dark": "#0D0D0E",
           "lightContrast": "#FFFFFF",
@@ -232,9 +238,9 @@
           "darkContrast": "#86898B"
         },
         "focusRing": {
-          "light": "#6C60BB",
+          "light": "#685CB7",
           "dark": "#BFBBFF",
-          "lightContrast": "#675BB6",
+          "lightContrast": "#6356B0",
           "darkContrast": "#C7C4FF"
         },
         "switchOff": {
@@ -252,7 +258,7 @@
         "openRing": {
           "light": "#BDC4F3",
           "dark": "#3E3F92",
-          "lightContrast": "#9490CE",
+          "lightContrast": "#928ECC",
           "darkContrast": "#7A75B5"
         },
         "track": {
@@ -361,7 +367,7 @@
         },
         "success": {
           "hue": 157,
-          "dE": 21,
+          "dE": 20.9,
           "min": 10,
           "closest": "status.good and link, light"
         }
@@ -471,45 +477,45 @@
             "fg": "link",
             "bg": "surfaceBase",
             "min": 4.5,
-            "ratio": 6.61,
+            "ratio": 6.82,
             "pass": true,
-            "lc": 81,
+            "lc": 82,
             "lcGoal": 60
           },
           {
             "fg": "link",
             "bg": "surfaceCard",
             "min": 4.5,
-            "ratio": 6.38,
+            "ratio": 6.59,
             "pass": true,
-            "lc": 79,
+            "lc": 80,
             "lcGoal": 60
           },
           {
             "fg": "onAction",
             "bg": "actionPrimary",
             "min": 4.5,
-            "ratio": 5.21,
+            "ratio": 5.52,
             "pass": true,
-            "lc": 81,
+            "lc": 82,
             "lcGoal": 60
           },
           {
             "fg": "onAction",
             "bg": "actionPrimaryHover",
             "min": 4.5,
-            "ratio": 6.09,
+            "ratio": 6.46,
             "pass": true,
-            "lc": 85,
+            "lc": 86,
             "lcGoal": 60
           },
           {
             "fg": "onAction",
             "bg": "actionPrimaryPressed",
             "min": 4.5,
-            "ratio": 7.19,
+            "ratio": 7.61,
             "pass": true,
-            "lc": 89,
+            "lc": 91,
             "lcGoal": 60
           },
           {
@@ -577,28 +583,28 @@
             "fg": "actionPrimary",
             "bg": "surfaceBase",
             "min": 3,
-            "ratio": 5.12,
+            "ratio": 5.42,
             "pass": true
           },
           {
             "fg": "actionPrimary",
             "bg": "surfaceCard",
             "min": 3,
-            "ratio": 4.95,
+            "ratio": 5.24,
             "pass": true
           },
           {
             "fg": "focusRing",
             "bg": "surfaceBase",
             "min": 3,
-            "ratio": 5.12,
+            "ratio": 5.42,
             "pass": true
           },
           {
             "fg": "focusRing",
             "bg": "surfaceCard",
             "min": 3,
-            "ratio": 4.95,
+            "ratio": 5.24,
             "pass": true
           },
           {
@@ -613,6 +619,13 @@
             "bg": "surfaceRaised",
             "min": 3,
             "ratio": 3.38,
+            "pass": true
+          },
+          {
+            "fg": "switchKnob",
+            "bg": "actionPrimary",
+            "min": 3,
+            "ratio": 5.52,
             "pass": true
           },
           {
@@ -893,6 +906,13 @@
             "pass": true
           },
           {
+            "fg": "switchKnob",
+            "bg": "actionPrimary",
+            "min": 3,
+            "ratio": 8.25,
+            "pass": true
+          },
+          {
             "fg": "toolbarIcon",
             "bg": "surfacePill",
             "min": 3,
@@ -1043,27 +1063,27 @@
             "fg": "onAction",
             "bg": "actionPrimary",
             "min": 4.5,
-            "ratio": 5.6,
+            "ratio": 6.01,
             "pass": true,
-            "lc": 83,
+            "lc": 85,
             "lcGoal": 60
           },
           {
             "fg": "onAction",
             "bg": "actionPrimaryHover",
             "min": 4.5,
-            "ratio": 6.56,
+            "ratio": 7.06,
             "pass": true,
-            "lc": 87,
+            "lc": 89,
             "lcGoal": 60
           },
           {
             "fg": "onAction",
             "bg": "actionPrimaryPressed",
             "min": 4.5,
-            "ratio": 7.72,
+            "ratio": 8.33,
             "pass": true,
-            "lc": 91,
+            "lc": 93,
             "lcGoal": 60
           },
           {
@@ -1131,28 +1151,28 @@
             "fg": "actionPrimary",
             "bg": "surfaceBase",
             "min": 3,
-            "ratio": 5.5,
+            "ratio": 5.91,
             "pass": true
           },
           {
             "fg": "actionPrimary",
             "bg": "surfaceCard",
             "min": 3,
-            "ratio": 5.32,
+            "ratio": 5.71,
             "pass": true
           },
           {
             "fg": "focusRing",
             "bg": "surfaceBase",
             "min": 3,
-            "ratio": 5.5,
+            "ratio": 5.91,
             "pass": true
           },
           {
             "fg": "focusRing",
             "bg": "surfaceCard",
             "min": 3,
-            "ratio": 5.32,
+            "ratio": 5.71,
             "pass": true
           },
           {
@@ -1167,6 +1187,13 @@
             "bg": "surfaceRaised",
             "min": 3,
             "ratio": 3.87,
+            "pass": true
+          },
+          {
+            "fg": "switchKnob",
+            "bg": "actionPrimary",
+            "min": 3,
+            "ratio": 6.01,
             "pass": true
           },
           {
@@ -1447,6 +1474,13 @@
             "pass": true
           },
           {
+            "fg": "switchKnob",
+            "bg": "actionPrimary",
+            "min": 3,
+            "ratio": 9.03,
+            "pass": true
+          },
+          {
             "fg": "toolbarIcon",
             "bg": "surfacePill",
             "min": 3,
@@ -1651,6 +1685,12 @@
           "darkContrast": "#86B081"
         },
         "onAction": {
+          "light": "#FFFFFF",
+          "dark": "#0C0E0D",
+          "lightContrast": "#FFFFFF",
+          "darkContrast": "#0C0E0D"
+        },
+        "switchKnob": {
           "light": "#FFFFFF",
           "dark": "#0C0E0D",
           "lightContrast": "#FFFFFF",
@@ -2089,6 +2129,13 @@
             "pass": true
           },
           {
+            "fg": "switchKnob",
+            "bg": "actionPrimary",
+            "min": 3,
+            "ratio": 5.2,
+            "pass": true
+          },
+          {
             "fg": "toolbarIcon",
             "bg": "surfacePill",
             "min": 3,
@@ -2363,6 +2410,13 @@
             "bg": "surfaceRaised",
             "min": 3,
             "ratio": 4.1,
+            "pass": true
+          },
+          {
+            "fg": "switchKnob",
+            "bg": "actionPrimary",
+            "min": 3,
+            "ratio": 8.3,
             "pass": true
           },
           {
@@ -2643,6 +2697,13 @@
             "pass": true
           },
           {
+            "fg": "switchKnob",
+            "bg": "actionPrimary",
+            "min": 3,
+            "ratio": 5.66,
+            "pass": true
+          },
+          {
             "fg": "toolbarIcon",
             "bg": "surfacePill",
             "min": 3,
@@ -2920,6 +2981,13 @@
             "pass": true
           },
           {
+            "fg": "switchKnob",
+            "bg": "actionPrimary",
+            "min": 3,
+            "ratio": 9.01,
+            "pass": true
+          },
+          {
             "fg": "toolbarIcon",
             "bg": "surfacePill",
             "min": 3,
@@ -3121,6 +3189,12 @@
           "darkContrast": "#E49161"
         },
         "onAction": {
+          "light": "#FFFFFF",
+          "dark": "#0F0D0B",
+          "lightContrast": "#FFFFFF",
+          "darkContrast": "#0F0D0B"
+        },
+        "switchKnob": {
           "light": "#FFFFFF",
           "dark": "#0F0D0B",
           "lightContrast": "#FFFFFF",
@@ -3559,6 +3633,13 @@
             "pass": true
           },
           {
+            "fg": "switchKnob",
+            "bg": "actionPrimary",
+            "min": 3,
+            "ratio": 5.22,
+            "pass": true
+          },
+          {
             "fg": "toolbarIcon",
             "bg": "surfacePill",
             "min": 3,
@@ -3833,6 +3914,13 @@
             "bg": "surfaceRaised",
             "min": 3,
             "ratio": 4.1,
+            "pass": true
+          },
+          {
+            "fg": "switchKnob",
+            "bg": "actionPrimary",
+            "min": 3,
+            "ratio": 8.25,
             "pass": true
           },
           {
@@ -4113,6 +4201,13 @@
             "pass": true
           },
           {
+            "fg": "switchKnob",
+            "bg": "actionPrimary",
+            "min": 3,
+            "ratio": 5.62,
+            "pass": true
+          },
+          {
             "fg": "toolbarIcon",
             "bg": "surfacePill",
             "min": 3,
@@ -4390,6 +4485,13 @@
             "pass": true
           },
           {
+            "fg": "switchKnob",
+            "bg": "actionPrimary",
+            "min": 3,
+            "ratio": 9.05,
+            "pass": true
+          },
+          {
             "fg": "toolbarIcon",
             "bg": "surfacePill",
             "min": 3,
@@ -4591,6 +4693,12 @@
           "darkContrast": "#61ABE7"
         },
         "onAction": {
+          "light": "#FFFFFF",
+          "dark": "#0C0D0F",
+          "lightContrast": "#FFFFFF",
+          "darkContrast": "#0C0D0F"
+        },
+        "switchKnob": {
           "light": "#FFFFFF",
           "dark": "#0C0D0F",
           "lightContrast": "#FFFFFF",
@@ -5029,6 +5137,13 @@
             "pass": true
           },
           {
+            "fg": "switchKnob",
+            "bg": "actionPrimary",
+            "min": 3,
+            "ratio": 5.22,
+            "pass": true
+          },
+          {
             "fg": "toolbarIcon",
             "bg": "surfacePill",
             "min": 3,
@@ -5303,6 +5418,13 @@
             "bg": "surfaceRaised",
             "min": 3,
             "ratio": 4.1,
+            "pass": true
+          },
+          {
+            "fg": "switchKnob",
+            "bg": "actionPrimary",
+            "min": 3,
+            "ratio": 8.31,
             "pass": true
           },
           {
@@ -5583,6 +5705,13 @@
             "pass": true
           },
           {
+            "fg": "switchKnob",
+            "bg": "actionPrimary",
+            "min": 3,
+            "ratio": 5.61,
+            "pass": true
+          },
+          {
             "fg": "toolbarIcon",
             "bg": "surfacePill",
             "min": 3,
@@ -5857,6 +5986,13 @@
             "bg": "surfaceRaised",
             "min": 3,
             "ratio": 4.64,
+            "pass": true
+          },
+          {
+            "fg": "switchKnob",
+            "bg": "actionPrimary",
+            "min": 3,
+            "ratio": 9,
             "pass": true
           },
           {

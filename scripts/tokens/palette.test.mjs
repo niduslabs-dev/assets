@@ -4,8 +4,9 @@ import { join } from 'node:path';
 import { test } from 'node:test';
 
 import { apcaContrast } from './apca.mjs';
-import { css, deltaE, over, toOklch } from './colour.mjs';
-import { MODES, STEPS, gate, generate, isDark, paletteInputs } from './palette.mjs';
+import { contrast, css, deltaE, over, parse, toOklch } from './colour.mjs';
+import { flatten } from './model.mjs';
+import { CONTROL_MIN, MODES, STEPS, TEXT_MIN, appGate, gate, generate, isDark, paletteInputs } from './palette.mjs';
 
 const root = join(import.meta.dirname, '..', '..');
 const source = JSON.parse(readFileSync(join(root, 'tokens.json'), 'utf8'));
@@ -66,11 +67,11 @@ test("the dark solid is designed for dark, not the light one reused", () => {
   }
 });
 
-test('every palette passes the gate: 33 pairs in each look', () => {
+test('every palette passes the gate: 34 pairs in each look', () => {
   for (const [name, { roles }] of Object.entries(built)) {
     for (const mode of MODES) {
       const rows = gate(roles, mode);
-      assert.equal(rows.length, 33);
+      assert.equal(rows.length, 34);
       assert.deepEqual(rows.filter((row) => !row.pass), [], `${name} ${mode}`);
       for (const row of rows.filter((r) => r.min === 4.5)) assert.ok(row.lc > 0, `${name} ${mode} ${row.fg}: no APCA figure`);
     }
@@ -133,4 +134,69 @@ test('the selected segment stands apart from its track in every look', () => {
       assert.ok(row?.pass, `${name} ${mode}: pill on track ${row?.ratio.toFixed(2)}`);
     }
   }
+});
+
+test("an on switch's knob stands 3:1 off the solid in every look: white in light, the solid's label colour in dark", () => {
+  for (const [name, { roles }] of Object.entries(built)) {
+    for (const mode of MODES) {
+      const row = gate(roles, mode).find((r) => r.fg === 'switchKnob' && r.bg === 'actionPrimary');
+      assert.ok(row?.pass && row.min === CONTROL_MIN, `${name} ${mode}: knob on solid ${row?.ratio.toFixed(2)}`);
+      assert.equal(css(roles.switchKnob[mode]), css(roles.onAction[mode]), `${name} ${mode}: the knob is the solid's label colour`);
+    }
+    assert.equal(css(roles.switchKnob.light), '#FFFFFF', name);
+  }
+  // The knob the gate replaced: white on the glowing dark solid.
+  const { roles } = built.drop;
+  assert.ok(contrast(parse('#FFFFFF'), roles.actionPrimary.dark) < CONTROL_MIN, 'a white knob on the glow should fail');
+});
+
+/** The off knob is drawn white in every app; on the off track it is the platform's look, measured here. */
+const OFF_KNOB = parse('#FFFFFF');
+test('the off knob (white) stands 3:1 off switchOff in dark; light keeps the platform look, under 3:1', () => {
+  for (const [name, { roles }] of Object.entries(built)) {
+    for (const mode of MODES) {
+      const track = over(roles.switchOff[mode], roles.surfaceBaseSolid[mode]);
+      const ratio = contrast(OFF_KNOB, track);
+      if (isDark(mode)) assert.ok(ratio >= CONTROL_MIN, `${name} ${mode}: off knob ${ratio.toFixed(2)}`);
+      else assert.ok(ratio < CONTROL_MIN, `${name} ${mode}: light off knob is ${ratio.toFixed(2)}; drop this exception`);
+    }
+  }
+});
+
+const tokens = flatten(source);
+test("an app's own pairs pass in light and dark (Splito: chips, placeholder, chevron)", () => {
+  for (const [name, input] of apps) {
+    const rows = appGate(built[name].roles, input.gate, tokens);
+    assert.deepEqual(rows.filter((r) => !r.pass), [], name);
+  }
+  const splito = apps.find(([name]) => name === 'splito')[1];
+  assert.deepEqual(
+    splito.gate.map(({ fg, bg }) => `${fg} on ${bg}`),
+    ['actionPrimary on highlight', 'app.splito.color.placeholder on surfaceRaised', 'app.splito.color.textTertiary on track'],
+  );
+});
+
+test("Splito's own gate fails on the values it replaced", () => {
+  const splito = Object.fromEntries(apps).splito;
+  const old = { 'app.splito.color.placeholder': '#6C7279', 'app.splito.color.textTertiary': '#838990' };
+  const oldTokens = tokens.map((t) =>
+    t.path in old ? { ...t, modes: { ...t.modes, light: { colorSpace: 'srgb', components: [0, 2, 4].map((i) => Number.parseInt(old[t.path].slice(1 + i, 3 + i), 16) / 255) } } } : t,
+  );
+  const { roles } = generate({ ...splito, solidIsText: false });
+  const failing = appGate(roles, splito.gate, oldTokens).filter((r) => !r.pass).map((r) => `${r.mode} ${r.fg}`);
+  assert.deepEqual(failing, ['light actionPrimary', 'light app.splito.color.placeholder', 'light app.splito.color.textTertiary']);
+});
+
+test('a solid drawn as text on its tint is deepened to 4.5:1 in light, and only then', () => {
+  const splito = Object.fromEntries(apps).splito;
+  assert.equal(splito.solidIsText, true);
+  const plain = generate({ ...splito, solidIsText: false }).roles;
+  const asText = built.splito.roles;
+  for (const mode of ['light', 'lightContrast']) {
+    const ground = (roles) => over(roles.highlight[mode], roles.surfaceBaseSolid[mode]);
+    assert.ok(contrast(plain.actionPrimary[mode], ground(plain)) < TEXT_MIN, `${mode}: the plain solid should miss`);
+    assert.ok(contrast(asText.actionPrimary[mode], ground(asText)) >= TEXT_MIN, mode);
+  }
+  for (const mode of ['dark', 'darkContrast']) assert.equal(css(asText.actionPrimary[mode]), css(plain.actionPrimary[mode]), mode);
+  for (const [name, input] of apps.filter(([n]) => n !== 'splito')) assert.equal(input.solidIsText, false, name);
 });

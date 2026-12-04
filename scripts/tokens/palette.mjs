@@ -21,7 +21,8 @@
  * Settled with Jatin on 2026-12-04 (`studio/plans/app-palettes.md` and the
  * Identity › App palettes boards, in the workspace repo).
  */
-import { contrast, deltaE, fromOklch, luminance, over, parse, toOklch } from './colour.mjs';
+import { contrast, deltaE, fromOklch, hex, luminance, over, parse, toOklch } from './colour.mjs';
+import { rgba } from './model.mjs';
 import { apcaContrast } from './apca.mjs';
 
 export const PALETTE_EXTENSION = 'dev.niduslabs.palette';
@@ -94,6 +95,11 @@ const TARGET = {
 };
 /** The hover and pressed steps sit this far from the solid, in L. */
 const SOLID_STEP = 0.038;
+/**
+ * A solid also drawn as text on its tint (`solidIsText`) aims this far above 4.5:1, so rounding to 8-bit hex never
+ * drops it under.
+ */
+const SOLID_TEXT_MARGIN = 0.05;
 /** Text is never pure white: the lightest step stops here. */
 const TOP_L = 0.95;
 /** Light step 1 never goes above this, so a palette's ground is never quite white. */
@@ -129,7 +135,7 @@ function solve(hue, chroma, ground, target, { lighter, cap = 1, floor = 0, start
  * `accent`, `status` (the accent's curve, with more chroma in its text) or `neutral`; `solidText` is the colour the solid
  * carries, which sets how light the solid is.
  */
-export function scale({ kind, hue, chroma, mode, contrast: c, ground, solid, solidText, iconSolid = false, tintHue = hue, darkTint = 1, lightGround }) {
+export function scale({ kind, hue, chroma, mode, contrast: c, ground, solid, solidText, iconSolid = false, tintHue = hue, darkTint = 1, lightGround, solidOnStep }) {
   const dark = isDark(mode);
   const curve = kind === 'neutral' ? 'neutral' : 'accent';
   const profile = CHROMA[kind][dark ? 'dark' : 'light'];
@@ -176,8 +182,14 @@ export function scale({ kind, hue, chroma, mode, contrast: c, ground, solid, sol
       start: glow ? ground : TOP_L,
       cap: TOP_L,
     });
+    // An app that draws its solid as text on its own tint (`solidOnStep`, light only) deepens the solid until that
+    // text reads too. In dark the glowing solid already stands well off its dark tint.
+    const asText =
+      solidOnStep && !dark
+        ? solve(hue, chroma * profile[8], colourAt(solidOnStep - 1), TEXT_MIN + SOLID_TEXT_MARGIN, { lighter: false, start: solved, floor: 0 })
+        : solved;
     // Hover lightens in dark. A deep solid's hover nears its off-white text, so the hover is the solved step.
-    L9 = dark && !glow ? solved - SOLID_STEP : solved;
+    L9 = dark && !glow ? asText - SOLID_STEP : Math.min(solved, asText);
     L10 = dark ? L9 + SOLID_STEP : L9 - SOLID_STEP;
     // A deep dark solid can sit below the border steps at high contrast: the borders give way.
     if (dark) for (let i = 6; i >= 1; i -= 1) L[i] = Math.min(L[i], (i === 6 ? L9 : L[i + 1]) - SOLID_STEP / 2);
@@ -257,6 +269,9 @@ export const ROLE_MAP = {
   actionPrimaryHover: { light: ['a', 10], dark: ['a', 10] },
   actionPrimaryPressed: { light: ['a', 'pressed'], dark: ['a', 'pressed'] },
   onAction: { light: ['fixed', '#FFFFFF'], dark: ['onSolid'] },
+  // The knob of an on switch sits on the solid, so it takes the solid's label colour: white in light, the near-black
+  // ground in dark, where a white knob on the glowing solid was about 2.3:1. The off knob stays white on switchOff.
+  switchKnob: { light: ['fixed', '#FFFFFF'], dark: ['onSolid'] },
   actionSecondary: { light: ['n', 3], dark: ['n', 4, 0.9], more: { dark: ['n', 4] } },
   surfaceBase: { light: ['n', 1], dark: ['n', 1, 0.86], more: { dark: ['n', 1] } },
   surfaceBaseSolid: { light: ['n', 1], dark: ['n', 1] },
@@ -330,7 +345,10 @@ export function generate(inputs) {
     const nRgb = toRgb(n);
     const glow = isDark(mode) && inputs.darkSolid === 'glow';
     const solidText = !isDark(mode) ? parse('#FFFFFF') : glow ? nRgb[0] : nRgb[11];
-    const a = scale({ ...common, kind: 'accent', hue: isDark(mode) ? (inputs.accentHueDark ?? inputs.accentHue) : inputs.accentHue, chroma: inputs.accentChroma, solidText, tintHue: inputs.neutralHue, darkTint: inputs.darkTint ?? 1 });
+    // The tint the solid is drawn on as text is whatever step `highlight` takes in this look.
+    const [, highlightStep] = roleSpec('highlight', mode);
+    const solidOnStep = inputs.solidIsText ? highlightStep : undefined;
+    const a = scale({ ...common, kind: 'accent', hue: isDark(mode) ? (inputs.accentHueDark ?? inputs.accentHue) : inputs.accentHue, chroma: inputs.accentChroma, solidText, tintHue: inputs.neutralHue, darkTint: inputs.darkTint ?? 1, solidOnStep });
     const status = Object.fromEntries(
       Object.entries(STATUS).map(([name, { chroma, iconSolid }]) => [
         name,
@@ -431,11 +449,11 @@ export const APCA_BODY = 75;
 export const APCA_SECONDARY = 60;
 
 /**
- * The contrast gate: 33 pairs, each measured on the surfaces it sits on, glass
+ * The contrast gate: 34 pairs, each measured on the surfaces it sits on, glass
  * over pure black and pure white with the worst figure kept. The solid must
  * also stand 3:1 off the page and a card (buttons, switches' on track), which
  * a deep dark solid failed. The selected segment must stand apart from its track
- * (SEPARATION_MIN). One row per pair,
+ * (SEPARATION_MIN). An on switch's knob must stand 3:1 off the solid it sits on. One row per pair,
  * with the APCA Lc (worst ground, absolute) and its goal for text pairs.
  */
 export function gate(palette, mode) {
@@ -477,6 +495,7 @@ export function gate(palette, mode) {
     ['focusRing', 'surfaceCard', card, CONTROL_MIN],
     ['controlBoundary', 'surfaceBase', base, CONTROL_MIN],
     ['controlBoundary', 'surfaceRaised', raised, CONTROL_MIN],
+    ['switchKnob', 'actionPrimary', [p('actionPrimary')], CONTROL_MIN],
     ['toolbarIcon', 'surfacePill', pill, CONTROL_MIN],
     ['toolbarIcon', 'surfaceBase', base, CONTROL_MIN],
     ['recording', 'surfacePill', pill, CONTROL_MIN],
@@ -491,6 +510,34 @@ export function gate(palette, mode) {
     }
     return row;
   });
+}
+
+/** The looks an app's own pairs are measured in: the hand-set colours they may name carry light and dark only. */
+export const APP_GATE_MODES = ['light', 'dark'];
+
+/**
+ * An app's own pairs (`gate` in its palette's extension), beside the shared gate: `{ fg, bg, min, why }`, each side
+ * a role or a token path whose colour has a value per look (`tokens`, flattened). The background is laid over the
+ * opaque page (`surfaceBaseSolid`) when it is translucent, as the app draws it. Colours are rounded to 8-bit hex
+ * first, as the app's file writes them. One row per pair and look.
+ */
+export function appGate(palette, pairs, tokens) {
+  const drawn = (c) => ({ ...parse(hex(c)), a: c.a ?? 1 });
+  const colourOf = (name, mode) => {
+    if (name in palette) return drawn(palette[name][mode]);
+    const token = tokens.find((t) => t.path === name);
+    if (!token) throw new Error(`palette gate: no role or token ${name}`);
+    const { hex: value, alpha } = rgba(token.modes?.[mode] ?? token.value);
+    return { ...parse(value), a: alpha };
+  };
+  return APP_GATE_MODES.flatMap((mode) =>
+    pairs.map(({ fg, bg, min, why }) => {
+      const page = drawn(palette.surfaceBaseSolid[mode]);
+      const ground = over(colourOf(bg, mode), page);
+      const ratio = contrast(over(colourOf(fg, mode), ground), ground);
+      return { mode, fg, bg, min, why, ratio, pass: ratio >= min };
+    }),
+  );
 }
 
 const NUMBER_INPUTS = ['accentHue', 'accentChroma', 'neutralHue', 'neutralTint', 'contrast', 'darkGround'];
@@ -522,6 +569,8 @@ export function paletteInputs(source) {
       darkSolid,
       ...Object.fromEntries(OPTIONAL_INPUTS.filter((key) => typeof p[key]?.$value === 'number').map((key) => [key, p[key].$value])),
       statusHues: ext.statusHues ?? {},
+      solidIsText: ext.solidIsText === true,
+      gate: ext.gate ?? [],
       outputs: ext.outputs ?? [],
       overrides: ext.overrides ?? [],
       matches: ext.matches ?? {},
