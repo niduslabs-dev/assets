@@ -28,33 +28,42 @@ function splitoShadow(value) {
     .join(', ');
 }
 
-function palette(tokens, mode) {
-  const entries = tokens
+/** A generated colour (`{r, g, b, a}`, 0 to 1) as a token-file value. */
+const generatedValue = ({ r, g, b, a }) => ({ colorSpace: 'srgb', components: [r, g, b], alpha: a });
+
+function palette(tokens, mode, generated, roleKeys) {
+  const fromRoles = Object.entries(roleKeys).map(
+    ([name, role]) => `  ${name}: ${JSON.stringify(splitoColour(generatedValue(generated[role][mode])))},`,
+  );
+  const handSet = tokens
     .filter((token) => token.path.startsWith(`${PREFIX}color.`) || token.path.startsWith(`${PREFIX}shadow.`))
+    .filter((token) => !(token.path.split('.').at(-1) in roleKeys))
     .map((token) => {
       const name = token.path.split('.').at(-1);
       const value = token.type === 'color' ? splitoColour(token.modes[mode]) : splitoShadow(token.modes?.[mode] ?? token.value);
       return `  ${name}: ${JSON.stringify(value)},`;
     });
-  return entries.join('\n');
+  return [...fromRoles, ...handSet].join('\n');
 }
 
 /**
- * Splito's own tokens (`app.splito`) in the shape its theme reads: a light and
- * a dark palette keyed exactly like `apps/mobile/src/theme/palette.ts`, plus
- * the disabled opacity and the font family. Only Splito uses this file.
+ * Splito's palette in the shape its theme reads: a light and a dark palette
+ * keyed exactly like `apps/mobile/src/theme/palette.ts`, plus the disabled
+ * opacity and the font family. Keys in `roleKeys` come from Splito's generated
+ * palette (`app.splito.palette`); the rest are hand-set in `app.splito.color`
+ * and `app.splito.shadow`. Only Splito uses this file.
  */
-export function splitoFile(tokens) {
+export function splitoFile(tokens, generated, roleKeys) {
   const value = (path) => tokens.find((token) => token.path === `${PREFIX}${path}`).value;
   return `// ${GENERATED_NOTE}
-// Splito's palette (app.splito in tokens.json). Copy into apps/mobile/src/theme/.
+// Splito's palette (app.splito in tokens.json): mapped keys from its generated palette, the rest hand-set. Copy into apps/mobile/src/theme/.
 
 export const lightPalette = {
-${palette(tokens, 'light')}
+${palette(tokens, 'light', generated, roleKeys)}
 } as const;
 
 export const darkPalette = {
-${palette(tokens, 'dark')}
+${palette(tokens, 'dark', generated, roleKeys)}
 } as const satisfies Record<keyof typeof lightPalette, string>;
 
 export type PaletteName = keyof typeof lightPalette;

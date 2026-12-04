@@ -25,8 +25,8 @@ enum ThemeTokens {
             static let textPrimary = ThemeColour(light: .init(0x17161C), dark: .init(0xF4F4F6), lightContrast: .init(0x000000), darkContrast: .init(0xFFFFFF))
             /// Captions, meta, group labels. Muted darkened until 4.5:1 is measured on every surface.
             static let textSecondary = ThemeColour(light: .init(0x64636C), dark: .init(0xB9B8C2), lightContrast: .init(0x3E3D45), darkContrast: .init(0xDCDBE3))
-            /// Links and accent icons. A moss shade that clears 4.5:1.
-            static let link = ThemeColour(light: .init(0x466E41), dark: .init(0x8DBB82), lightContrast: .init(0x3B5D38), darkContrast: .init(0xA9D19F))
+            /// Links and accent icons. A moss shade that clears 4.5:1. Dark lifted from #8DBB82 on 2026-12-04: 4.26:1 on a card over dark glass.
+            static let link = ThemeColour(light: .init(0x466E41), dark: .init(0x97C991), lightContrast: .init(0x3B5D38), darkContrast: .init(0xA9D19F))
             /// The fill of the one primary action per surface.
             static let actionPrimary = ThemeColour(light: .init(0x4F7A4A), dark: .init(0x4F7A4A), lightContrast: .init(0x3B5D38), darkContrast: .init(0x4F7A4A))
             /// Primary fill under the pointer. Lighter on dark.
@@ -49,10 +49,10 @@ enum ThemeTokens {
             static let surfaceMenu = ThemeColour(light: .init(0xFFFFFF), dark: .init(0x24232B, alpha: 0.96), lightContrast: .init(0xFFFFFF), darkContrast: .init(0x24232B))
             /// The thin edge on cards and controls.
             static let hairline = ThemeColour(light: .init(0x17161C, alpha: 0.12), dark: .init(0xF4F4F6, alpha: 0.12), lightContrast: .init(0x5E5D66), darkContrast: .init(0xA09FA8))
-            /// Edges that carry a control's state. 3:1 against the surface.
-            static let controlBoundary = ThemeColour(light: .init(0x8A8992), dark: .init(0x7A7983), lightContrast: .init(0x5E5D66), darkContrast: .init(0xA09FA8))
+            /// Edges that carry a control's state. 3:1 against the surface. Dark lifted from #7A7983 on 2026-12-04: 2.59:1 on dark glass.
+            static let controlBoundary = ThemeColour(light: .init(0x8A8992), dark: .init(0x86858E), lightContrast: .init(0x5E5D66), darkContrast: .init(0xA09FA8))
             /// The keyboard focus ring. Solid, at least 3:1.
-            static let focusRing = ThemeColour(light: .init(0x4F7A4A), dark: .init(0x8DBB82), lightContrast: .init(0x3B5D38), darkContrast: .init(0xA9D19F))
+            static let focusRing = ThemeColour(light: .init(0x4F7A4A), dark: .init(0x97C991), lightContrast: .init(0x3B5D38), darkContrast: .init(0xA9D19F))
             /// An off switch's track.
             static let switchOff = ThemeColour(light: .init(0xD8D7DE), dark: .init(0x4A4952), lightContrast: .init(0xD8D7DE), darkContrast: .init(0x4A4952))
             /// Hovered or keyboard-highlighted menu row.
@@ -406,8 +406,8 @@ enum ThemeTokens {
     enum App {
         enum Pane {
             enum Colour {
-                /// Pane's colour: berry, hue 345, the far side of the wheel from moss, so Pane's green icon stands out on it. Like every app.pane token it reaches every output. Moss turned round the colour wheel at moss's own OKLCH lightness and chroma (dark: moss-on-dark turned the same way), so the apps read as one family; 4.5:1 with white on it and on paper. Its tile on the artifacts viewer's Apps home (studio/artifacts/boards/tiles-home.html).
-                static let accent = ThemeColour(light: .init(0x915879), dark: .init(0xD794BA), lightContrast: .init(0x915879), darkContrast: .init(0xD794BA))
+                /// Pane's colour: signal blue, its palette's actionPrimary (chosen 2026-12-04, after berry). The build fails if it drifts from the palette. Like every app.pane token it reaches every output. Its tile on the artifacts viewer's Apps home.
+                static let accent = ThemeColour(light: .init(0x1873B0), dark: .init(0x1873B0), lightContrast: .init(0x125787), darkContrast: .init(0x1873B0))
                 /// Pane's light window: paper glass. A recorded deviation from solid light surfaces. 93% keeps textSecondary at 4.5:1 with pure black behind the glass (92% measured 4.496:1).
                 static let glassLight = ThemeColour(fixed: .init(0xF4F4F6, alpha: 0.93))
                 static let frameBody = ThemeColour(light: .init(0x1F1E25), dark: .init(0x0E0E12), lightContrast: .init(0x1F1E25), darkContrast: .init(0x0E0E12))

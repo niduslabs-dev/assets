@@ -5,7 +5,8 @@
   "scripts": {
     "build": "node scripts/build.mjs && node scripts/tokens/build.mjs",
     "build:tokens": "node scripts/tokens/build.mjs",
-    "check:tokens": "node scripts/tokens/build.mjs --check",
+    "check:tokens": "node scripts/tokens/build.mjs --check && node --test scripts/tokens/",
+    "test": "node --test scripts/tokens/",
     "render:splito": "node scripts/render-splito-store-art.mjs"
   },
   "devDependencies": {

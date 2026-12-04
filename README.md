@@ -62,7 +62,7 @@ Manrope: **Nidus** in ExtraBold (800), Labs in Medium (500), tracking −0.02em.
 - **One token can name its own outputs** with the same extension, replacing its group's list for that token: `app.splito.color.primary` is `["splito", "css", "kit"]`, so the viewer's Apps home can use Splito's violet without the rest of Splito's palette.
 - **Units:** dimensions are px (points on Apple platforms). A count with no unit is a `number`: `size.readingMeasure` is 68 characters, which CSS turns into a width with `calc(var(--size-reading-measure) * 1ch)`.
 - **Brand text** (name, byline, app names) is in the root `$extensions["dev.niduslabs.brand"]`; `scripts/tokens/brand.mjs` hands the artwork build the plain shape it reads.
-- **Outputs:** `npm run build:tokens` writes `dist/tokens/`. `npm run check:tokens` fails when a committed output is stale. The generator (`scripts/tokens/`) has no dependencies.
+- **Outputs:** `npm run build:tokens` writes `dist/tokens/`. `npm run check:tokens` fails when a committed output is stale, a palette misses the contrast gate, or the palette tests (`npm test`) fail. The generator (`scripts/tokens/`) has no dependencies.
 
 ## Rebuilding
 

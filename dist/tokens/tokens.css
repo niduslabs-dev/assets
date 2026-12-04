@@ -342,7 +342,8 @@
   --app-drop-color-accent: #137B85;
   --app-shelf-color-accent: #8D6430;
   --app-arca-color-accent: #2C7C68;
-  --app-pane-color-accent: #915879;
+  --app-keys-color-accent: #297E65;
+  --app-pane-color-accent: #1873B0;
   --app-pane-color-glass-light: rgba(244, 244, 246, 0.93);
   --app-pane-color-frame-body: #1F1E25;
   --app-pane-color-frame-edge: rgba(23, 22, 28, 0.55);
@@ -365,7 +366,7 @@
 [data-theme="dark"] {
   --color-role-text-primary: #F4F4F6;
   --color-role-text-secondary: #B9B8C2;
-  --color-role-link: #8DBB82;
+  --color-role-link: #97C991;
   --color-role-action-primary-hover: #527F4C;
   --color-role-action-primary-pressed: #456B41;
   --color-role-action-secondary: rgba(44, 43, 51, 0.9);
@@ -375,8 +376,8 @@
   --color-role-surface-raised: rgba(44, 43, 51, 0.9);
   --color-role-surface-menu: rgba(36, 35, 43, 0.96);
   --color-role-hairline: rgba(244, 244, 246, 0.12);
-  --color-role-control-boundary: #7A7983;
-  --color-role-focus-ring: #8DBB82;
+  --color-role-control-boundary: #86858E;
+  --color-role-focus-ring: #97C991;
   --color-role-switch-off: #4A4952;
   --color-role-highlight: rgba(141, 187, 130, 0.16);
   --color-role-open-ring: rgba(141, 187, 130, 0.35);
@@ -402,7 +403,6 @@
   --app-drop-color-accent: #5ABDC8;
   --app-shelf-color-accent: #D2A269;
   --app-arca-color-accent: #51B49D;
-  --app-pane-color-accent: #D794BA;
   --app-pane-color-frame-body: #0E0E12;
   --app-pane-color-frame-edge: rgba(244, 244, 246, 0.22);
   --app-pane-color-frame-button: #3A3943;
@@ -433,6 +433,8 @@
   --color-role-status-danger: #9E1D13;
   --app-artifacts-color-gallery-float-edge: #5E5D66;
   --app-artifacts-color-prose-body: #000000;
+  --app-keys-color-accent: #1E604D;
+  --app-pane-color-accent: #125787;
   --app-pane-color-frame-button-edge: rgba(255, 255, 255, 0.5);
 }
 
@@ -486,7 +488,8 @@
   --app-drop-color-accent: #5ABDC8;
   --app-shelf-color-accent: #D2A269;
   --app-arca-color-accent: #51B49D;
-  --app-pane-color-accent: #D794BA;
+  --app-keys-color-accent: #297E65;
+  --app-pane-color-accent: #1873B0;
   --app-pane-color-glass-light: rgba(244, 244, 246, 0.93);
   --app-pane-color-frame-body: #0E0E12;
   --app-pane-color-frame-edge: rgba(244, 244, 246, 0.22);
@@ -510,7 +513,7 @@
   :root:not([data-theme]) {
     --color-role-text-primary: #F4F4F6;
     --color-role-text-secondary: #B9B8C2;
-    --color-role-link: #8DBB82;
+    --color-role-link: #97C991;
     --color-role-action-primary-hover: #527F4C;
     --color-role-action-primary-pressed: #456B41;
     --color-role-action-secondary: rgba(44, 43, 51, 0.9);
@@ -520,8 +523,8 @@
     --color-role-surface-raised: rgba(44, 43, 51, 0.9);
     --color-role-surface-menu: rgba(36, 35, 43, 0.96);
     --color-role-hairline: rgba(244, 244, 246, 0.12);
-    --color-role-control-boundary: #7A7983;
-    --color-role-focus-ring: #8DBB82;
+    --color-role-control-boundary: #86858E;
+    --color-role-focus-ring: #97C991;
     --color-role-switch-off: #4A4952;
     --color-role-highlight: rgba(141, 187, 130, 0.16);
     --color-role-open-ring: rgba(141, 187, 130, 0.35);
@@ -547,7 +550,6 @@
     --app-drop-color-accent: #5ABDC8;
     --app-shelf-color-accent: #D2A269;
     --app-arca-color-accent: #51B49D;
-    --app-pane-color-accent: #D794BA;
     --app-pane-color-frame-body: #0E0E12;
     --app-pane-color-frame-edge: rgba(244, 244, 246, 0.22);
     --app-pane-color-frame-button: #3A3943;
@@ -580,6 +582,8 @@
     --color-role-status-danger: #9E1D13;
     --app-artifacts-color-gallery-float-edge: #5E5D66;
     --app-artifacts-color-prose-body: #000000;
+    --app-keys-color-accent: #1E604D;
+    --app-pane-color-accent: #125787;
     --app-pane-color-frame-button-edge: rgba(255, 255, 255, 0.5);
   }
 }
@@ -635,7 +639,8 @@
     --app-drop-color-accent: #5ABDC8;
     --app-shelf-color-accent: #D2A269;
     --app-arca-color-accent: #51B49D;
-    --app-pane-color-accent: #D794BA;
+    --app-keys-color-accent: #297E65;
+    --app-pane-color-accent: #1873B0;
     --app-pane-color-glass-light: rgba(244, 244, 246, 0.93);
     --app-pane-color-frame-body: #0E0E12;
     --app-pane-color-frame-edge: rgba(244, 244, 246, 0.22);

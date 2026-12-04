@@ -74,10 +74,10 @@
     "color.role.link": {
       "type": "color",
       "light": "#466E41",
-      "dark": "#8DBB82",
+      "dark": "#97C991",
       "lightContrast": "#3B5D38",
       "darkContrast": "#A9D19F",
-      "description": "Links and accent icons. A moss shade that clears 4.5:1."
+      "description": "Links and accent icons. A moss shade that clears 4.5:1. Dark lifted from #8DBB82 on 2026-12-04: 4.26:1 on a card over dark glass."
     },
     "color.role.actionPrimary": {
       "type": "color",
@@ -170,15 +170,15 @@
     "color.role.controlBoundary": {
       "type": "color",
       "light": "#8A8992",
-      "dark": "#7A7983",
+      "dark": "#86858E",
       "lightContrast": "#5E5D66",
       "darkContrast": "#A09FA8",
-      "description": "Edges that carry a control's state. 3:1 against the surface."
+      "description": "Edges that carry a control's state. 3:1 against the surface. Dark lifted from #7A7983 on 2026-12-04: 2.59:1 on dark glass."
     },
     "color.role.focusRing": {
       "type": "color",
       "light": "#4F7A4A",
-      "dark": "#8DBB82",
+      "dark": "#97C991",
       "lightContrast": "#3B5D38",
       "darkContrast": "#A9D19F",
       "description": "The keyboard focus ring. Solid, at least 3:1."
@@ -1434,7 +1434,7 @@
       "dark": "#928AF5",
       "lightContrast": "#6559B3",
       "darkContrast": "#928AF5",
-      "description": "Splito's violet. Its own outputs list also puts it in tokens.css and tokens.kit.json: Splito's tile colour on the artifacts viewer's Apps home."
+      "description": "Splito's brand purple: the store art, its tile on the artifacts viewer and its palette's seed (app.splito.palette). The app's primary comes from the palette's actionPrimary (splito.ts). Was: Splito's violet. Its own outputs list also puts it in tokens.css and tokens.kit.json: Splito's tile colour on the artifacts viewer's Apps home."
     },
     "app.boards.color.background": {
       "type": "color",
@@ -1940,13 +1940,21 @@
       "darkContrast": "#51B49D",
       "description": "Arca's colour: the verdigris of its app icon (arca/apple/App/AppIcon.icon), sampled from the system's render: light is the plate two thirds down (5.0:1 with white on it, 4.56:1 on paper), dark is its top edge (7.2:1 on ink), so the tile's tint matches the icon on it. Its tile on the artifacts viewer's Apps home (studio/artifacts/boards/tiles-home.html, monogram option C in monogram-options.html)."
     },
+    "app.keys.color.accent": {
+      "type": "color",
+      "light": "#297E65",
+      "dark": "#297E65",
+      "lightContrast": "#1E604D",
+      "darkContrast": "#297E65",
+      "description": "Keys' colour: its palette's actionPrimary, the verdigris of the Seal's wax. The build fails if it drifts from the palette. Its tile on the artifacts viewer."
+    },
     "app.pane.color.accent": {
       "type": "color",
-      "light": "#915879",
-      "dark": "#D794BA",
-      "lightContrast": "#915879",
-      "darkContrast": "#D794BA",
-      "description": "Pane's colour: berry, hue 345, the far side of the wheel from moss, so Pane's green icon stands out on it. Like every app.pane token it reaches every output. Moss turned round the colour wheel at moss's own OKLCH lightness and chroma (dark: moss-on-dark turned the same way), so the apps read as one family; 4.5:1 with white on it and on paper. Its tile on the artifacts viewer's Apps home (studio/artifacts/boards/tiles-home.html)."
+      "light": "#1873B0",
+      "dark": "#1873B0",
+      "lightContrast": "#125787",
+      "darkContrast": "#1873B0",
+      "description": "Pane's colour: signal blue, its palette's actionPrimary (chosen 2026-12-04, after berry). The build fails if it drifts from the palette. Like every app.pane token it reaches every output. Its tile on the artifacts viewer's Apps home."
     },
     "app.pane.color.glassLight": {
       "type": "color",

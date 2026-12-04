@@ -55,7 +55,7 @@ export const tokens = {
       },
       "link": {
         "light": "#466E41",
-        "dark": "#8DBB82",
+        "dark": "#97C991",
         "lightContrast": "#3B5D38",
         "darkContrast": "#A9D19F"
       },
@@ -127,13 +127,13 @@ export const tokens = {
       },
       "controlBoundary": {
         "light": "#8A8992",
-        "dark": "#7A7983",
+        "dark": "#86858E",
         "lightContrast": "#5E5D66",
         "darkContrast": "#A09FA8"
       },
       "focusRing": {
         "light": "#4F7A4A",
-        "dark": "#8DBB82",
+        "dark": "#97C991",
         "lightContrast": "#3B5D38",
         "darkContrast": "#A9D19F"
       },
@@ -733,10 +733,10 @@ export const tokens = {
     "pane": {
       "color": {
         "accent": {
-          "light": "#915879",
-          "dark": "#D794BA",
-          "lightContrast": "#915879",
-          "darkContrast": "#D794BA"
+          "light": "#1873B0",
+          "dark": "#1873B0",
+          "lightContrast": "#125787",
+          "darkContrast": "#1873B0"
         },
         "glassLight": {
           "light": "rgba(244, 244, 246, 0.93)",
