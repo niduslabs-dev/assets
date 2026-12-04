@@ -34,6 +34,11 @@ The studio's logo, icons, social images, store art and design tokens.
 - Files: `og-image.png` (1200×630), `github-social-preview.png` (1280×640).
 - Use: link previews and the GitHub social preview.
 
+**`readme/`**
+
+- Files: `cards/<card>-light.png` and `-dark.png`, one per app plus Work, Nidus Labs and Keys; `logos/headout.png` (Headout's GitHub avatar).
+- Use: the cards on the GitHub profile READMEs (`niduslabs-dev/.github` and `jatindotdev/jatindotdev`). Edit the copy in `scripts/readme-cards.mjs`, run `npm run render:readme`, then copy the changed cards into those repos.
+
 **`stores/`**
 
 - Files: `google-play-header.png` (4096×2304), `google-play-icon-512.png`.
