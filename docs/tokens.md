@@ -1,39 +1,207 @@
 # Design tokens: why they are built this way
 
-The decisions behind `tokens.json` and its generator (`scripts/tokens/`), settled 2026-11-17. Moved here from the workspace plan "Design language in git" (`studio/plans/design-language.md`, deleted 2026-11-19 once it shipped; git keeps it). How to change a token: `../studio/design/language.md`. Which values were settled and why (Drop's shipped values, the contrast fixes): `../tools/design/MIGRATION.md`.
+The decisions behind `tokens.json` and its generator (`scripts/tokens/`).
 
+- How to change a token: `../studio/design/language.md` (workspace repo).
+- Which values were settled and why (Drop's shipped values, the contrast fixes): `../tools/design/MIGRATION.md`.
+- What's in the file and the commands: [README › Design tokens](../README.md#design-tokens).
 
-- **Token format: Design Tokens Format Module 2025.10 (DTCG)**, the W3C community group's first stable version. Colours are sRGB objects with a hex; lengths and durations carry units; aliases are `{group.token}`. It is the one format Style Dictionary, Terrazzo and Figma-side tools all read, so the file outlives our scripts. The file keeps the name `tokens.json` (the spec prefers `.tokens.json`, and allows this) because guides and the artwork build already point at it.
-- **Modes** (dark, and Increase Contrast for light and dark) sit in `$extensions["dev.niduslabs.modes"]` on each colour. The format has no modes of its own; its separate Resolver module does, with one file per mode, which is heavier than four values beside each other.
-- **Generator: our own, about 450 lines, no dependencies.** Considered (versions checked on npm, 2026-11-17):
-  - *Style Dictionary 5.8.0* (maintained, reads DTCG, 13 dependencies). Its stock Swift, CSS and React Native outputs don't do colours with four appearances, springs or nested Swift enums, so all four outputs would be custom formats inside it; it would add a dependency tree to do reference resolution, which is 40 lines.
-  - *Terrazzo 2.10.0* (DTCG-native, maintained, modes built in, 18 dependencies for the CLI). Its Swift plugin writes asset catalogs, which a Swift package without an Xcode project can't use; same custom work for React Native.
-  - *Doing nothing* (keep values in the guide and each `Theme.swift`): what let Pane drift.
-  The source stays standard, so moving to either tool later is a config file, not a rewrite.
-- **Springs** are two number tokens (`response`, `damping`): the format has no spring type. The TypeScript output adds stiffness, damping and mass.
-- **Contracts are YAML**, one file each, checked by a JSON Schema (ajv 8.20.0) and a validator that refuses raw numbers in value fields. Dependencies in `tools/design/`: `yaml` 2.9.1, `ajv` 8.20.0, `oxlint` 1.90.0, `oxfmt` 0.75.0, pinned. The two linters are a few versions behind latest because pnpm's release-age guard holds back packages published in the last days.
-- **The guide is generated where it repeats contracts or tokens** (46 blocks between markers); prose stays hand-written.
-- **Pane's GlassToolbar, ModePill and MenuPanel are kit primitives** (Jatin, 2026-11-17); their tokens moved from `app.pane` to `color.role`, `opacity` and `size`. DeviceFrame, FrameButton and ToolChip stay Pane's one-offs.
-- **Splito keeps its own palette** (Jatin, 2026-11-17), as `app.splito` in the same source. The group names its own outputs (`dev.niduslabs.outputs`), so the shared outputs leave it out and `emit-splito.mjs` writes `splito.ts` in Splito's shape.
-- **The kit page measures contrast in the browser**, and treats glass at its worst (pure black and pure white behind it).
-- **The measured check reads, never drives**: accessibility tree plus one window capture; identifiers map controls to contracts.
+## Format and generator
 
+| Decision | Why |
+|---|---|
+| **Format: Design Tokens Format Module 2025.10 (DTCG)**, the W3C community group's first stable version | Style Dictionary, Terrazzo and Figma-side tools all read it, so the file outlives our scripts. Colours are sRGB objects with a hex; lengths and durations carry units; aliases are `{group.token}` |
+| **File name stays `tokens.json`** (the spec prefers `.tokens.json` and allows this) | Guides and the artwork build already point at it |
+| **Modes** (dark, Increase Contrast light and dark) in `$extensions["dev.niduslabs.modes"]` on each colour | The format has no modes. Its separate Resolver module does, with one file per mode: heavier than four values side by side |
+| **Generator: our own,** about 450 lines, no dependencies | See the options below. The source stays standard, so moving to a tool later is a config file, not a rewrite |
+| **Springs** are two number tokens (`response`, `damping`) | The format has no spring type. The TypeScript output adds stiffness, damping and mass |
+
+Generators considered (npm versions checked 2026-11-17):
+
+| Option | Why not |
+|---|---|
+| Style Dictionary 5.8.0 (maintained, reads DTCG, 13 dependencies) | Its stock Swift, CSS and React Native outputs don't do colours with four appearances, springs or nested Swift enums. All four outputs would be custom formats, plus a dependency tree for reference resolution (40 lines) |
+| Terrazzo 2.10.0 (DTCG-native, maintained, modes built in, 18 dependencies for the CLI) | Its Swift plugin writes asset catalogs, which a Swift package without an Xcode project can't use. Same custom work for React Native |
+| Doing nothing (values in the guide and each `Theme.swift`) | What let Pane drift |
+
+## Contracts, guide and checks
+
+- **Contracts are YAML,** one file each, checked by a JSON Schema (ajv) and a validator that refuses raw numbers in value fields.
+- **Dependencies in `tools/design/`, pinned:**
+
+  | Package | Version |
+  |---|---|
+  | `yaml` | 2.9.1 |
+  | `ajv` | 8.20.0 |
+  | `oxlint` | 1.90.0 |
+  | `oxfmt` | 0.75.0 |
+
+  The two linters sit a few versions behind latest: pnpm's release-age guard holds back packages from the last few days.
+- **The guide is generated where it repeats contracts or tokens** (46 blocks between markers). Prose stays hand-written.
+- **The kit page measures contrast in the browser,** and treats glass at its worst (pure black and pure white behind it).
+- **The measured check reads, never drives:** accessibility tree plus one window capture. Identifiers map controls to contracts.
+
+## Decided with Jatin (2026-11-17)
+
+- **Pane's GlassToolbar, ModePill and MenuPanel are kit primitives.** Their tokens moved from `app.pane` to `color.role`, `opacity` and `size`. DeviceFrame, FrameButton and ToolChip stay Pane's one-offs.
+- **Splito keeps its own palette,** as `app.splito` in the same source. The group names its own outputs (`dev.niduslabs.outputs`), so the shared outputs leave it out and `emit-splito.mjs` writes `splito.ts` in Splito's shape.
 
 ## App palettes: tonal scales (2026-12-04)
 
-Each app gets its own colours from one engine, so the apps differ but read as one family. The first recipe (four inputs, steps copied from moss) was approved on 2026-12-04; Jatin then asked for palettes that feel designed, not an accent swap, with good blacks in dark. This is that engine. Jatin approved them on 2026-12-04 (decisions on Identity › App palettes 8e and in the plan); Keys adopted its palette that day, and the other apps adopt theirs separately.
+One engine gives each app its own colours, so the apps differ but read as one family.
 
-- **Two 12-step scales per app, light and dark designed separately** (`scripts/tokens/palette.mjs`), with Radix Colors' step meanings: 1–2 app and subtle backgrounds, 3–5 component backgrounds (normal, hover, pressed), 6–8 borders (subtle, normal, strong), 9–10 the solid and its hover, 11–12 low and high contrast text. The curves are our own, studied from Radix's published scales in OKLCH (their spacing, and chroma that peaks at 9), not copied.
-- **Solved, not tabled, where contrast matters.** Steps 8 (3:1 for controls), 9 (the solid, for the text it carries), 11 and 12 (text, against step 3) are solved for a WCAG ratio, so every palette meets the gate by construction. The rest come from tables.
-- **Inputs, Linear's three plus a dark ground,** in `tokens.json` as `app.<name>.palette`: `neutralHue` and `neutralTint` (base), `accentHue` and `accentChroma` (accent), `contrast` (0 to 1: moves the targets for text, borders and the solid; Increase Contrast adds 0.6), and `darkGround` (the dark step 1's OKLCH lightness). Optional: `accentHueDark`, the accent's hue in dark when the same hue reads wrong at a glow's lightness (Keys: 50, so copper isn't salmon); `darkTint`, a multiplier on the dark accent tints' chroma (Splito: 1.8, so its accent tiles stay as rich as Night's); `lightGround`, the light step 1's lightness (default 0.993, a whisper off white; Drop and Pane use 1, pure white, as macOS windows are). Its `$extensions["dev.niduslabs.palette"]` holds `darkSolid` (below, default `glow`), `statusHues` (a status's home hue for this app, such as Drop's teal success at 172), `outputs`, `overrides` (`{ role, mode?, value }`), `matches` and, for Splito, `roleKeys`, `solidIsText` and `gate` (below).
-- **Dark on good blacks.** Step 1 is a near-black at `darkGround` (0.13 to 0.17, tested), tinted toward the neutral hue, never `#000`. Steps 2 to 7 lift from it, so cards, inputs and menus step visibly lighter: depth from light, not borders. Accent chroma runs lower than in light. Text stops at L 0.95, never pure white. Accent tints (1–7) lean up to 8° toward the neutral hue, so a pale copper reads sand, not salmon.
-- **The dark solid** is designed for dark, never the light one reused. Every app uses `glow`, the default: a lighter fill with the ground as its text, as Splito's app already does. `deep` (a mid fill with off-white text) stays as an option, but it sat 2.5:1 off a card in Drop and Pane, so the gate now fails it (review, 2026-12-04).
-- **Roles map to steps** (`ROLE_MAP`), names unchanged: text 12 and 11, link 11, solid 9, hover 10, pressed one past 10, card 2 (in dark, step 12 laid over at the alpha that lands on step 2 over the ground, so a card or a selected menu row lifts whatever it sits on), raised 3, menu 1 (light) or 3 (dark), hairline 6 (8 in Increase Contrast), control boundary 8, selection (`highlight`) 4, open ring 7, track 4. Mac glass keeps its alpha (`surfaceBase` 0.86, `surfaceMenu` 0.96, `actionSecondary` 0.9 in dark). Every `color.role` token must be in `ROLE_MAP` or the build fails.
-- **Status colours per palette.** Danger, warning and success get scales from the same engine at their home hues (25, 80, 152), with chroma following the accent's and their hue nudged toward it (a tenth, at most 5°). The engine measures each one against the accent as used (ΔE in OKLab ×100, status roles against `actionPrimary` and `link`, light and dark) and turns its hue away, at most 15°, when it sits under 10; it keeps the home hue when turning gains less than 1. Copper between red and amber stays near 9; a green success beside moss is turned teal by input instead. Warning's solid only needs 3:1 in light, so it stays amber, not brown. The figures are in `palettes.kit.json` and on the kit page.
-- **The gate:** 37 pairs in four looks (text 4.5:1, controls 3:1, glass over pure black and pure white), including the solid against the page and against a card at 3:1 (buttons, a switch's on track), the selected segment against its track at 1.15:1 (it once shared the track's step in dark and vanished), an on switch's knob against the solid at 3:1, and a fixed white knob against `switchTrackWhiteKnob`, which also stands 3:1 off the opaque page and a card on it; the build writes nothing and `check:tokens` fails on any miss. Each text pair also reports its **APCA Lc** (`scripts/tokens/apca.mjs`, the APCA-W3 0.0.98G-4g formula, tested against its published values; no dependency): body text aims for 75, other text for 60. Reported, not gated.
-- **Outputs:** `dist/tokens/<app>/` keeps its files and names, each role from the app's palette, plus the scales as tokens: `--scale-accent-1` to `--scale-neutral-12` in CSS (per look), `scale.accent["1"]` in TypeScript, `Scale.Accent.step1` in Swift. `palettes.kit.json` adds the scales, the status hues and distances, and APCA. The App palettes 8 boards' stylesheet, `studio/identity/boards/palettes-v2/proposed.css`, is generated from it by `tools/design/tools/build-palette-boards-css.mjs` (`pnpm build`; `pnpm check` fails when stale). The shared outputs stay moss and byte-identical, so Drop and Pane, which read them, don't change.
-- **Accent tokens** follow adoption: `app.keys.color.accent` is Keys' copper solid and matched again; `app.pane.color.accent` stays today's, unmatched, until Pane adopts its palette.
-- **The switch knob (`switchKnob`, 2026-12-04):** an on switch's knob sits on the solid, so it takes the solid's label colour: white in light, the near-black ground in dark. A white knob on the glowing dark solid was about 2.3:1; now 8.3 to 9.1. The off knob stays white on `switchOff`: 8:1 or more in dark, and in light the platform's look (about 1.5:1, as macOS and iOS draw it; a test records that figure). So in dark the knob changes colour as the switch turns, as Material's does and as Splito's Android switch already did.
-- **A white knob's track (`switchTrackWhiteKnob`, 2026-12-04):** where the platform draws the on knob white and won't recolour it (SwiftUI's `Toggle` on iOS, which Splito uses), the track can't take the glowing solid: white on it is about 2.3:1. The role is the solid in light and the accent's step 8 in dark, the deepest step that still reads as the accent: white on it 4.6 to 4.7:1 (4.1 in Increase Contrast), and 3.8:1 or more off the opaque page and a card on it. It is gated on opaque grounds only, as an iOS control never sits on glass, and a mid-tone track can't clear glass over white as well. Splito reads it as `switchTrack`. The shared moss solid already carries white, so the shared token is the solid.
-- **An app's own pairs (`gate`, 2026-12-04).** An app whose own colours sit on its palette's grounds lists those pairs in its palette's extension: `{ fg, bg, min, why }`, each side a role or a token path, measured in light and dark at the hex the app draws, over the opaque page. The build fails on a miss, as for the shared gate. Splito lists three, from adopting its palette: `primary` on `primarySurface` (the you and equally chips, 4.5:1), `placeholder` on `inputSurface` (4.5:1) and the chevron grey `textTertiary` on `surfaceAlt` (3:1).
-- **A solid drawn as text (`solidIsText`).** Splito draws its solid as text on its own tint (the chips), which a solid solved only for white text missed (4.34:1). With `solidIsText`, the light solid is also solved to 4.5:1 (plus a 0.05 margin for hex rounding) against whatever step `highlight` takes in that look; hover, pressed and link move with it. Dark is untouched: the glowing solid stands well off its dark tint. Splito's light solid went from `#6C60BB` to `#685CB7` (4.59:1).
+- Goal: palettes that feel designed (not an accent swap), with good blacks in dark.
+- Approved by Jatin on 2026-12-04 (Identity › App palettes 8e, and the plan `studio/plans/app-palettes.md`).
+- Keys uses its palette. The other apps adopt theirs separately.
+- Engine: `scripts/tokens/palette.mjs`.
+
+### Scales
+
+Two 12-step scales per app (accent and neutral), light and dark designed separately. Step meanings follow Radix Colors:
+
+| Steps | Use |
+|---|---|
+| 1–2 | App and subtle backgrounds |
+| 3–5 | Component backgrounds: normal, hover, pressed |
+| 6–8 | Borders: subtle, normal, strong |
+| 9–10 | The solid and its hover |
+| 11–12 | Low and high contrast text |
+
+- The curves are our own, studied from Radix's published scales in OKLCH (their spacing, and chroma that peaks at 9). Not copied.
+- **Solved where contrast matters, tables elsewhere.** Solved for a WCAG ratio: step 8 (3:1 for controls), 9 (the solid, for the text it carries), 11 and 12 (text, against step 3). So every palette meets the gate by construction.
+
+### Inputs
+
+In `tokens.json` as `app.<name>.palette` (Linear's three, plus a dark ground):
+
+| Input | Meaning |
+|---|---|
+| `neutralHue`, `neutralTint` | The base |
+| `accentHue`, `accentChroma` | The accent |
+| `contrast` | 0 to 1. Moves the targets for text, borders and the solid. Increase Contrast adds 0.6 |
+| `darkGround` | The dark step 1's OKLCH lightness |
+| `accentHueDark` (optional) | The accent's hue in dark, when the same hue reads wrong at a glow's lightness. Keys: 50, so copper isn't salmon |
+| `darkTint` (optional) | Multiplier on the dark accent tints' chroma. Splito: 1.8, so its accent tiles stay as rich as Night's |
+| `lightGround` (optional) | The light step 1's lightness. Default 0.993, a whisper off white. Drop and Pane use 1 (pure white, as macOS windows are) |
+
+The palette's `$extensions["dev.niduslabs.palette"]` holds:
+
+| Key | Meaning |
+|---|---|
+| `darkSolid` | `glow` (default) or `deep`. See [The dark solid](#the-dark-solid) |
+| `statusHues` | A status's home hue for this app, such as Drop's teal success at 172 |
+| `outputs` | Which outputs get the palette |
+| `overrides` | `{ role, mode?, value }` |
+| `matches` | `{ token path: role }`. The build fails unless that token equals the palette's role in every look (see [Accent tokens](#accent-tokens)) |
+| `roleKeys`, `solidIsText`, `gate` | Splito only so far. See [An app's own pairs](#an-apps-own-pairs-gate) and [A solid drawn as text](#a-solid-drawn-as-text-solidistext) |
+
+### Dark on good blacks
+
+- Step 1 is a near-black at `darkGround` (0.13 to 0.17, tested), tinted toward the neutral hue. Never `#000`.
+- Steps 2 to 7 lift from it, so cards, inputs and menus step visibly lighter: depth from light, not borders.
+- Accent chroma runs lower than in light.
+- Text stops at L 0.95, never pure white.
+- Accent tints (1–7) lean up to 8° toward the neutral hue, so a pale copper reads sand, not salmon.
+
+### The dark solid
+
+- Designed for dark, never the light one reused.
+- Every app uses `glow` (the default): a lighter fill with the ground as its text, as Splito's app already does.
+- `deep` (a mid fill with off-white text) stays as an option. It sat 2.5:1 off a card in Drop and Pane, so the gate now fails it.
+
+### Roles map to steps
+
+`ROLE_MAP` maps each role (names unchanged) to a step. Every `color.role` token must be in it or the build fails.
+
+| Role | Step |
+|---|---|
+| Text | 12 and 11 |
+| Link | 11 |
+| Solid, hover, pressed | 9, 10, one past 10 |
+| Card | 2. In dark: step 12 laid over at the alpha that lands on step 2 over the ground, so a card or a selected menu row lifts whatever it sits on |
+| Raised | 3 |
+| Menu | 1 (light), 3 (dark) |
+| Hairline | 6 (8 in Increase Contrast) |
+| Control boundary | 8 |
+| Selection (`highlight`) | 4 |
+| Open ring | 7 |
+| Track | 4 |
+
+- Mac glass keeps its alpha: `surfaceBase` 0.86, `surfaceMenu` 0.96, `actionSecondary` 0.9 in dark.
+
+### Status colours
+
+- Danger, warning and success get scales from the same engine at their home hues (25, 80, 152).
+- Chroma follows the accent's. Hue is nudged toward it (a tenth, at most 5°).
+- The engine measures each against the accent as used: ΔE in OKLab ×100, status roles against `actionPrimary` and `link`, light and dark.
+- Under 10, it turns the status hue away, at most 15°. It keeps the home hue when turning gains less than 1.
+- Examples: copper (between red and amber) stays near 9. A green success beside moss is turned teal by input instead (`statusHues`).
+- Warning's solid only needs 3:1 in light, so it stays amber, not brown.
+- The figures are in `palettes.kit.json` and on the kit page.
+
+### The gate
+
+- 37 pairs in four looks: text 4.5:1, controls 3:1, glass over pure black and pure white.
+- Includes:
+  - the solid against the page and against a card, 3:1 (buttons, a switch's on track);
+  - the selected segment against its track, 1.15:1 (it once shared the track's step in dark and vanished);
+  - an on switch's knob against the solid, 3:1;
+  - a fixed white knob against `switchTrackWhiteKnob`, which also stands 3:1 off the opaque page and a card on it.
+- On any miss the build writes nothing and `check:tokens` fails.
+- **APCA Lc** is reported for each text pair (`scripts/tokens/apca.mjs`: the APCA-W3 0.0.98G-4g formula, tested against its published values, no dependency). Body text aims for 75, other text for 60. Reported, not gated.
+
+### Outputs
+
+- `dist/tokens/<app>/` keeps its files and names, each role from the app's palette, plus the scales as tokens:
+
+  | Output | Scale token |
+  |---|---|
+  | CSS (per look) | `--scale-accent-1` to `--scale-neutral-12` |
+  | TypeScript | `scale.accent["1"]` |
+  | Swift | `Scale.Accent.step1` |
+
+- `palettes.kit.json` adds the scales, the status hues and distances, and APCA.
+- The App palettes 8 boards' stylesheet, `studio/identity/boards/palettes-v2/proposed.css`, is generated from it by `tools/design/tools/build-palette-boards-css.mjs` (`pnpm build`; `pnpm check` fails when stale).
+- The shared outputs stay moss and byte-identical, so Drop and Pane, which read them, don't change.
+
+### Accent tokens
+
+Follow adoption:
+- `app.keys.color.accent` is Keys' copper solid, matched again.
+- `app.pane.color.accent` stays as it is, unmatched, until Pane adopts its palette.
+
+### Switches
+
+**The knob (`switchKnob`):**
+- An on switch's knob sits on the solid, so it takes the solid's label colour: white in light, the near-black ground in dark.
+- A white knob on the glowing dark solid was about 2.3:1. Now 8.3 to 9.1.
+- The off knob stays white on `switchOff`: 8:1 or more in dark. In light it's the platform's look (about 1.5:1, as macOS and iOS draw it; a test records that figure).
+- So in dark the knob changes colour as the switch turns, as Material's does and as Splito's Android switch already did.
+
+**A white knob's track (`switchTrackWhiteKnob`):**
+- For where the platform draws the on knob white and won't recolour it (SwiftUI's `Toggle` on iOS, which Splito uses). White on the glowing solid is about 2.3:1.
+- The role is the solid in light, and the accent's step 8 in dark: the deepest step that still reads as the accent.
+- White on it: 4.6 to 4.7:1 (4.1 in Increase Contrast). 3.8:1 or more off the opaque page and a card on it.
+- Gated on opaque grounds only: an iOS control never sits on glass, and a mid-tone track can't clear glass over white as well.
+- Splito reads it as `switchTrack`.
+- The shared token is the solid (the shared moss solid already carries white).
+
+### An app's own pairs (`gate`)
+
+- An app whose own colours sit on its palette's grounds lists those pairs in its palette's extension: `{ fg, bg, min, why }`.
+- Each side is a role or a token path, measured in light and dark at the hex the app draws, over the opaque page.
+- The build fails on a miss, as for the shared gate.
+- Splito lists three:
+
+  | fg | bg | min | For |
+  |---|---|---|---|
+  | `primary` | `primarySurface` | 4.5:1 | The you and equally chips |
+  | `placeholder` | `inputSurface` | 4.5:1 | Placeholder text |
+  | `textTertiary` | `surfaceAlt` | 3:1 | The chevron grey |
+
+### A solid drawn as text (`solidIsText`)
+
+- Splito draws its solid as text on its own tint (the chips). A solid solved only for white text missed that (4.34:1).
+- With `solidIsText`, the light solid is also solved to 4.5:1 (plus 0.05 for hex rounding) against whatever step `highlight` takes in that look. Hover, pressed and link move with it.
+- Dark is untouched: the glowing solid stands well off its dark tint.
+- Splito's light solid: `#6C60BB` → `#685CB7` (4.59:1).

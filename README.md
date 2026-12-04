@@ -1,10 +1,9 @@
 # Nidus Labs assets
 
-> Part of the Nidus Labs workspace (`~/Work/personal/niduslabs`). Start with the workspace guide `../AGENTS.md` and `../STATUS.md`.
+The studio's logo, icons, social images, store art and design tokens.
 
-The studio's logo, icons and social images. *Nidus* is Latin for "nest": the mark is an app tile with a seed settling into it.
-
-**A home for little ideas.**
+- *Nidus* is Latin for "nest". The mark is an app tile with a seed settling into it.
+- Byline: **A home for little ideas.**
 
 ![Nidus Labs](social/github-social-preview.png)
 
@@ -12,19 +11,28 @@ The studio's logo, icons and social images. *Nidus* is Latin for "nest": the mar
 
 | Folder | Files | Use |
 | --- | --- | --- |
-| `logo/` | `mark`, `lockup` (mark + wordmark), each `on-dark`, `mono-black`, `mono-white` (SVG); PNGs in `logo/png/` | Anywhere the logo appears. Prefer the SVG. |
-| `logo/artifacts-mark*` | `artifacts-mark.svg`, `artifacts-mark-on-dark.svg`; PNGs in `logo/png/` | The Artifacts site's mark ("Grid", chosen 2026-11-19): the Nidus tile holding three cards, the seed in the fourth slot. |
-| `avatar/` | `avatar.svg`, `avatar-1024.png`, `avatar-512.png` | GitHub, npm, and other profile pictures. Safe for a circle crop. |
-| `web/` | `favicon.svg`, `favicon.ico` (16, 32, 48), `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png` | Websites and web app manifests. |
-| `social/` | `og-image.png` (1200×630), `github-social-preview.png` (1280×640) | Link previews and the GitHub social preview. |
-| `stores/` | `google-play-header.png` (4096×2304), `google-play-icon-512.png` | The Google Play developer page. 24-bit PNGs, since Play refuses transparency. |
-| `apps/splito/` | `google-play-icon-512.png`, `google-play-feature-graphic.png` (1024×500), `screenshots/app-store/` (six at 1320×2868), `screenshots/play/` (six at 1080×1920) | Splito's store listing. The icon is redrawn from the app's shapes by `npm run build`. The screenshots and the feature graphic are rendered from `store-art/` by `npm run render:splito` (below). All 24-bit RGB, no alpha. |
-| `apps/splito/store-art/` | `art.html`, `captures/` (real iOS and Android captures), `fonts/` (Manrope, JetBrains Mono; OFL), `splito-wordmark.svg` | The source of Splito's store art. It may leave the app's design kit (Splito's `AGENTS.md` › Design deviations), but every screen in it is a real capture. |
-| `apps/drop/` | `icon.svg`, `icon-small.svg`, `Drop.iconset/` (every macOS size), `Drop.icns` | Drop's app icon, "The Slot": an app tile carrying the Nidus mark drops into a glowing moss slot, on Apple's 1024 grid. The small cut is used at 32 px and below. `Drop.icns` is packed from the iconset with `iconutil -c icns apps/drop/Drop.iconset -o apps/drop/Drop.icns` after `npm run build`. |
-| `apps/pane/` | `icon.svg`, `icon-32.svg`, `icon-16.svg`, `png/` (1024, 512, 256, 128), `Pane.iconset/`, `Pane.icns`, `AppIcon.appiconset/`, `favicon.svg`, `favicon-32.png` | Pane's app icon, "Phone behind glass": a phone with a moss screen behind a clear tilted pane of glass, the Nidus seed on the glass, on a paper tile on Apple's 1024 grid. Drawn in `scripts/pane-icon.mjs`. 32 px and 16 px have their own pixel-grid cuts (16 drops the seed). `npm run build` also packs `Pane.icns` (on a Mac). The favicon is the 32 px cut on a tile that fills the canvas. |
-| `apps/artifacts/` | `icon.svg`, `favicon-32.png`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png` | artifacts.niduslabs.dev's favicon and project icon: the Artifacts mark in one file that follows `prefers-color-scheme`, plus a 32 px PNG fallback for browsers without SVG favicons: the mark on the solid ink favicon tile (as `web/favicon.*`), so it reads on light and dark tab bars. `apple-touch-icon.png` (180), `icon-192.png`, `icon-512.png` and `icon-maskable-512.png` are the installed web app's icons: the mark on a full ink square (as `web/icon-*`), the maskable one with the mark inside the safe zone. |
-| `tokens.json` | Brand colours, byline and wordmark type, plus the design language's shared tokens: spacing, type scale, radii, colour roles (light, dark, Increase Contrast), motion and component sizes | The single source, in the Design Tokens (DTCG 2025.10) format. See Design tokens below. |
-| `dist/tokens/` | `ThemeTokens.swift`, `tokens.css`, `tokens.ts`, `tokens.kit.json`, `splito.ts` | Generated from `tokens.json` for Swift, the web, React Native and the kit page, plus Splito's own palette. Never edit. |
+| `logo/` | `mark`, `lockup` (mark + wordmark), each `on-dark`, `mono-black`, `mono-white` (SVG). PNGs in `logo/png/` | Anywhere the logo appears. Prefer the SVG |
+| `logo/artifacts-mark*` | `artifacts-mark.svg`, `artifacts-mark-on-dark.svg`. PNGs in `logo/png/` | The Artifacts site's mark, "Grid": the Nidus tile holding three cards, the seed in the fourth slot |
+| `avatar/` | `avatar.svg`, `avatar-1024.png`, `avatar-512.png` | GitHub, npm and other profile pictures. Safe for a circle crop |
+| `web/` | `favicon.svg`, `favicon.ico` (16, 32, 48), `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png` | Websites and web app manifests |
+| `social/` | `og-image.png` (1200×630), `github-social-preview.png` (1280×640) | Link previews and the GitHub social preview |
+| `stores/` | `google-play-header.png` (4096×2304), `google-play-icon-512.png` | The Google Play developer page. 24-bit PNGs (Play refuses transparency) |
+| `apps/splito/` | `google-play-icon-512.png`, `google-play-feature-graphic.png` (1024×500), `screenshots/app-store/` (six, 1320×2868), `screenshots/play/` (six, 1080×1920) | Splito's store listing. All 24-bit RGB, no alpha. See [Splito's store art](#splitos-store-art) |
+| `apps/splito/store-art/` | `art.html`, `captures/` (real iOS and Android captures), `fonts/` (Manrope, JetBrains Mono; OFL), `splito-wordmark.svg` | Source of Splito's store art. It may leave the app's design kit (Splito's `AGENTS.md` › Design deviations), but every screen in it is a real capture |
+| `apps/drop/` | `icon.svg`, `icon-small.svg`, `Drop.iconset/` (every macOS size), `Drop.icns` | Drop's app icon. See [App icons](#app-icons) |
+| `apps/pane/` | `icon.svg`, `icon-32.svg`, `icon-16.svg`, `png/` (1024, 512, 256, 128), `Pane.iconset/`, `Pane.icns`, `AppIcon.appiconset/`, `favicon.svg`, `favicon-32.png` | Pane's app icon. See [App icons](#app-icons) |
+| `apps/artifacts/` | `icon.svg`, `favicon-32.png`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png` | artifacts.niduslabs.dev's favicon and web app icons. See [App icons](#app-icons) |
+| `tokens.json` | Brand colours, byline, wordmark type, and the shared design tokens: spacing, type scale, radii, colour roles (light, dark, Increase Contrast), motion, component sizes, app palettes | The single source (DTCG 2025.10). See [Design tokens](#design-tokens) |
+| `dist/tokens/` | `ThemeTokens.swift`, `tokens.css`, `tokens.ts`, `tokens.kit.json`, `splito.ts`, `palettes.kit.json`, and each app's palette in `<app>/` | Generated from `tokens.json` for Swift, the web, React Native and the kit page. Never edit |
+
+## App icons
+
+| App | Icon | Notes |
+| --- | --- | --- |
+| Drop | "The Slot": an app tile carrying the Nidus mark drops into a glowing moss slot, on Apple's 1024 grid | Small cut (`icon-small.svg`) at 32 px and below. Pack `Drop.icns` after `npm run build`: `iconutil -c icns apps/drop/Drop.iconset -o apps/drop/Drop.icns` |
+| Pane | "Phone behind glass": a phone with a moss screen behind a clear tilted pane of glass, the Nidus seed on the glass, on a paper tile on Apple's 1024 grid | Drawn in `scripts/pane-icon.mjs`. 32 px and 16 px have their own pixel-grid cuts (16 drops the seed). `npm run build` packs `Pane.icns` (on a Mac). The favicon is the 32 px cut on a tile that fills the canvas |
+| Artifacts | The Artifacts mark | `icon.svg` follows `prefers-color-scheme`. `favicon-32.png` is the fallback for browsers without SVG favicons: the mark on the solid ink favicon tile (as `web/favicon.*`), so it reads on light and dark tab bars. `apple-touch-icon.png` (180), `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`: the mark on a full ink square (as `web/icon-*`); the maskable one keeps the mark inside the safe zone |
+| Splito (Play icon) | Redrawn from the app's shapes | Made by `npm run build` |
 
 ## Colours
 
@@ -37,43 +45,67 @@ The studio's logo, icons and social images. *Nidus* is Latin for "nest": the mar
 | `muted` | `#6B6A73` | "Labs" and secondary text, on light |
 | `mutedOnDark` | `#B9B8C2` | The same, on dark |
 
-The mark is ink first so it sits beside any app's own colours. Moss is used only for the seed.
+- The mark is ink first, so it sits beside any app's own colours.
+- Moss is only for the seed.
 
 ## Wordmark
 
-Manrope: **Nidus** in ExtraBold (800), Labs in Medium (500), tracking −0.02em. The SVGs have the text outlined, so they need no font installed.
+- Manrope: **Nidus** in ExtraBold (800), Labs in Medium (500), tracking −0.02em.
+- The SVGs have the text outlined, so no font needs installing.
 
 ## Using the mark
 
-- Keep clear space around it of at least the seed's diameter.
-- Use the regular mark from 48 px up. Below that, use `web/favicon.svg` or `favicon.ico`: a heavier cut drawn for small sizes.
+- Clear space: at least the seed's diameter all round.
+- From 48 px up, use the regular mark. Below that, use `web/favicon.svg` or `favicon.ico` (a heavier cut for small sizes).
 - On photos or colour, use a mono version.
-- Don't recolour the seed to anything but moss (or the mono colour), stretch the tile, or set the wordmark in another typeface.
+- Don't recolour the seed (moss or the mono colour only), stretch the tile, or set the wordmark in another typeface.
 
 ## Design tokens
 
-`tokens.json` is the one source of the studio's design values, in the [Design Tokens Format Module 2025.10](https://www.designtokens.org/tr/2025.10/format/). How apps use it: `../studio/design/language.md` and `../tools/design/MIGRATION.md` in the workspace repo.
+`tokens.json` holds every shared design value, in the [Design Tokens Format Module 2025.10](https://www.designtokens.org/tr/2025.10/format/).
 
-- **Groups:** `color.brand`, `color.role` (named by job), `font`, `space`, `type`, `lineHeight` (multiples of the font size, for web text), `radius`, `border`, `opacity`, `shadow`, `motion`, `size` (component sizes off the spacing scale) and `app.<name>` (values one app owns).
-- **Modes:** a colour's `$value` is light. Dark and the two Increase Contrast values sit in `$extensions["dev.niduslabs.modes"]`. A mode left out falls back: `darkContrast` to `dark`, the others to light.
-- **Springs** are two numbers, `response` and `damping` (SwiftUI's damping fraction). The TypeScript output adds stiffness, damping and mass.
-- **An app with its own language** (Splito) marks its group with `$extensions["dev.niduslabs.outputs"]`. The shared outputs leave it out; its own emitter (`scripts/tokens/emit-splito.mjs`) writes `dist/tokens/splito.ts`. Shadows there may carry a dark mode too.
-- **Values only some outputs need** go the same way: `app.boards` (`["kit"]`, drawing values) is only in `tokens.kit.json`, and `app.artifacts` (`["css", "kit"]`, the artifacts viewer's own sizes) only in `tokens.css` and `tokens.kit.json`. `app.drop`, `app.shelf` and `app.arca` (`["css", "kit"]`) hold those apps' accents, which only the viewer's Apps home uses so far.
-- **One token can name its own outputs** with the same extension, replacing its group's list for that token: `app.splito.color.primary` is `["splito", "css", "kit"]`, so the viewer's Apps home can use Splito's violet without the rest of Splito's palette.
-- **Units:** dimensions are px (points on Apple platforms). A count with no unit is a `number`: `size.readingMeasure` is 68 characters, which CSS turns into a width with `calc(var(--size-reading-measure) * 1ch)`.
-- **Brand text** (name, byline, app names) is in the root `$extensions["dev.niduslabs.brand"]`; `scripts/tokens/brand.mjs` hands the artwork build the plain shape it reads.
-- **Outputs:** `npm run build:tokens` writes `dist/tokens/`. `npm run check:tokens` fails when a committed output is stale, a palette misses the contrast gate, or the palette tests (`npm test`) fail. The generator (`scripts/tokens/`) has no dependencies.
+- Why this format and generator, and how app palettes work: [docs/tokens.md](docs/tokens.md).
+- How apps use it (in the workspace repo): `../studio/design/language.md`, `../tools/design/MIGRATION.md`.
 
-## Rebuilding
+| Topic | How it works |
+| --- | --- |
+| Groups | `color.brand`, `color.role` (named by job), `font`, `space`, `type`, `lineHeight` (multiples of the font size, for web text), `radius`, `border`, `opacity`, `shadow`, `motion`, `size` (component sizes off the spacing scale), `app.<name>` (values one app owns) |
+| Modes | A colour's `$value` is light. Dark and the two Increase Contrast values sit in `$extensions["dev.niduslabs.modes"]`. A missing mode falls back: `darkContrast` to `dark`, the others to light |
+| Springs | Two numbers, `response` and `damping` (SwiftUI's damping fraction). The TypeScript output adds stiffness, damping and mass |
+| Units | Dimensions are px (points on Apple platforms). A count with no unit is a `number`: `size.readingMeasure` is 68 characters; CSS makes it a width with `calc(var(--size-reading-measure) * 1ch)` |
+| Brand text | Name, byline and app names, in the root `$extensions["dev.niduslabs.brand"]`. `scripts/tokens/brand.mjs` hands the artwork build the plain shape it reads |
 
-Everything is generated from `scripts/build.mjs` and `tokens.json`; change those, never the outputs by hand.
+Which outputs get a value (`$extensions["dev.niduslabs.outputs"]`):
+- **An app with its own language** (Splito) marks its group. The shared outputs leave it out; its own emitter (`scripts/tokens/emit-splito.mjs`) writes `dist/tokens/splito.ts`. Its shadows may carry a dark mode too.
+- **Values only some outputs need:**
+
+  | Group | Outputs | Holds |
+  | --- | --- | --- |
+  | `app.boards` | `["kit"]` | Drawing values, only in `tokens.kit.json` |
+  | `app.artifacts` | `["css", "kit"]` | The artifacts viewer's own sizes |
+  | `app.drop`, `app.shelf`, `app.arca` | `["css", "kit"]` | Those apps' accents, used only by the viewer's Apps home so far |
+
+- **One token can name its own outputs,** replacing its group's list: `app.splito.color.primary` is `["splito", "css", "kit"]`, so the viewer's Apps home can use Splito's violet without the rest of Splito's palette.
+
+## Build
+
+Everything is generated from `scripts/` and `tokens.json`. Change those, never the outputs.
 
 ```sh
 npm install
 npm run build
 ```
 
-The build outlines text from the Manrope and Plus Jakarta Sans files in `scripts/fonts/` (both SIL Open Font License; see the `OFL-*.txt` files there) and renders the PNGs with resvg.
+| Command | Does |
+| --- | --- |
+| `npm run build` | Artwork (`scripts/build.mjs`), then tokens |
+| `npm run build:tokens` | Writes `dist/tokens/`. Fails if a palette misses the contrast gate |
+| `npm run check:tokens` | Fails when a committed output is stale, a palette misses the contrast gate, or the palette tests fail. Run before committing |
+| `npm test` | Palette tests |
+| `npm run render:splito` | Splito's store art (below) |
+
+- The build outlines text from the Manrope and Plus Jakarta Sans files in `scripts/fonts/` (SIL Open Font License; see the `OFL-*.txt` files there) and renders PNGs with resvg.
+- The token generator (`scripts/tokens/`) has no dependencies.
 
 ### Splito's store art
 
@@ -81,8 +113,16 @@ The build outlines text from the Manrope and Plus Jakarta Sans files in `scripts
 npm run render:splito
 ```
 
-`scripts/render-splito-store-art.mjs` renders `apps/splito/store-art/art.html` to `apps/splito/screenshots/app-store/` (01–06, 1320×2868), `apps/splito/screenshots/play/` (01–06, 1080×1920) and `apps/splito/google-play-feature-graphic.png` (1024×500), re-encoded as 24-bit RGB with `pngjs`. Run it by hand after changing the art or its captures; `npm run build` doesn't touch these files.
+- `scripts/render-splito-store-art.mjs` renders `apps/splito/store-art/art.html` to:
+  - `apps/splito/screenshots/app-store/` (01–06, 1320×2868);
+  - `apps/splito/screenshots/play/` (01–06, 1080×1920);
+  - `apps/splito/google-play-feature-graphic.png` (1024×500).
+- Re-encoded as 24-bit RGB with `pngjs`.
+- Run it by hand after changing the art or its captures. `npm run build` doesn't touch these files.
+- **Engine:** Helium, through the `agent-browser` CLI (must be on `PATH`). The art is HTML and CSS (shadows, SVG paper filters, web fonts), which resvg can't draw. The script serves the folder on a free localhost port, renders in its own agent-browser session, then closes the session and the server. Never Playwright or headless Chrome.
+- **Preview:** serve `apps/splito/store-art/` with any static server and open `art.html?f=1` to `?f=6`, or `?f=fg` for the feature graphic. Add `&p=play` for the Play layout.
+- **Captures:** `captures/` holds the screens shown in the frames, all from one state of the local Splito stack, so the numbers agree across frames. Retaking one means retaking all from the same state, then checking frame 3's strips against the bill's breakdown.
 
-- **Engine:** Helium, through the `agent-browser` CLI (it must be on `PATH`). The art is HTML and CSS (shadows, SVG paper filters, web fonts), which resvg can't draw. The script serves the folder on a free localhost port, renders in its own agent-browser session, then closes the session and the server. Never Playwright or headless Chrome.
-- **Preview:** serve `apps/splito/store-art/` (any static server) and open `art.html?f=1` to `?f=6`, or `?f=fg` for the feature graphic; add `&p=play` for the Play layout.
-- **Captures:** `captures/` holds the screens shown in the frames, all from one state of the local Splito stack, so the numbers agree across frames. Retaking one means retaking all from the same state, and checking frame 3's strips against the bill's breakdown.
+## Part of the Nidus Labs workspace
+
+This repo lives in the Nidus Labs workspace (`~/Work/personal/niduslabs`). Working in it: start with the workspace guide `../AGENTS.md` and `../STATUS.md`, then this repo's [AGENTS.md](AGENTS.md).
