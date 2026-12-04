@@ -275,7 +275,9 @@ export const ROLE_MAP = {
   scrim: { light: ['n', 12, 0.2], dark: ['fixed', 'rgba(0, 0, 0, 0.36)'] },
   disabledFill: { light: ['n', 7], dark: ['n', 7] },
   toolbarIcon: { light: ['n', 11], dark: ['n', 11], more: { light: ['n', 12], dark: ['n', 12] } },
-  surfacePill: { light: ['n', 1], dark: ['n', 4] },
+  // The selected segment sits on the track: in light a near-white pill with a shadow, in dark a lighter step, since a
+  // shadow doesn't show on black. It once shared the track's step in dark, so the selection vanished.
+  surfacePill: { light: ['n', 1], dark: ['n', 6], more: { dark: ['n', 7] } },
   toolbarShade: { light: ['n', 12], dark: ['n', 12] },
   recording: { light: ['danger', 9], dark: ['danger', 11] },
   'status.success': { light: ['success', 9], dark: ['success', 9] },
@@ -422,15 +424,18 @@ const grounds = (colour, under = [BLACK, WHITE]) => ((colour.a ?? 1) >= 1 ? [col
 /** Text 4.5:1; large text, controls, icons and focus rings 3:1. */
 export const TEXT_MIN = 4.5;
 export const CONTROL_MIN = 3;
+/** A surface that must read as apart from the one under it (a selected segment on its track), without text on it. */
+export const SEPARATION_MIN = 1.15;
 /** APCA goals, reported beside the gate: body text and secondary text (Lc, absolute). */
 export const APCA_BODY = 75;
 export const APCA_SECONDARY = 60;
 
 /**
- * The contrast gate: 32 pairs, each measured on the surfaces it sits on, glass
+ * The contrast gate: 33 pairs, each measured on the surfaces it sits on, glass
  * over pure black and pure white with the worst figure kept. The solid must
  * also stand 3:1 off the page and a card (buttons, switches' on track), which
- * a deep dark solid failed. One row per pair,
+ * a deep dark solid failed. The selected segment must stand apart from its track
+ * (SEPARATION_MIN). One row per pair,
  * with the APCA Lc (worst ground, absolute) and its goal for text pairs.
  */
 export function gate(palette, mode) {
@@ -475,6 +480,7 @@ export function gate(palette, mode) {
     ['toolbarIcon', 'surfacePill', pill, CONTROL_MIN],
     ['toolbarIcon', 'surfaceBase', base, CONTROL_MIN],
     ['recording', 'surfacePill', pill, CONTROL_MIN],
+    ['surfacePill', 'track', on('track', base), SEPARATION_MIN],
   ];
   return pairs.map(([fg, bg, under, min]) => {
     const ratio = Math.min(...under.map((g) => contrast(over(p(fg), g), g)));

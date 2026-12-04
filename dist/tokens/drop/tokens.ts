@@ -187,9 +187,9 @@ export const tokens = {
       },
       "surfacePill": {
         "light": "#FFFFFF",
-        "dark": "#262826",
+        "dark": "#373A38",
         "lightContrast": "#FFFFFF",
-        "darkContrast": "#262826"
+        "darkContrast": "#4F5250"
       },
       "toolbarShade": {
         "light": "#191B19",

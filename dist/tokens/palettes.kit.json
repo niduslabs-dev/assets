@@ -287,9 +287,9 @@
         },
         "surfacePill": {
           "light": "#FDFDFD",
-          "dark": "#262829",
+          "dark": "#38393B",
           "lightContrast": "#FDFDFD",
-          "darkContrast": "#262829"
+          "darkContrast": "#505254"
         },
         "toolbarShade": {
           "light": "#1A1B1D",
@@ -635,6 +635,13 @@
             "min": 3,
             "ratio": 5.13,
             "pass": true
+          },
+          {
+            "fg": "surfacePill",
+            "bg": "track",
+            "min": 1.15,
+            "ratio": 1.15,
+            "pass": true
           }
         ],
         "dark": [
@@ -889,7 +896,7 @@
             "fg": "toolbarIcon",
             "bg": "surfacePill",
             "min": 3,
-            "ratio": 8.11,
+            "ratio": 6.33,
             "pass": true
           },
           {
@@ -903,7 +910,14 @@
             "fg": "recording",
             "bg": "surfacePill",
             "min": 3,
-            "ratio": 6.94,
+            "ratio": 5.42,
+            "pass": true
+          },
+          {
+            "fg": "surfacePill",
+            "bg": "track",
+            "min": 1.15,
+            "ratio": 1.28,
             "pass": true
           }
         ],
@@ -1175,6 +1189,13 @@
             "min": 3,
             "ratio": 5.52,
             "pass": true
+          },
+          {
+            "fg": "surfacePill",
+            "bg": "track",
+            "min": 1.15,
+            "ratio": 1.15,
+            "pass": true
           }
         ],
         "darkContrast": [
@@ -1429,7 +1450,7 @@
             "fg": "toolbarIcon",
             "bg": "surfacePill",
             "min": 3,
-            "ratio": 12.78,
+            "ratio": 6.77,
             "pass": true
           },
           {
@@ -1443,7 +1464,14 @@
             "fg": "recording",
             "bg": "surfacePill",
             "min": 3,
-            "ratio": 7.49,
+            "ratio": 3.97,
+            "pass": true
+          },
+          {
+            "fg": "surfacePill",
+            "bg": "track",
+            "min": 1.15,
+            "ratio": 1.88,
             "pass": true
           }
         ]
@@ -1732,9 +1760,9 @@
         },
         "surfacePill": {
           "light": "#FFFFFF",
-          "dark": "#262826",
+          "dark": "#373A38",
           "lightContrast": "#FFFFFF",
-          "darkContrast": "#262826"
+          "darkContrast": "#4F5250"
         },
         "toolbarShade": {
           "light": "#191B19",
@@ -2080,6 +2108,13 @@
             "min": 3,
             "ratio": 5.22,
             "pass": true
+          },
+          {
+            "fg": "surfacePill",
+            "bg": "track",
+            "min": 1.15,
+            "ratio": 1.17,
+            "pass": true
           }
         ],
         "dark": [
@@ -2334,7 +2369,7 @@
             "fg": "toolbarIcon",
             "bg": "surfacePill",
             "min": 3,
-            "ratio": 8.17,
+            "ratio": 6.33,
             "pass": true
           },
           {
@@ -2348,7 +2383,14 @@
             "fg": "recording",
             "bg": "surfacePill",
             "min": 3,
-            "ratio": 6.98,
+            "ratio": 5.41,
+            "pass": true
+          },
+          {
+            "fg": "surfacePill",
+            "bg": "track",
+            "min": 1.15,
+            "ratio": 1.29,
             "pass": true
           }
         ],
@@ -2620,6 +2662,13 @@
             "min": 3,
             "ratio": 5.6,
             "pass": true
+          },
+          {
+            "fg": "surfacePill",
+            "bg": "track",
+            "min": 1.15,
+            "ratio": 1.17,
+            "pass": true
           }
         ],
         "darkContrast": [
@@ -2874,7 +2923,7 @@
             "fg": "toolbarIcon",
             "bg": "surfacePill",
             "min": 3,
-            "ratio": 12.85,
+            "ratio": 6.84,
             "pass": true
           },
           {
@@ -2888,7 +2937,14 @@
             "fg": "recording",
             "bg": "surfacePill",
             "min": 3,
-            "ratio": 7.55,
+            "ratio": 4.02,
+            "pass": true
+          },
+          {
+            "fg": "surfacePill",
+            "bg": "track",
+            "min": 1.15,
+            "ratio": 1.87,
             "pass": true
           }
         ]
@@ -3174,9 +3230,9 @@
         },
         "surfacePill": {
           "light": "#FDFDFC",
-          "dark": "#2B2723",
+          "dark": "#3D3834",
           "lightContrast": "#FDFDFC",
-          "darkContrast": "#2B2723"
+          "darkContrast": "#56504C"
         },
         "toolbarShade": {
           "light": "#1E1916",
@@ -3522,6 +3578,13 @@
             "min": 3,
             "ratio": 5.14,
             "pass": true
+          },
+          {
+            "fg": "surfacePill",
+            "bg": "track",
+            "min": 1.15,
+            "ratio": 1.15,
+            "pass": true
           }
         ],
         "dark": [
@@ -3776,7 +3839,7 @@
             "fg": "toolbarIcon",
             "bg": "surfacePill",
             "min": 3,
-            "ratio": 8.13,
+            "ratio": 6.36,
             "pass": true
           },
           {
@@ -3790,7 +3853,14 @@
             "fg": "recording",
             "bg": "surfacePill",
             "min": 3,
-            "ratio": 6.91,
+            "ratio": 5.4,
+            "pass": true
+          },
+          {
+            "fg": "surfacePill",
+            "bg": "track",
+            "min": 1.15,
+            "ratio": 1.27,
             "pass": true
           }
         ],
@@ -4062,6 +4132,13 @@
             "min": 3,
             "ratio": 5.52,
             "pass": true
+          },
+          {
+            "fg": "surfacePill",
+            "bg": "track",
+            "min": 1.15,
+            "ratio": 1.15,
+            "pass": true
           }
         ],
         "darkContrast": [
@@ -4316,7 +4393,7 @@
             "fg": "toolbarIcon",
             "bg": "surfacePill",
             "min": 3,
-            "ratio": 12.82,
+            "ratio": 6.86,
             "pass": true
           },
           {
@@ -4330,7 +4407,14 @@
             "fg": "recording",
             "bg": "surfacePill",
             "min": 3,
-            "ratio": 7.51,
+            "ratio": 4.02,
+            "pass": true
+          },
+          {
+            "fg": "surfacePill",
+            "bg": "track",
+            "min": 1.15,
+            "ratio": 1.86,
             "pass": true
           }
         ]
@@ -4616,9 +4700,9 @@
         },
         "surfacePill": {
           "light": "#FFFFFF",
-          "dark": "#25282A",
+          "dark": "#363A3D",
           "lightContrast": "#FFFFFF",
-          "darkContrast": "#25282A"
+          "darkContrast": "#4E5255"
         },
         "toolbarShade": {
           "light": "#181B1E",
@@ -4964,6 +5048,13 @@
             "min": 3,
             "ratio": 5.22,
             "pass": true
+          },
+          {
+            "fg": "surfacePill",
+            "bg": "track",
+            "min": 1.15,
+            "ratio": 1.17,
+            "pass": true
           }
         ],
         "dark": [
@@ -5218,7 +5309,7 @@
             "fg": "toolbarIcon",
             "bg": "surfacePill",
             "min": 3,
-            "ratio": 8.18,
+            "ratio": 6.33,
             "pass": true
           },
           {
@@ -5232,7 +5323,14 @@
             "fg": "recording",
             "bg": "surfacePill",
             "min": 3,
-            "ratio": 6.95,
+            "ratio": 5.38,
+            "pass": true
+          },
+          {
+            "fg": "surfacePill",
+            "bg": "track",
+            "min": 1.15,
+            "ratio": 1.29,
             "pass": true
           }
         ],
@@ -5504,6 +5602,13 @@
             "min": 3,
             "ratio": 5.6,
             "pass": true
+          },
+          {
+            "fg": "surfacePill",
+            "bg": "track",
+            "min": 1.15,
+            "ratio": 1.17,
+            "pass": true
           }
         ],
         "darkContrast": [
@@ -5758,7 +5863,7 @@
             "fg": "toolbarIcon",
             "bg": "surfacePill",
             "min": 3,
-            "ratio": 12.86,
+            "ratio": 6.83,
             "pass": true
           },
           {
@@ -5772,7 +5877,14 @@
             "fg": "recording",
             "bg": "surfacePill",
             "min": 3,
-            "ratio": 7.5,
+            "ratio": 3.99,
+            "pass": true
+          },
+          {
+            "fg": "surfacePill",
+            "bg": "track",
+            "min": 1.15,
+            "ratio": 1.88,
             "pass": true
           }
         ]

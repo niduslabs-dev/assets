@@ -70,7 +70,7 @@ enum ThemeTokens {
             /// Glyphs on a GlassToolbar, a ModePill and an app's title row.
             static let toolbarIcon = ThemeColour(light: .init(0x535754), dark: .init(0xBEC1BE), lightContrast: .init(0x0F1110), darkContrast: .init(0xEDEFEE))
             /// The GlassToolbar capsule and circle, and the ModePill.
-            static let surfacePill = ThemeColour(light: .init(0xFFFFFF), dark: .init(0x262826), lightContrast: .init(0xFFFFFF), darkContrast: .init(0x262826))
+            static let surfacePill = ThemeColour(light: .init(0xFFFFFF), dark: .init(0x373A38), lightContrast: .init(0xFFFFFF), darkContrast: .init(0x4F5250))
             /// Hover and press shade on glass buttons, at opacity.toolbarHover or opacity.toolbarPressed.
             static let toolbarShade = ThemeColour(light: .init(0x191B19), dark: .init(0xEDEFEE), lightContrast: .init(0x0F1110), darkContrast: .init(0xEDEFEE))
             /// A recording in progress: GlassToolbar's recording state.

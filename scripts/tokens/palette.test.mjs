@@ -66,11 +66,11 @@ test("the dark solid is designed for dark, not the light one reused", () => {
   }
 });
 
-test('every palette passes the gate: 32 pairs in each look', () => {
+test('every palette passes the gate: 33 pairs in each look', () => {
   for (const [name, { roles }] of Object.entries(built)) {
     for (const mode of MODES) {
       const rows = gate(roles, mode);
-      assert.equal(rows.length, 32);
+      assert.equal(rows.length, 33);
       assert.deepEqual(rows.filter((row) => !row.pass), [], `${name} ${mode}`);
       for (const row of rows.filter((r) => r.min === 4.5)) assert.ok(row.lc > 0, `${name} ${mode} ${row.fg}: no APCA figure`);
     }
@@ -124,4 +124,13 @@ test('APCA matches the published reference values', () => {
   ];
   for (const [text, bg, lc] of known) assert.ok(Math.abs(apcaContrast(text, bg) - lc) < 1e-9, `${text} on ${bg}`);
   assert.equal(apcaContrast('#777777', '#777777'), 0);
+});
+
+test('the selected segment stands apart from its track in every look', () => {
+  for (const [name, { roles }] of Object.entries(built)) {
+    for (const mode of MODES) {
+      const row = gate(roles, mode).find((r) => r.fg === 'surfacePill' && r.bg === 'track');
+      assert.ok(row?.pass, `${name} ${mode}: pill on track ${row?.ratio.toFixed(2)}`);
+    }
+  }
 });
