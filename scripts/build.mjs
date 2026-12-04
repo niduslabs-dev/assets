@@ -12,6 +12,7 @@ import { fileURLToPath } from 'node:url';
 import { Resvg } from '@resvg/resvg-js';
 import opentype from 'opentype.js';
 
+import { keysIcon, keysSmallIcon } from './keys-icon.mjs';
 import { paneIcon, paneSmallIcon } from './pane-icon.mjs';
 import { loadBrandTokens } from './tokens/brand.mjs';
 
@@ -531,4 +532,20 @@ write('apps/pane/favicon-32.png', png(paneSmallIcon(tokens.color, 'favicon'), 32
 if (process.platform === 'darwin') {
   execFileSync('iconutil', ['-c', 'icns', join(root, 'apps/pane/Pane.iconset'), '-o', join(root, 'apps/pane/Pane.icns')]);
   console.log('apps/pane/Pane.icns');
+}
+
+// Keys: the macOS app icon (the Seal with a keyhole), drawn in scripts/keys-icon.mjs from the web
+// icon's art (scripts/keys-seal.svg). The full cut is used from 64 px up; 32 and 16 px have their own cuts.
+const keysArt = readFileSync(join(root, 'scripts/keys-seal.svg'), 'utf8');
+const keysAt = (side) => (side <= 16 ? keysSmallIcon(16) : side <= 32 ? keysSmallIcon(32) : keysIcon(keysArt));
+write('apps/keys/icon.svg', keysIcon(keysArt));
+write('apps/keys/icon-32.svg', keysSmallIcon(32));
+write('apps/keys/icon-16.svg', keysSmallIcon(16));
+for (const [name, side] of iconset) {
+  write(`apps/keys/Keys.iconset/${name}`, png(keysAt(side), side));
+}
+// iconutil ships with macOS; elsewhere the committed Keys.icns stays as it is.
+if (process.platform === 'darwin') {
+  execFileSync('iconutil', ['-c', 'icns', join(root, 'apps/keys/Keys.iconset'), '-o', join(root, 'apps/keys/Keys.icns')]);
+  console.log('apps/keys/Keys.icns');
 }
