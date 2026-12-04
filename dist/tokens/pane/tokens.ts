@@ -42,209 +42,209 @@ export const tokens = {
     },
     "role": {
       "textPrimary": {
-        "light": "#14171A",
-        "dark": "#F3F4F6",
-        "lightContrast": "#000000",
-        "darkContrast": "#FFFFFF"
+        "light": "#181B1E",
+        "dark": "#EDEFF0",
+        "lightContrast": "#0F1114",
+        "darkContrast": "#EDEFF0"
       },
       "textSecondary": {
-        "light": "#616569",
-        "dark": "#B5BABE",
-        "lightContrast": "#3B3F42",
-        "darkContrast": "#D9DDE0"
+        "light": "#52565A",
+        "dark": "#BDC1C4",
+        "lightContrast": "#494D51",
+        "darkContrast": "#C8CCCF"
       },
       "link": {
-        "light": "#0F67A1",
-        "dark": "#76C1FF",
-        "lightContrast": "#125787",
-        "darkContrast": "#8DCBFF"
+        "light": "#146095",
+        "dark": "#88BDEA",
+        "lightContrast": "#005589",
+        "darkContrast": "#93C8F6"
       },
       "actionPrimary": {
-        "light": "#1873B0",
-        "dark": "#1873B0",
-        "lightContrast": "#125787",
-        "darkContrast": "#1873B0"
+        "light": "#1771AF",
+        "dark": "#125C8F",
+        "lightContrast": "#0D6CAA",
+        "darkContrast": "#09578A"
       },
       "actionPrimaryHover": {
-        "light": "#16649B",
-        "dark": "#1577B8",
-        "lightContrast": "#0A4D79",
-        "darkContrast": "#125787"
+        "light": "#0866A1",
+        "dark": "#266799",
+        "lightContrast": "#00619B",
+        "darkContrast": "#206293"
       },
       "actionPrimaryPressed": {
-        "light": "#125787",
-        "dark": "#16649B",
-        "lightContrast": "#0F4165",
-        "darkContrast": "#0A4D79"
+        "light": "#005B92",
+        "dark": "#075281",
+        "lightContrast": "#00568A",
+        "darkContrast": "#004D7C"
       },
       "onAction": {
         "light": "#FFFFFF",
-        "dark": "#FFFFFF",
+        "dark": "#EDEFF0",
         "lightContrast": "#FFFFFF",
-        "darkContrast": "#FFFFFF"
+        "darkContrast": "#EDEFF0"
       },
       "actionSecondary": {
-        "light": "#F3F4F6",
-        "dark": "rgba(41, 45, 48, 0.9)",
-        "lightContrast": "#F3F4F6",
-        "darkContrast": "#292D30"
+        "light": "#F2F3F4",
+        "dark": "rgba(37, 40, 42, 0.9)",
+        "lightContrast": "#F2F3F4",
+        "darkContrast": "#25282A"
       },
       "surfaceBase": {
-        "light": "#FFFFFF",
-        "dark": "rgba(25, 29, 32, 0.86)",
-        "lightContrast": "#FFFFFF",
-        "darkContrast": "#202427"
+        "light": "#FDFDFD",
+        "dark": "rgba(12, 13, 15, 0.86)",
+        "lightContrast": "#FDFDFD",
+        "darkContrast": "#0C0D0F"
       },
       "surfaceBaseSolid": {
-        "light": "#FFFFFF",
-        "dark": "#202427",
-        "lightContrast": "#FFFFFF",
-        "darkContrast": "#202427"
+        "light": "#FDFDFD",
+        "dark": "#0C0D0F",
+        "lightContrast": "#FDFDFD",
+        "darkContrast": "#0C0D0F"
       },
       "surfaceCard": {
-        "light": "rgba(20, 23, 26, 0.04)",
-        "dark": "rgba(243, 244, 246, 0.06)",
-        "lightContrast": "rgba(20, 23, 26, 0.08)",
-        "darkContrast": "rgba(243, 244, 246, 0.12)"
+        "light": "#F9F9FA",
+        "dark": "#161719",
+        "lightContrast": "#F9F9FA",
+        "darkContrast": "#161719"
       },
       "surfaceRaised": {
-        "light": "#F3F4F6",
-        "dark": "rgba(41, 45, 48, 0.9)",
-        "lightContrast": "#F3F4F6",
-        "darkContrast": "#292D30"
+        "light": "#F2F3F4",
+        "dark": "#1E2123",
+        "lightContrast": "#F2F3F4",
+        "darkContrast": "#1E2123"
       },
       "surfaceMenu": {
-        "light": "#FFFFFF",
-        "dark": "rgba(33, 37, 40, 0.96)",
-        "lightContrast": "#FFFFFF",
-        "darkContrast": "#212528"
+        "light": "#FDFDFD",
+        "dark": "rgba(30, 33, 35, 0.96)",
+        "lightContrast": "#FDFDFD",
+        "darkContrast": "#1E2123"
       },
       "hairline": {
-        "light": "rgba(20, 23, 26, 0.12)",
-        "dark": "rgba(243, 244, 246, 0.12)",
-        "lightContrast": "#5B5F63",
-        "darkContrast": "#9CA1A5"
+        "light": "#DBDEE1",
+        "dark": "#363A3D",
+        "lightContrast": "#767B7F",
+        "darkContrast": "#858A8E"
       },
       "controlBoundary": {
-        "light": "#868B8F",
-        "dark": "#82878B",
-        "lightContrast": "#5B5F63",
-        "darkContrast": "#9CA1A5"
+        "light": "#808488",
+        "dark": "#7C8184",
+        "lightContrast": "#767B7F",
+        "darkContrast": "#858A8E"
       },
       "focusRing": {
-        "light": "#1873B0",
-        "dark": "#76C1FF",
-        "lightContrast": "#125787",
-        "darkContrast": "#8DCBFF"
+        "light": "#1771AF",
+        "dark": "#88BDEA",
+        "lightContrast": "#0D6CAA",
+        "darkContrast": "#93C8F6"
       },
       "switchOff": {
-        "light": "#D5D9DC",
-        "dark": "#474B4E",
-        "lightContrast": "#D5D9DC",
-        "darkContrast": "#474B4E"
+        "light": "#D0D3D7",
+        "dark": "#45484B",
+        "lightContrast": "#C9CDD1",
+        "darkContrast": "#4E5255"
       },
       "highlight": {
-        "light": "rgba(24, 115, 176, 0.1)",
-        "dark": "rgba(90, 180, 251, 0.16)",
-        "lightContrast": "rgba(24, 115, 176, 0.2)",
-        "darkContrast": "rgba(90, 180, 251, 0.3)"
+        "light": "#DCEDFC",
+        "dark": "#192B3B",
+        "lightContrast": "#CEE5FA",
+        "darkContrast": "#1D3447"
       },
       "openRing": {
-        "light": "rgba(24, 115, 176, 0.25)",
-        "dark": "rgba(90, 180, 251, 0.35)",
-        "lightContrast": "rgba(24, 115, 176, 0.25)",
-        "darkContrast": "rgba(90, 180, 251, 0.35)"
+        "light": "#A7CCEC",
+        "dark": "#284E6D",
+        "lightContrast": "#6A9CC6",
+        "darkContrast": "#1F547D"
       },
       "track": {
-        "light": "rgba(20, 23, 26, 0.08)",
-        "dark": "rgba(243, 244, 246, 0.1)",
-        "lightContrast": "rgba(20, 23, 26, 0.08)",
-        "darkContrast": "rgba(243, 244, 246, 0.1)"
+        "light": "#EBEDEE",
+        "dark": "#25282A",
+        "lightContrast": "#EBEDEE",
+        "darkContrast": "#25282A"
       },
       "glassTint": {
-        "light": "#191D20",
-        "dark": "#191D20",
-        "lightContrast": "#191D20",
-        "darkContrast": "#191D20"
+        "light": "#161719",
+        "dark": "#161719",
+        "lightContrast": "#161719",
+        "darkContrast": "#161719"
       },
       "scrim": {
-        "light": "rgba(20, 23, 26, 0.2)",
+        "light": "rgba(24, 27, 30, 0.2)",
         "dark": "rgba(0, 0, 0, 0.36)",
-        "lightContrast": "rgba(20, 23, 26, 0.2)",
+        "lightContrast": "rgba(15, 17, 20, 0.2)",
         "darkContrast": "rgba(0, 0, 0, 0.36)"
       },
       "disabledFill": {
-        "light": "#C5CACD",
-        "dark": "#474B4E",
-        "lightContrast": "#C5CACD",
-        "darkContrast": "#474B4E"
+        "light": "#D0D3D7",
+        "dark": "#45484B",
+        "lightContrast": "#C9CDD1",
+        "darkContrast": "#4E5255"
       },
       "toolbarIcon": {
-        "light": "#3B3F42",
-        "dark": "#D3D7DA",
-        "lightContrast": "#14171A",
-        "darkContrast": "#F3F4F6"
+        "light": "#52565A",
+        "dark": "#BDC1C4",
+        "lightContrast": "#0F1114",
+        "darkContrast": "#EDEFF0"
       },
       "surfacePill": {
-        "light": "#FFFFFF",
-        "dark": "#292D30",
-        "lightContrast": "#FFFFFF",
-        "darkContrast": "#292D30"
+        "light": "#FDFDFD",
+        "dark": "#25282A",
+        "lightContrast": "#FDFDFD",
+        "darkContrast": "#25282A"
       },
       "toolbarShade": {
-        "light": "#14171A",
-        "dark": "#F3F4F6",
-        "lightContrast": "#14171A",
-        "darkContrast": "#F3F4F6"
+        "light": "#181B1E",
+        "dark": "#EDEFF0",
+        "lightContrast": "#0F1114",
+        "darkContrast": "#EDEFF0"
       },
       "recording": {
-        "light": "#D93649",
-        "dark": "#FF5667",
-        "lightContrast": "#B02436",
-        "darkContrast": "#FE7883"
+        "light": "#CC2D41",
+        "dark": "#FF8385",
+        "lightContrast": "#C6263C",
+        "darkContrast": "#FF9091"
       },
       "status": {
         "success": {
-          "light": "#1F7B43",
-          "dark": "#1F7B43",
-          "lightContrast": "#165D32",
-          "darkContrast": "#1F7B43"
+          "light": "#007D4B",
+          "dark": "#00663C",
+          "lightContrast": "#007747",
+          "darkContrast": "#006038"
         },
         "good": {
-          "light": "#1F7B43",
-          "dark": "#A4D2A3",
-          "lightContrast": "#165D32",
-          "darkContrast": "#C2E1C1"
+          "light": "#006A3F",
+          "dark": "#56BF86",
+          "lightContrast": "#005F38",
+          "darkContrast": "#5FC78D"
         },
         "warning": {
-          "light": "#B75923",
-          "dark": "#F79E57",
-          "lightContrast": "#8E4418",
-          "darkContrast": "#FFC08E"
+          "light": "#AA7F00",
+          "dark": "#D2A32D",
+          "lightContrast": "#A17800",
+          "darkContrast": "#DBAB38"
         },
         "warningText": {
-          "light": "#6B4300",
-          "dark": "#F5D3A1",
-          "lightContrast": "#4A2F00",
-          "darkContrast": "#FFE7C4"
+          "light": "#765700",
+          "dark": "#FFEABE",
+          "lightContrast": "#694E00",
+          "darkContrast": "#FFEDC7"
         },
         "warningFill": {
-          "light": "#FFF4E0",
-          "dark": "rgba(255, 168, 97, 0.14)",
-          "lightContrast": "#FFF4E0",
-          "darkContrast": "rgba(255, 168, 97, 0.2)"
+          "light": "#F9F2E3",
+          "dark": "#2C2004",
+          "lightContrast": "#F9F2E3",
+          "darkContrast": "#2C2004"
         },
         "danger": {
-          "light": "#C4223C",
-          "dark": "#FE9BA2",
-          "lightContrast": "#9E192E",
-          "darkContrast": "#FFAFB3"
+          "light": "#B31A33",
+          "dark": "#FF8385",
+          "lightContrast": "#A60129",
+          "darkContrast": "#FF9091"
         },
         "dangerFill": {
-          "light": "#FDECEC",
-          "dark": "rgba(254, 87, 107, 0.14)",
-          "lightContrast": "#FDECEC",
-          "darkContrast": "rgba(254, 87, 107, 0.2)"
+          "light": "#FFEEED",
+          "dark": "#391416",
+          "lightContrast": "#FFEEED",
+          "darkContrast": "#391416"
         }
       }
     }
@@ -862,6 +862,156 @@ export const tokens = {
           "paddingX": 7,
           "outline": 1.5
         }
+      }
+    }
+  },
+  "scale": {
+    "accent": {
+      "1": {
+        "light": "#FBFDFF",
+        "dark": "#0A1014",
+        "lightContrast": "#FBFDFF",
+        "darkContrast": "#0A1014"
+      },
+      "2": {
+        "light": "#F5FAFF",
+        "dark": "#10181F",
+        "lightContrast": "#F5FAFF",
+        "darkContrast": "#10181F"
+      },
+      "3": {
+        "light": "#E9F4FE",
+        "dark": "#16232E",
+        "lightContrast": "#E9F4FE",
+        "darkContrast": "#16232E"
+      },
+      "4": {
+        "light": "#DCEDFC",
+        "dark": "#192B3B",
+        "lightContrast": "#DCEDFC",
+        "darkContrast": "#192B3B"
+      },
+      "5": {
+        "light": "#CEE5FA",
+        "dark": "#1D3447",
+        "lightContrast": "#CEE5FA",
+        "darkContrast": "#1D3447"
+      },
+      "6": {
+        "light": "#BDDBF4",
+        "dark": "#213F57",
+        "lightContrast": "#B7D5EE",
+        "darkContrast": "#29465F"
+      },
+      "7": {
+        "light": "#A7CCEC",
+        "dark": "#284E6D",
+        "lightContrast": "#9FC4E4",
+        "darkContrast": "#2C5271"
+      },
+      "8": {
+        "light": "#71A3CD",
+        "dark": "#1F547D",
+        "lightContrast": "#6A9CC6",
+        "darkContrast": "#1F547D"
+      },
+      "9": {
+        "light": "#1771AF",
+        "dark": "#125C8F",
+        "lightContrast": "#0D6CAA",
+        "darkContrast": "#09578A"
+      },
+      "10": {
+        "light": "#0866A1",
+        "dark": "#266799",
+        "lightContrast": "#00619B",
+        "darkContrast": "#206293"
+      },
+      "11": {
+        "light": "#146095",
+        "dark": "#88BDEA",
+        "lightContrast": "#005589",
+        "darkContrast": "#93C8F6"
+      },
+      "12": {
+        "light": "#072B46",
+        "dark": "#DCEFFF",
+        "lightContrast": "#001F37",
+        "darkContrast": "#E1F1FF"
+      }
+    },
+    "neutral": {
+      "1": {
+        "light": "#FDFDFD",
+        "dark": "#0C0D0F",
+        "lightContrast": "#FDFDFD",
+        "darkContrast": "#0C0D0F"
+      },
+      "2": {
+        "light": "#F9F9FA",
+        "dark": "#161719",
+        "lightContrast": "#F9F9FA",
+        "darkContrast": "#161719"
+      },
+      "3": {
+        "light": "#F2F3F4",
+        "dark": "#1E2123",
+        "lightContrast": "#F2F3F4",
+        "darkContrast": "#1E2123"
+      },
+      "4": {
+        "light": "#EBEDEE",
+        "dark": "#25282A",
+        "lightContrast": "#EBEDEE",
+        "darkContrast": "#25282A"
+      },
+      "5": {
+        "light": "#E4E6E9",
+        "dark": "#2C2F32",
+        "lightContrast": "#E4E6E9",
+        "darkContrast": "#2C2F32"
+      },
+      "6": {
+        "light": "#DBDEE1",
+        "dark": "#363A3D",
+        "lightContrast": "#D6D9DD",
+        "darkContrast": "#3E4144"
+      },
+      "7": {
+        "light": "#D0D3D7",
+        "dark": "#45484B",
+        "lightContrast": "#C9CDD1",
+        "darkContrast": "#4E5255"
+      },
+      "8": {
+        "light": "#808488",
+        "dark": "#7C8184",
+        "lightContrast": "#767B7F",
+        "darkContrast": "#858A8E"
+      },
+      "9": {
+        "light": "#707478",
+        "dark": "#92969A",
+        "lightContrast": "#666B6E",
+        "darkContrast": "#9CA0A4"
+      },
+      "10": {
+        "light": "#606468",
+        "dark": "#A8ADB1",
+        "lightContrast": "#575B5E",
+        "darkContrast": "#B3B7BC"
+      },
+      "11": {
+        "light": "#52565A",
+        "dark": "#BDC1C4",
+        "lightContrast": "#494D51",
+        "darkContrast": "#C8CCCF"
+      },
+      "12": {
+        "light": "#181B1E",
+        "dark": "#EDEFF0",
+        "lightContrast": "#0F1114",
+        "darkContrast": "#EDEFF0"
       }
     }
   }

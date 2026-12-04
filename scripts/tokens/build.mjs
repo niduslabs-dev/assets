@@ -5,9 +5,10 @@
  * the outputs. `--check` exits 1 when a committed output is stale.
  *
  * Each app with a palette (`app.<name>.palette`) also gets its own outputs in
- * `dist/tokens/<name>/`, with every `color.role` generated from its inputs
- * (`palette.mjs`). Every palette must pass the contrast gate in all four
- * looks, or the build and the check fail.
+ * `dist/tokens/<name>/`: its two 12-step scales (`scale.accent.*`,
+ * `scale.neutral.*`) and every `color.role` mapped to a step (`palette.mjs`).
+ * Every palette must pass the contrast gate in all four looks, or the build
+ * and the check fail.
  */
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -20,7 +21,7 @@ import { swiftFile } from './emit-swift.mjs';
 import { typescriptFile } from './emit-ts.mjs';
 import { splitoFile } from './emit-splito.mjs';
 import { flatten, rgba, scopedGroups } from './model.mjs';
-import { MODES, gate, generate, isPaletteInput, paletteInputs, readSteps, sharedPalette } from './palette.mjs';
+import { MODES, STEPS, checkRoles, gate, generate, isPaletteInput, paletteInputs } from './palette.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const outDir = join(root, 'dist', 'tokens');
@@ -43,8 +44,7 @@ const tokensWith = (output) =>
 const kitTokens = tokensWith('kit');
 
 // ---- Palettes: generate, gate, check the tokens that must match a role.
-const shared = sharedPalette(tokens);
-const steps = readSteps(shared, shared.actionPrimary.light);
+checkRoles(tokens);
 const inputs = paletteInputs(source);
 const palettes = {};
 let failures = 0;
@@ -53,7 +53,7 @@ const fail = (message) => {
   console.error(message);
 };
 for (const [name, input] of Object.entries(inputs)) {
-  const palette = generate(input, steps);
+  const { roles: palette, scales, statusHue, distance } = generate(input);
   const gates = Object.fromEntries(MODES.map((mode) => [mode, gate(palette, mode)]));
   for (const mode of MODES) {
     for (const row of gates[mode].filter((r) => !r.pass)) {
@@ -74,7 +74,7 @@ for (const [name, input] of Object.entries(inputs)) {
       }
     }
   }
-  palettes[name] = { input, palette, gates };
+  palettes[name] = { input, palette, scales, statusHue, distance, gates };
 }
 
 /** A generated colour as a token-file value. */
@@ -84,10 +84,27 @@ function colourValue({ r, g, b, a }) {
   return value;
 }
 
-/** An app's tokens: the shared ones with each role from its palette, plus its own `app.<name>` group. */
-function appTokens(name, palette) {
+const SCALE_NAMES = { accent: 'its accent', neutral: 'its neutral' };
+/** An app's two scales as colour tokens, `scale.accent.1` to `scale.neutral.12`, a value per look. */
+function scaleTokens(name, scales) {
+  return Object.keys(SCALE_NAMES).flatMap((which) =>
+    Array.from({ length: STEPS }, (_, i) => {
+      const modes = Object.fromEntries(MODES.map((mode) => [mode, colourValue(scales[mode][which][i])]));
+      return {
+        path: `scale.${which}.${i + 1}`,
+        type: 'color',
+        value: modes.light,
+        modes,
+        description: `Step ${i + 1} of ${SCALE_NAMES[which]} scale (palette.mjs).`,
+      };
+    }),
+  );
+}
+
+/** An app's tokens: the shared ones with each role from its palette, its scales, and its own `app.<name>` group. */
+function appTokens(name, palette, scales) {
   const own = all.filter((token) => token.path.startsWith(`app.${name}.`) && outputsOf(token) !== null);
-  return [...tokens, ...own].map((token) => {
+  return [...tokens, ...scaleTokens(name, scales), ...own].map((token) => {
     const role = token.path.startsWith('color.role.') && token.path.slice('color.role.'.length);
     if (!role) return token;
     const modes = Object.fromEntries(MODES.map((mode) => [mode, colourValue(palette[role][mode])]));
@@ -108,14 +125,14 @@ const outputs = {
   'tokens.kit.json': kitJson(kitTokens),
   'palettes.kit.json': palettesJson(palettes),
 };
-for (const [name, { input, palette }] of Object.entries(palettes)) {
+for (const [name, { input, palette, scales }] of Object.entries(palettes)) {
   for (const output of input.outputs) {
     if (output === 'splito') {
       outputs['splito.ts'] = splitoFile(all, palette, input.roleKeys);
       continue;
     }
     if (!APP_OUTPUTS[output]) throw new Error(`app.${name}.palette: unknown output ${output}`);
-    const [file, text] = APP_OUTPUTS[output](name, appTokens(name, palette));
+    const [file, text] = APP_OUTPUTS[output](name, appTokens(name, palette, scales));
     outputs[file] = text;
   }
 }

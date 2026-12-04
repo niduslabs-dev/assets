@@ -52,10 +52,14 @@ function familyOf(node, sourceFamilies) {
   return sourceFamilies.get(node.family.$token.path) ?? '.system';
 }
 
+/** A Swift name for a token key: a scale step (`1`) becomes `step1`. */
+const memberName = (key) => (/^\d/.test(key) ? `step${key}` : key);
+
 function emit(node, depth, sourceFamilies) {
   const pad = INDENT.repeat(depth);
   const lines = [];
-  for (const [key, child] of Object.entries(node)) {
+  for (const [rawKey, child] of Object.entries(node)) {
+    const key = memberName(rawKey);
     if (child.$token) {
       lines.push(...tokenLine(key, child.$token).split('\n').map((line) => pad + line));
     } else if (isSpring(child)) {
