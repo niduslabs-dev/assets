@@ -318,7 +318,7 @@
   --scale-neutral-10: #69625D;
   --scale-neutral-11: #5B544F;
   --scale-neutral-12: #1E1916;
-  --app-keys-color-accent: #297E65;
+  --app-keys-color-accent: #AC5327;
 }
 
 [data-theme="dark"] {
@@ -384,6 +384,7 @@
   --scale-neutral-10: #B2ABA5;
   --scale-neutral-11: #C5BFBA;
   --scale-neutral-12: #F1EEEC;
+  --app-keys-color-accent: #EB9461;
 }
 
 [data-contrast="more"], [data-contrast="more"] [data-theme="light"] {
@@ -425,7 +426,7 @@
   --scale-neutral-10: #605954;
   --scale-neutral-11: #524B46;
   --scale-neutral-12: #140F0C;
-  --app-keys-color-accent: #1E604D;
+  --app-keys-color-accent: #A64E20;
 }
 
 [data-theme="dark"][data-contrast="more"], [data-contrast="more"] [data-theme="dark"] {
@@ -509,7 +510,7 @@
   --scale-neutral-10: #BDB6B0;
   --scale-neutral-11: #D0CBC6;
   --scale-neutral-12: #F1EEEC;
-  --app-keys-color-accent: #297E65;
+  --app-keys-color-accent: #F49C69;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -576,6 +577,7 @@
     --scale-neutral-10: #B2ABA5;
     --scale-neutral-11: #C5BFBA;
     --scale-neutral-12: #F1EEEC;
+    --app-keys-color-accent: #EB9461;
   }
 }
 
@@ -619,7 +621,7 @@
     --scale-neutral-10: #605954;
     --scale-neutral-11: #524B46;
     --scale-neutral-12: #140F0C;
-    --app-keys-color-accent: #1E604D;
+    --app-keys-color-accent: #A64E20;
   }
 }
 
@@ -705,6 +707,6 @@
     --scale-neutral-10: #BDB6B0;
     --scale-neutral-11: #D0CBC6;
     --scale-neutral-12: #F1EEEC;
-    --app-keys-color-accent: #297E65;
+    --app-keys-color-accent: #F49C69;
   }
 }

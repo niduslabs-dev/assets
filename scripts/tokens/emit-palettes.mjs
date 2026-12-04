@@ -26,7 +26,7 @@ export function palettesJson(palettes) {
         contrast: input.contrast,
         darkGround: input.darkGround,
         darkSolid: input.darkSolid,
-        ...(input.accentHueDark === undefined ? {} : { accentHueDark: input.accentHueDark }),
+        ...Object.fromEntries(['accentHueDark', 'darkTint', 'lightGround'].filter((key) => input[key] !== undefined).map((key) => [key, input[key]])),
         ...(Object.keys(input.statusHues).length ? { statusHues: input.statusHues } : {}),
       },
       scales: Object.fromEntries(

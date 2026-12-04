@@ -90,15 +90,15 @@ export const tokens = {
         "darkContrast": "#25282A"
       },
       "surfaceBase": {
-        "light": "#FDFDFD",
+        "light": "#FFFFFF",
         "dark": "rgba(12, 13, 15, 0.86)",
-        "lightContrast": "#FDFDFD",
+        "lightContrast": "#FFFFFF",
         "darkContrast": "#0C0D0F"
       },
       "surfaceBaseSolid": {
-        "light": "#FDFDFD",
+        "light": "#FFFFFF",
         "dark": "#0C0D0F",
-        "lightContrast": "#FDFDFD",
+        "lightContrast": "#FFFFFF",
         "darkContrast": "#0C0D0F"
       },
       "surfaceCard": {
@@ -114,21 +114,21 @@ export const tokens = {
         "darkContrast": "#1E2123"
       },
       "surfaceMenu": {
-        "light": "#FDFDFD",
+        "light": "#FFFFFF",
         "dark": "rgba(30, 33, 35, 0.96)",
-        "lightContrast": "#FDFDFD",
+        "lightContrast": "#FFFFFF",
         "darkContrast": "#1E2123"
       },
       "hairline": {
         "light": "#DBDEE1",
         "dark": "#363A3D",
-        "lightContrast": "#767B7F",
+        "lightContrast": "#787C80",
         "darkContrast": "#858A8E"
       },
       "controlBoundary": {
-        "light": "#808488",
+        "light": "#818589",
         "dark": "#7C8184",
-        "lightContrast": "#767B7F",
+        "lightContrast": "#787C80",
         "darkContrast": "#858A8E"
       },
       "focusRing": {
@@ -186,9 +186,9 @@ export const tokens = {
         "darkContrast": "#EDEFF0"
       },
       "surfacePill": {
-        "light": "#FDFDFD",
+        "light": "#FFFFFF",
         "dark": "#25282A",
-        "lightContrast": "#FDFDFD",
+        "lightContrast": "#FFFFFF",
         "darkContrast": "#25282A"
       },
       "toolbarShade": {
@@ -942,9 +942,9 @@ export const tokens = {
     },
     "neutral": {
       "1": {
-        "light": "#FDFDFD",
+        "light": "#FFFFFF",
         "dark": "#0C0D0F",
-        "lightContrast": "#FDFDFD",
+        "lightContrast": "#FFFFFF",
         "darkContrast": "#0C0D0F"
       },
       "2": {
@@ -984,21 +984,21 @@ export const tokens = {
         "darkContrast": "#4E5255"
       },
       "8": {
-        "light": "#808488",
+        "light": "#818589",
         "dark": "#7C8184",
-        "lightContrast": "#767B7F",
+        "lightContrast": "#787C80",
         "darkContrast": "#858A8E"
       },
       "9": {
-        "light": "#707478",
+        "light": "#707579",
         "dark": "#92969A",
-        "lightContrast": "#666B6E",
+        "lightContrast": "#676C6F",
         "darkContrast": "#9CA0A4"
       },
       "10": {
         "light": "#606468",
         "dark": "#A8ADB1",
-        "lightContrast": "#575B5E",
+        "lightContrast": "#575B5F",
         "darkContrast": "#B3B7BC"
       },
       "11": {

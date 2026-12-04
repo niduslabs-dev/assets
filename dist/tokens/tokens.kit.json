@@ -1942,11 +1942,11 @@
     },
     "app.keys.color.accent": {
       "type": "color",
-      "light": "#297E65",
-      "dark": "#297E65",
-      "lightContrast": "#1E604D",
-      "darkContrast": "#297E65",
-      "description": "Keys' colour: its palette's actionPrimary, the verdigris of the Seal's wax. The build fails if it drifts from the palette. Its tile on the artifacts viewer."
+      "light": "#AC5327",
+      "dark": "#EB9461",
+      "lightContrast": "#A64E20",
+      "darkContrast": "#F49C69",
+      "description": "Keys' colour: its palette's actionPrimary, copper (adopted 2026-12-04). The build fails if it drifts from the palette. Its tile on the artifacts viewer."
     },
     "app.pane.color.accent": {
       "type": "color",

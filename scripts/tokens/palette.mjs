@@ -129,17 +129,20 @@ function solve(hue, chroma, ground, target, { lighter, cap = 1, floor = 0, start
  * `accent`, `status` (the accent's curve, with more chroma in its text) or `neutral`; `solidText` is the colour the solid
  * carries, which sets how light the solid is.
  */
-export function scale({ kind, hue, chroma, mode, contrast: c, ground, solid, solidText, iconSolid = false, tintHue = hue }) {
+export function scale({ kind, hue, chroma, mode, contrast: c, ground, solid, solidText, iconSolid = false, tintHue = hue, darkTint = 1, lightGround }) {
   const dark = isDark(mode);
   const curve = kind === 'neutral' ? 'neutral' : 'accent';
   const profile = CHROMA[kind][dark ? 'dark' : 'light'];
   const spread = lerp(...BORDER_SPREAD, c);
   const at = (t) => lerp(...t, c);
-  const chromaAt = (i, L) => chroma * profile[i] * (kind === 'neutral' && !dark ? taper(L) : 1);
+  // darkTint strengthens dark accent tints (steps 2–7) for an app whose accent tiles must stay rich, as Splito's do.
+  const tint = (i) => (dark && kind === 'accent' && i >= 1 && i <= 6 ? darkTint : 1);
+  const chromaAt = (i, L) => chroma * profile[i] * tint(i) * (kind === 'neutral' && !dark ? taper(L) : 1);
   const L = [];
   for (let i = 0; i < 7; i += 1) {
     const border = i >= 5;
     if (dark) L.push(ground + DARK_LIFT[curve][i] * (border ? spread : 1));
+    else if (i === 0 && kind === 'neutral' && lightGround !== undefined) L.push(lightGround);
     else L.push(1 - (1 - LIGHT_L[curve][i]) * (border ? spread : 1));
   }
   const colourAt = (i) => fromOklch({ L: L[i], C: chromaAt(i, L[i]), H: hue });
@@ -319,13 +322,13 @@ export function generate(inputs) {
   const build = (mode, hues) => {
     const c = clamp(inputs.contrast + (isMore(mode) ? MORE_CONTRAST : 0), 0, 1);
     const ground = inputs.darkGround;
-    const common = { mode, contrast: c, ground, solid: inputs.darkSolid };
+    const common = { mode, contrast: c, ground, solid: inputs.darkSolid, lightGround: inputs.lightGround };
     const n = scale({ ...common, kind: 'neutral', hue: inputs.neutralHue, chroma: inputs.neutralTint });
     const toRgb = (s) => s.steps.map((x) => fromOklch(x));
     const nRgb = toRgb(n);
     const glow = isDark(mode) && inputs.darkSolid === 'glow';
     const solidText = !isDark(mode) ? parse('#FFFFFF') : glow ? nRgb[0] : nRgb[11];
-    const a = scale({ ...common, kind: 'accent', hue: isDark(mode) ? (inputs.accentHueDark ?? inputs.accentHue) : inputs.accentHue, chroma: inputs.accentChroma, solidText, tintHue: inputs.neutralHue });
+    const a = scale({ ...common, kind: 'accent', hue: isDark(mode) ? (inputs.accentHueDark ?? inputs.accentHue) : inputs.accentHue, chroma: inputs.accentChroma, solidText, tintHue: inputs.neutralHue, darkTint: inputs.darkTint ?? 1 });
     const status = Object.fromEntries(
       Object.entries(STATUS).map(([name, { chroma, iconSolid }]) => [
         name,
@@ -511,7 +514,7 @@ export function paletteInputs(source) {
     out[name] = {
       ...Object.fromEntries(NUMBER_INPUTS.map((key) => [key, read(key)])),
       darkSolid,
-      accentHueDark: typeof p.accentHueDark?.$value === 'number' ? p.accentHueDark.$value : undefined,
+      ...Object.fromEntries(OPTIONAL_INPUTS.filter((key) => typeof p[key]?.$value === 'number').map((key) => [key, p[key].$value])),
       statusHues: ext.statusHues ?? {},
       outputs: ext.outputs ?? [],
       overrides: ext.overrides ?? [],
@@ -522,8 +525,12 @@ export function paletteInputs(source) {
   return out;
 }
 
-/** Optional number inputs: the accent's hue in dark, when the same hue reads too pink or too green at a glow's lightness. */
-export const OPTIONAL_INPUTS = ['accentHueDark'];
+/**
+ * Optional number inputs: `accentHueDark`, the accent's hue in dark when the same hue reads too pink or too green at a
+ * glow's lightness; `darkTint`, a multiplier on the dark accent tints' chroma (default 1); `lightGround`, the light
+ * step 1's lightness (default 0.993, a whisper off white; 1 is pure white, as Mac windows are).
+ */
+export const OPTIONAL_INPUTS = ['accentHueDark', 'darkTint', 'lightGround'];
 
 /** Whether a token path is a palette input, which no output carries as a token. */
 export const isPaletteInput = (path) => /^app\.[^.]+\.palette\./.test(path);

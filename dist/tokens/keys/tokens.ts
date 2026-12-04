@@ -867,10 +867,10 @@ export const tokens = {
     "keys": {
       "color": {
         "accent": {
-          "light": "#297E65",
-          "dark": "#297E65",
-          "lightContrast": "#1E604D",
-          "darkContrast": "#297E65"
+          "light": "#AC5327",
+          "dark": "#EB9461",
+          "lightContrast": "#A64E20",
+          "darkContrast": "#F49C69"
         }
       }
     }
