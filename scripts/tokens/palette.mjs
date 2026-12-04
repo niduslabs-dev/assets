@@ -21,7 +21,7 @@
  * Settled with Jatin on 2026-12-04 (`studio/plans/app-palettes.md` and the
  * Identity › App palettes boards, in the workspace repo).
  */
-import { contrast, deltaE, fromOklch, over, parse, toOklch } from './colour.mjs';
+import { contrast, deltaE, fromOklch, luminance, over, parse, toOklch } from './colour.mjs';
 import { apcaContrast } from './apca.mjs';
 
 export const PALETTE_EXTENSION = 'dev.niduslabs.palette';
@@ -45,13 +45,13 @@ const LIGHT_L = {
 /** Dark steps 1–7 as lifts above the ground: each surface a visible step lighter. */
 const DARK_LIFT = {
   neutral: [0, 0.045, 0.085, 0.115, 0.145, 0.185, 0.24],
-  accent: [0.008, 0.045, 0.09, 0.122, 0.155, 0.195, 0.25],
+  accent: [0.008, 0.045, 0.1, 0.145, 0.175, 0.205, 0.255],
 };
 /** Chroma of each step as a share of the input chroma. Accent peaks at the solid; dark runs lower. */
 const CHROMA = {
   accent: {
     light: [0.03, 0.07, 0.14, 0.22, 0.3, 0.38, 0.48, 0.66, 1, 0.97, 0.88, 0.5],
-    dark: [0.1, 0.14, 0.22, 0.3, 0.36, 0.44, 0.54, 0.7, 0.86, 0.82, 0.68, 0.3],
+    dark: [0.1, 0.14, 0.24, 0.32, 0.38, 0.44, 0.54, 0.7, 0.96, 0.92, 0.7, 0.3],
   },
   status: {
     light: [0.03, 0.07, 0.14, 0.22, 0.3, 0.38, 0.48, 0.66, 1, 0.97, 0.95, 0.6],
@@ -86,7 +86,7 @@ const TARGET = {
     icon: [3.3, 4],
     accentText: [7, 9],
     // Status text stays lower in dark so it keeps its colour: a pale red reads as pink.
-    statusText: [6.2, 7.5],
+    statusText: [6.8, 8],
     neutralText: [7.8, 10],
     accentStrong: [12, 15],
     neutralStrong: [14, 16],
@@ -206,7 +206,7 @@ export const STATUS_SHARE = 0.1;
 export const STATUS_CAP = 5;
 /** A status must sit at least this far (ΔE in OKLab ×100) from the accent's solid and text, or its hue turns away. */
 export const STATUS_MIN_DE = 10;
-const REPEL_MAX = 10;
+const REPEL_MAX = 15;
 /** A turn that gains less ΔE than this isn't worth bending the status's hue. */
 const REPEL_WORTH = 1;
 /** Status chroma follows the accent's, inside these bounds. */
@@ -257,7 +257,8 @@ export const ROLE_MAP = {
   actionSecondary: { light: ['n', 3], dark: ['n', 4, 0.9], more: { dark: ['n', 4] } },
   surfaceBase: { light: ['n', 1], dark: ['n', 1, 0.86], more: { dark: ['n', 1] } },
   surfaceBaseSolid: { light: ['n', 1], dark: ['n', 1] },
-  surfaceCard: { light: ['n', 2], dark: ['n', 2] },
+  // In dark a card is light laid over what it sits on (step 2 over the ground), so a selected menu row lifts off the menu.
+  surfaceCard: { light: ['n', 2], dark: ['lift', 2] },
   surfaceRaised: { light: ['n', 3], dark: ['n', 3] },
   surfaceMenu: { light: ['n', 1], dark: ['n', 3, 0.96], more: { dark: ['n', 3] } },
   hairline: { light: ['n', 6], dark: ['n', 6], more: { light: ['n', 8], dark: ['n', 8] } },
@@ -309,7 +310,10 @@ const roleSpec = (role, mode) => {
 export function generate(inputs) {
   const scales = {};
   const statusHue = {};
-  for (const [name, { hue }] of Object.entries(STATUS)) statusHue[name] = hue + nudge(hue, inputs.accentHue);
+  for (const [name, { hue }] of Object.entries(STATUS)) {
+    const home = inputs.statusHues?.[name] ?? hue;
+    statusHue[name] = home + nudge(home, inputs.accentHue);
+  }
   const statusWeight = clamp(Math.sqrt(inputs.accentChroma / STATUS_REFERENCE_CHROMA), ...STATUS_WEIGHT);
 
   const build = (mode, hues) => {
@@ -321,7 +325,7 @@ export function generate(inputs) {
     const nRgb = toRgb(n);
     const glow = isDark(mode) && inputs.darkSolid === 'glow';
     const solidText = !isDark(mode) ? parse('#FFFFFF') : glow ? nRgb[0] : nRgb[11];
-    const a = scale({ ...common, kind: 'accent', hue: inputs.accentHue, chroma: inputs.accentChroma, solidText, tintHue: inputs.neutralHue });
+    const a = scale({ ...common, kind: 'accent', hue: isDark(mode) ? (inputs.accentHueDark ?? inputs.accentHue) : inputs.accentHue, chroma: inputs.accentChroma, solidText, tintHue: inputs.neutralHue });
     const status = Object.fromEntries(
       Object.entries(STATUS).map(([name, { chroma, iconSolid }]) => [
         name,
@@ -342,6 +346,7 @@ export function generate(inputs) {
         if (from === 'fixed') colour = parse(step);
         else if (from === 'onSolid') colour = s.solidText;
         else if (from === 'nDark') colour = raw.dark.nRgb[step - 1];
+        else if (from === 'lift') colour = liftTo(s.nRgb[step - 1], s.nRgb[0], s.nRgb[11]);
         else {
           const sc = from === 'n' ? s.n : from === 'a' ? s.a : s.status[from];
           colour = fromOklch(step === 'pressed' ? sc.pressed : sc.steps[step - 1]);
@@ -389,6 +394,23 @@ export function generate(inputs) {
   return { roles, scales, statusHue, distance };
 }
 
+/** `top` at the alpha that, over `ground`, matches `target`'s luminance. */
+function liftTo(target, ground, top) {
+  const y = luminance(target);
+  const y0 = luminance(ground);
+  const y1 = luminance(top);
+  const lin = (alpha) => luminance(over({ ...top, a: alpha }, ground));
+  let lo = 0;
+  let hi = 1;
+  for (let i = 0; i < 30; i += 1) {
+    const mid = (lo + hi) / 2;
+    if (lin(mid) < y) lo = mid;
+    else hi = mid;
+  }
+  const alpha = y1 === y0 ? 0 : Math.round(((lo + hi) / 2) * 1000) / 1000;
+  return { ...top, a: alpha };
+}
+
 const BLACK = parse('#000000');
 const WHITE = parse('#FFFFFF');
 /** A surface's opaque grounds: itself, or over pure black and pure white when it is glass. */
@@ -402,8 +424,10 @@ export const APCA_BODY = 75;
 export const APCA_SECONDARY = 60;
 
 /**
- * The contrast gate: 30 pairs, each measured on the surfaces it sits on, glass
- * over pure black and pure white with the worst figure kept. One row per pair,
+ * The contrast gate: 32 pairs, each measured on the surfaces it sits on, glass
+ * over pure black and pure white with the worst figure kept. The solid must
+ * also stand 3:1 off the page and a card (buttons, switches' on track), which
+ * a deep dark solid failed. One row per pair,
  * with the APCA Lc (worst ground, absolute) and its goal for text pairs.
  */
 export function gate(palette, mode) {
@@ -439,6 +463,8 @@ export function gate(palette, mode) {
     ['status.good', 'surfaceBase', base, TEXT_MIN],
     ['status.good', 'highlight', on('highlight', base), TEXT_MIN],
     ['status.warning', 'surfaceBase', base, CONTROL_MIN],
+    ['actionPrimary', 'surfaceBase', base, CONTROL_MIN],
+    ['actionPrimary', 'surfaceCard', card, CONTROL_MIN],
     ['focusRing', 'surfaceBase', base, CONTROL_MIN],
     ['focusRing', 'surfaceCard', card, CONTROL_MIN],
     ['controlBoundary', 'surfaceBase', base, CONTROL_MIN],
@@ -460,6 +486,8 @@ export function gate(palette, mode) {
 
 const NUMBER_INPUTS = ['accentHue', 'accentChroma', 'neutralHue', 'neutralTint', 'contrast', 'darkGround'];
 const DARK_SOLIDS = ['glow', 'deep'];
+/** One rule for every app (2026-12-04 review): a deep dark solid sat 2.5:1 off a card and broke the family. */
+const DEFAULT_DARK_SOLID = 'glow';
 
 /**
  * Every app's palette input from the source: `app.<name>.palette`, a group of
@@ -478,10 +506,13 @@ export function paletteInputs(source) {
       return value;
     };
     const ext = p.$extensions?.[PALETTE_EXTENSION] ?? {};
-    if (!DARK_SOLIDS.includes(ext.darkSolid)) throw new Error(`app.${name}.palette: darkSolid must be one of ${DARK_SOLIDS.join(', ')}`);
+    const darkSolid = ext.darkSolid ?? DEFAULT_DARK_SOLID;
+    if (!DARK_SOLIDS.includes(darkSolid)) throw new Error(`app.${name}.palette: darkSolid must be one of ${DARK_SOLIDS.join(', ')}`);
     out[name] = {
       ...Object.fromEntries(NUMBER_INPUTS.map((key) => [key, read(key)])),
-      darkSolid: ext.darkSolid,
+      darkSolid,
+      accentHueDark: typeof p.accentHueDark?.$value === 'number' ? p.accentHueDark.$value : undefined,
+      statusHues: ext.statusHues ?? {},
       outputs: ext.outputs ?? [],
       overrides: ext.overrides ?? [],
       matches: ext.matches ?? {},
@@ -490,6 +521,9 @@ export function paletteInputs(source) {
   }
   return out;
 }
+
+/** Optional number inputs: the accent's hue in dark, when the same hue reads too pink or too green at a glow's lightness. */
+export const OPTIONAL_INPUTS = ['accentHueDark'];
 
 /** Whether a token path is a palette input, which no output carries as a token. */
 export const isPaletteInput = (path) => /^app\.[^.]+\.palette\./.test(path);

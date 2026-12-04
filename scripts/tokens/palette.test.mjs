@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { test } from 'node:test';
 
 import { apcaContrast } from './apca.mjs';
-import { css, deltaE, toOklch } from './colour.mjs';
+import { css, deltaE, over, toOklch } from './colour.mjs';
 import { MODES, STEPS, gate, generate, isDark, paletteInputs } from './palette.mjs';
 
 const root = join(import.meta.dirname, '..', '..');
@@ -54,8 +54,9 @@ test('dark grounds are good blacks: near-black, faintly tinted, never #000', () 
 test('raised surfaces step lighter in dark', () => {
   for (const [name, { roles }] of Object.entries(built)) {
     const L = (role) => toOklch(roles[role].dark).L;
-    assert.ok(L('surfaceCard') > L('surfaceBaseSolid'), `${name}: card`);
-    assert.ok(L('surfaceRaised') > L('surfaceCard'), `${name}: raised`);
+    const card = toOklch(over(roles.surfaceCard.dark, roles.surfaceBaseSolid.dark)).L;
+    assert.ok(card > L('surfaceBaseSolid'), `${name}: card`);
+    assert.ok(L('surfaceRaised') > card, `${name}: raised`);
   }
 });
 
@@ -65,11 +66,11 @@ test("the dark solid is designed for dark, not the light one reused", () => {
   }
 });
 
-test('every palette passes the gate: 30 pairs in each look', () => {
+test('every palette passes the gate: 32 pairs in each look', () => {
   for (const [name, { roles }] of Object.entries(built)) {
     for (const mode of MODES) {
       const rows = gate(roles, mode);
-      assert.equal(rows.length, 30);
+      assert.equal(rows.length, 32);
       assert.deepEqual(rows.filter((row) => !row.pass), [], `${name} ${mode}`);
       for (const row of rows.filter((r) => r.min === 4.5)) assert.ok(row.lc > 0, `${name} ${mode} ${row.fg}: no APCA figure`);
     }
@@ -80,6 +81,31 @@ test('a palette too pale for white text fails the gate', () => {
   const [, input] = apps[0];
   const { roles } = generate({ ...input, overrides: [{ role: 'actionPrimary', value: '#C8E0C0' }] });
   assert.ok(gate(roles, 'light').some((row) => row.fg === 'onAction' && row.bg === 'actionPrimary' && !row.pass));
+});
+
+test('the solid stands 3:1 off the page and a card, and a deep dark solid that does not fails', () => {
+  for (const [name, { roles }] of Object.entries(built)) {
+    for (const mode of MODES) {
+      const solid = gate(roles, mode).filter((row) => row.fg === 'actionPrimary');
+      assert.deepEqual(solid.map((row) => row.bg), ['surfaceBase', 'surfaceCard'], name);
+      assert.ok(solid.every((row) => row.pass && row.min === 3), `${name} ${mode}`);
+    }
+  }
+  const [, input] = apps.find(([name]) => name === 'drop');
+  const { roles } = generate({ ...input, darkSolid: 'deep' });
+  assert.ok(gate(roles, 'dark').some((row) => row.fg === 'actionPrimary' && !row.pass), 'a deep dark solid should fail on a card');
+});
+
+test('every app glows in dark unless it asks otherwise', () => {
+  for (const [name, input] of apps) assert.equal(input.darkSolid, 'glow', name);
+});
+
+test('a dark card lifts whatever it sits on, so a selected menu row is lighter than the menu', () => {
+  for (const [name, { roles }] of Object.entries(built)) {
+    const menu = over(roles.surfaceMenu.dark, roles.surfaceBaseSolid.dark);
+    const selected = over(roles.surfaceCard.dark, menu);
+    assert.ok(toOklch(selected).L > toOklch(menu).L, name);
+  }
 });
 
 test('status colours report their distance from the accent', () => {

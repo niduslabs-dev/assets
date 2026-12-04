@@ -52,16 +52,16 @@
           "accent": [
             "#0E0E15",
             "#151620",
-            "#1E2030",
-            "#25273E",
-            "#2C2F4A",
-            "#35385B",
-            "#424672",
-            "#706BAA",
-            "#A6A0F2",
-            "#B2ACFC",
-            "#BEBBFE",
-            "#E9E9FF"
+            "#202234",
+            "#2A2D45",
+            "#313451",
+            "#373B5E",
+            "#434774",
+            "#716CAB",
+            "#A79EFB",
+            "#B3ADFF",
+            "#BFBBFF",
+            "#EDECFF"
           ],
           "neutral": [
             "#0D0D0E",
@@ -112,13 +112,13 @@
           "accent": [
             "#0E0E15",
             "#151620",
-            "#1E2030",
-            "#25273E",
-            "#2C2F4A",
-            "#3C4063",
-            "#4C507D",
-            "#7A74B4",
-            "#AEA8FB",
+            "#202234",
+            "#2A2D45",
+            "#313451",
+            "#3F4367",
+            "#4D527F",
+            "#7A75B5",
+            "#AEA7FF",
             "#BAB5FF",
             "#C7C4FF",
             "#EDECFF"
@@ -154,27 +154,27 @@
         },
         "link": {
           "light": "#5B519F",
-          "dark": "#BEBBFE",
+          "dark": "#BFBBFF",
           "lightContrast": "#514794",
           "darkContrast": "#C7C4FF"
         },
         "actionPrimary": {
           "light": "#6C60BB",
-          "dark": "#A6A0F2",
+          "dark": "#A79EFB",
           "lightContrast": "#675BB6",
-          "darkContrast": "#AEA8FB"
+          "darkContrast": "#AEA7FF"
         },
         "actionPrimaryHover": {
           "light": "#6156AD",
-          "dark": "#B2ACFC",
+          "dark": "#B3ADFF",
           "lightContrast": "#5D51A7",
           "darkContrast": "#BAB5FF"
         },
         "actionPrimaryPressed": {
           "light": "#574BA0",
-          "dark": "#9A94E2",
+          "dark": "#9B93EB",
           "lightContrast": "#53469B",
-          "darkContrast": "#A29CEB"
+          "darkContrast": "#A29AF3"
         },
         "onAction": {
           "light": "#FFFFFF",
@@ -202,9 +202,9 @@
         },
         "surfaceCard": {
           "light": "#F9F9F9",
-          "dark": "#161718",
+          "dark": "rgba(238, 238, 240, 0.044)",
           "lightContrast": "#F9F9F9",
-          "darkContrast": "#161718"
+          "darkContrast": "rgba(238, 238, 240, 0.044)"
         },
         "surfaceRaised": {
           "light": "#F2F3F4",
@@ -232,7 +232,7 @@
         },
         "focusRing": {
           "light": "#6C60BB",
-          "dark": "#BEBBFE",
+          "dark": "#BFBBFF",
           "lightContrast": "#675BB6",
           "darkContrast": "#C7C4FF"
         },
@@ -244,15 +244,15 @@
         },
         "highlight": {
           "light": "#E6E9FF",
-          "dark": "#25273E",
+          "dark": "#2A2D45",
           "lightContrast": "#DBE0FE",
-          "darkContrast": "#2C2F4A"
+          "darkContrast": "#313451"
         },
         "openRing": {
           "light": "#BDC4F3",
-          "dark": "#424672",
+          "dark": "#434774",
           "lightContrast": "#9490CE",
-          "darkContrast": "#7A74B4"
+          "darkContrast": "#7A75B5"
         },
         "track": {
           "light": "#ECECEE",
@@ -298,9 +298,9 @@
         },
         "recording": {
           "light": "#D0253F",
-          "dark": "#FF8385",
+          "dark": "#FF9393",
           "lightContrast": "#CA1C3A",
-          "darkContrast": "#FF9091"
+          "darkContrast": "#FF9E9D"
         },
         "status.success": {
           "light": "#007D4B",
@@ -310,51 +310,51 @@
         },
         "status.good": {
           "light": "#006A3F",
-          "dark": "#50C084",
+          "dark": "#5AC98C",
           "lightContrast": "#005F38",
-          "darkContrast": "#59C88B"
+          "darkContrast": "#61D093"
         },
         "status.warning": {
           "light": "#B57A00",
-          "dark": "#E09D2A",
+          "dark": "#EAA536",
           "lightContrast": "#AC7300",
-          "darkContrast": "#E9A435"
+          "darkContrast": "#F1AD3F"
         },
         "status.warningText": {
           "light": "#7E5300",
-          "dark": "#FFE8CB",
+          "dark": "#FFEBD1",
           "lightContrast": "#714A00",
           "darkContrast": "#FFEBD1"
         },
         "status.warningFill": {
           "light": "#FCF1E2",
-          "dark": "#2F1E03",
+          "dark": "#312005",
           "lightContrast": "#FCF1E2",
-          "darkContrast": "#2F1E03"
+          "darkContrast": "#312005"
         },
         "status.danger": {
           "light": "#B60E30",
-          "dark": "#FF8385",
+          "dark": "#FF9393",
           "lightContrast": "#A60029",
-          "darkContrast": "#FF9091"
+          "darkContrast": "#FF9E9D"
         },
         "status.dangerFill": {
           "light": "#FFEEED",
-          "dark": "#3A1315",
+          "dark": "#3D1617",
           "lightContrast": "#FFEEED",
-          "darkContrast": "#3A1315"
+          "darkContrast": "#3D1617"
         }
       },
       "status": {
         "danger": {
           "hue": 20,
-          "dE": 19.6,
+          "dE": 17.1,
           "min": 10,
           "closest": "status.danger and link, dark"
         },
         "warning": {
           "hue": 75,
-          "dE": 24.2,
+          "dE": 23.6,
           "min": 10,
           "closest": "status.warning and link, dark"
         },
@@ -573,6 +573,20 @@
             "pass": true
           },
           {
+            "fg": "actionPrimary",
+            "bg": "surfaceBase",
+            "min": 3,
+            "ratio": 5.12,
+            "pass": true
+          },
+          {
+            "fg": "actionPrimary",
+            "bg": "surfaceCard",
+            "min": 3,
+            "ratio": 4.95,
+            "pass": true
+          },
+          {
             "fg": "focusRing",
             "bg": "surfaceBase",
             "min": 3,
@@ -645,9 +659,9 @@
             "fg": "textPrimary",
             "bg": "surfaceCard",
             "min": 4.5,
-            "ratio": 15.49,
+            "ratio": 10.21,
             "pass": true,
-            "lc": 95,
+            "lc": 89,
             "lcGoal": 75
           },
           {
@@ -672,9 +686,9 @@
             "fg": "textPrimary",
             "bg": "highlight on surfaceMenu",
             "min": 4.5,
-            "ratio": 12.59,
+            "ratio": 11.61,
             "pass": true,
-            "lc": 93,
+            "lc": 92,
             "lcGoal": 75
           },
           {
@@ -699,9 +713,9 @@
             "fg": "textSecondary",
             "bg": "surfaceCard",
             "min": 4.5,
-            "ratio": 9.83,
+            "ratio": 6.48,
             "pass": true,
-            "lc": 67,
+            "lc": 61,
             "lcGoal": 60
           },
           {
@@ -726,7 +740,7 @@
             "fg": "link",
             "bg": "surfaceBase",
             "min": 4.5,
-            "ratio": 7.48,
+            "ratio": 7.5,
             "pass": true,
             "lc": 64,
             "lcGoal": 60
@@ -735,16 +749,16 @@
             "fg": "link",
             "bg": "surfaceCard",
             "min": 4.5,
-            "ratio": 10.02,
+            "ratio": 6.63,
             "pass": true,
-            "lc": 68,
+            "lc": 62,
             "lcGoal": 60
           },
           {
             "fg": "onAction",
             "bg": "actionPrimary",
             "min": 4.5,
-            "ratio": 8.26,
+            "ratio": 8.25,
             "pass": true,
             "lc": 57,
             "lcGoal": 60
@@ -753,18 +767,18 @@
             "fg": "onAction",
             "bg": "actionPrimaryHover",
             "min": 4.5,
-            "ratio": 9.43,
+            "ratio": 9.56,
             "pass": true,
-            "lc": 63,
+            "lc": 64,
             "lcGoal": 60
           },
           {
             "fg": "onAction",
             "bg": "actionPrimaryPressed",
             "min": 4.5,
-            "ratio": 7.13,
+            "ratio": 7.18,
             "pass": true,
-            "lc": 50,
+            "lc": 51,
             "lcGoal": 60
           },
           {
@@ -780,66 +794,80 @@
             "fg": "status.danger",
             "bg": "surfaceBase",
             "min": 4.5,
-            "ratio": 5.63,
+            "ratio": 6.28,
             "pass": true,
-            "lc": 50,
+            "lc": 55,
             "lcGoal": 60
           },
           {
             "fg": "status.danger",
             "bg": "status.dangerFill",
             "min": 4.5,
-            "ratio": 6.88,
+            "ratio": 7.42,
             "pass": true,
-            "lc": 53,
+            "lc": 57,
             "lcGoal": 60
           },
           {
             "fg": "status.warningText",
             "bg": "status.warningFill",
             "min": 4.5,
-            "ratio": 13.5,
+            "ratio": 13.48,
             "pass": true,
-            "lc": 92,
+            "lc": 93,
             "lcGoal": 60
           },
           {
             "fg": "status.good",
             "bg": "surfaceBase",
             "min": 4.5,
-            "ratio": 5.87,
+            "ratio": 6.48,
             "pass": true,
-            "lc": 52,
+            "lc": 57,
             "lcGoal": 60
           },
           {
             "fg": "status.good",
             "bg": "highlight",
             "min": 4.5,
-            "ratio": 6.4,
+            "ratio": 6.51,
             "pass": true,
-            "lc": 53,
+            "lc": 57,
             "lcGoal": 60
           },
           {
             "fg": "status.warning",
             "bg": "surfaceBase",
             "min": 3,
-            "ratio": 5.75,
+            "ratio": 6.33,
+            "pass": true
+          },
+          {
+            "fg": "actionPrimary",
+            "bg": "surfaceBase",
+            "min": 3,
+            "ratio": 5.69,
+            "pass": true
+          },
+          {
+            "fg": "actionPrimary",
+            "bg": "surfaceCard",
+            "min": 3,
+            "ratio": 5.03,
             "pass": true
           },
           {
             "fg": "focusRing",
             "bg": "surfaceBase",
             "min": 3,
-            "ratio": 7.48,
+            "ratio": 7.5,
             "pass": true
           },
           {
             "fg": "focusRing",
             "bg": "surfaceCard",
             "min": 3,
-            "ratio": 10.02,
+            "ratio": 6.63,
             "pass": true
           },
           {
@@ -874,7 +902,7 @@
             "fg": "recording",
             "bg": "surfacePill",
             "min": 3,
-            "ratio": 6.23,
+            "ratio": 6.94,
             "pass": true
           }
         ],
@@ -1085,6 +1113,20 @@
             "pass": true
           },
           {
+            "fg": "actionPrimary",
+            "bg": "surfaceBase",
+            "min": 3,
+            "ratio": 5.5,
+            "pass": true
+          },
+          {
+            "fg": "actionPrimary",
+            "bg": "surfaceCard",
+            "min": 3,
+            "ratio": 5.32,
+            "pass": true
+          },
+          {
             "fg": "focusRing",
             "bg": "surfaceBase",
             "min": 3,
@@ -1157,7 +1199,7 @@
             "fg": "textPrimary",
             "bg": "surfaceCard",
             "min": 4.5,
-            "ratio": 15.49,
+            "ratio": 15.47,
             "pass": true,
             "lc": 95,
             "lcGoal": 75
@@ -1184,9 +1226,9 @@
             "fg": "textPrimary",
             "bg": "highlight on surfaceMenu",
             "min": 4.5,
-            "ratio": 11.23,
+            "ratio": 10.41,
             "pass": true,
-            "lc": 91,
+            "lc": 90,
             "lcGoal": 75
           },
           {
@@ -1211,7 +1253,7 @@
             "fg": "textSecondary",
             "bg": "surfaceCard",
             "min": 4.5,
-            "ratio": 11.03,
+            "ratio": 11.02,
             "pass": true,
             "lc": 73,
             "lcGoal": 60
@@ -1247,7 +1289,7 @@
             "fg": "link",
             "bg": "surfaceCard",
             "min": 4.5,
-            "ratio": 10.91,
+            "ratio": 10.9,
             "pass": true,
             "lc": 73,
             "lcGoal": 60
@@ -1256,7 +1298,7 @@
             "fg": "onAction",
             "bg": "actionPrimary",
             "min": 4.5,
-            "ratio": 9.05,
+            "ratio": 9.03,
             "pass": true,
             "lc": 61,
             "lcGoal": 60
@@ -1274,9 +1316,9 @@
             "fg": "onAction",
             "bg": "actionPrimaryPressed",
             "min": 4.5,
-            "ratio": 7.85,
+            "ratio": 7.81,
             "pass": true,
-            "lc": 55,
+            "lc": 54,
             "lcGoal": 60
           },
           {
@@ -1292,52 +1334,66 @@
             "fg": "status.danger",
             "bg": "surfaceBase",
             "min": 4.5,
-            "ratio": 8.92,
+            "ratio": 9.83,
             "pass": true,
-            "lc": 59,
+            "lc": 64,
             "lcGoal": 60
           },
           {
             "fg": "status.danger",
             "bg": "status.dangerFill",
             "min": 4.5,
-            "ratio": 7.51,
+            "ratio": 8.01,
             "pass": true,
-            "lc": 57,
+            "lc": 61,
             "lcGoal": 60
           },
           {
             "fg": "status.warningText",
             "bg": "status.warningFill",
             "min": 4.5,
-            "ratio": 13.8,
+            "ratio": 13.48,
             "pass": true,
-            "lc": 94,
+            "lc": 93,
             "lcGoal": 60
           },
           {
             "fg": "status.good",
             "bg": "surfaceBase",
             "min": 4.5,
-            "ratio": 9.3,
+            "ratio": 10.13,
             "pass": true,
-            "lc": 61,
+            "lc": 65,
             "lcGoal": 60
           },
           {
             "fg": "status.good",
             "bg": "highlight",
             "min": 4.5,
-            "ratio": 6.23,
+            "ratio": 6.29,
             "pass": true,
-            "lc": 56,
+            "lc": 59,
             "lcGoal": 60
           },
           {
             "fg": "status.warning",
             "bg": "surfaceBase",
             "min": 3,
-            "ratio": 9.08,
+            "ratio": 9.98,
+            "pass": true
+          },
+          {
+            "fg": "actionPrimary",
+            "bg": "surfaceBase",
+            "min": 3,
+            "ratio": 9.03,
+            "pass": true
+          },
+          {
+            "fg": "actionPrimary",
+            "bg": "surfaceCard",
+            "min": 3,
+            "ratio": 8.34,
             "pass": true
           },
           {
@@ -1351,7 +1407,7 @@
             "fg": "focusRing",
             "bg": "surfaceCard",
             "min": 3,
-            "ratio": 10.91,
+            "ratio": 10.9,
             "pass": true
           },
           {
@@ -1386,7 +1442,7 @@
             "fg": "recording",
             "bg": "surfacePill",
             "min": 3,
-            "ratio": 6.8,
+            "ratio": 7.49,
             "pass": true
           }
         ]
@@ -1396,11 +1452,14 @@
       "inputs": {
         "accentHue": 141.87,
         "accentChroma": 0.0872,
-        "neutralHue": 291,
-        "neutralTint": 0.0135,
+        "neutralHue": 150,
+        "neutralTint": 0.006,
         "contrast": 0.5,
         "darkGround": 0.16,
-        "darkSolid": "deep"
+        "darkSolid": "glow",
+        "statusHues": {
+          "success": 172
+        }
       },
       "scales": {
         "light": {
@@ -1420,47 +1479,47 @@
           ],
           "neutral": [
             "#FDFDFD",
-            "#F9F9FA",
-            "#F3F2F5",
-            "#ECECF0",
-            "#E6E5EA",
-            "#DEDDE4",
-            "#D3D2DA",
-            "#83828C",
-            "#73727B",
-            "#63626B",
-            "#55555D",
-            "#1A1A20"
+            "#F9F9F9",
+            "#F2F3F2",
+            "#EBEDEC",
+            "#E5E7E5",
+            "#DCDFDC",
+            "#D1D4D1",
+            "#818482",
+            "#717471",
+            "#616461",
+            "#535754",
+            "#191B19"
           ]
         },
         "dark": {
           "accent": [
             "#0C100D",
             "#131914",
-            "#1B241D",
-            "#202D23",
-            "#263629",
-            "#2D4231",
-            "#38523D",
-            "#3C5839",
-            "#3D6139",
-            "#496B45",
-            "#A2C19D",
-            "#E2F1E0"
+            "#1D271F",
+            "#253328",
+            "#2A3C2E",
+            "#304434",
+            "#39533E",
+            "#5F7C5B",
+            "#89B584",
+            "#96C091",
+            "#A9C9A5",
+            "#E5F3E3"
           ],
           "neutral": [
-            "#0D0D10",
-            "#17171A",
-            "#202024",
-            "#27272C",
-            "#2F2E34",
-            "#39383F",
-            "#47474E",
-            "#807F87",
-            "#96959E",
-            "#ACABB5",
-            "#C0BFC7",
-            "#EEEEF1"
+            "#0C0E0D",
+            "#161816",
+            "#1F211F",
+            "#262826",
+            "#2D302E",
+            "#373A38",
+            "#464846",
+            "#7D817E",
+            "#939693",
+            "#A9ADAA",
+            "#BEC1BE",
+            "#EDEFEE"
           ]
         },
         "lightContrast": {
@@ -1480,274 +1539,274 @@
           ],
           "neutral": [
             "#FDFDFD",
-            "#F9F9FA",
-            "#F3F2F5",
-            "#ECECF0",
-            "#E6E5EA",
-            "#D9D8DF",
-            "#CCCBD4",
-            "#7A7982",
-            "#6A6972",
-            "#5A5962",
-            "#4D4C54",
-            "#101015"
+            "#F9F9F9",
+            "#F2F3F2",
+            "#EBEDEC",
+            "#E5E7E5",
+            "#D7DAD7",
+            "#CACDCB",
+            "#787B79",
+            "#686B68",
+            "#585B58",
+            "#4A4E4B",
+            "#0F1110"
           ]
         },
         "darkContrast": {
           "accent": [
             "#0C100D",
             "#131914",
-            "#1B241D",
-            "#202D23",
-            "#263629",
-            "#354939",
-            "#3A543E",
-            "#3B5738",
-            "#385C34",
-            "#446640",
-            "#ACCCA8",
+            "#1D271F",
+            "#253328",
+            "#2A3C2E",
+            "#384D3C",
+            "#435E48",
+            "#688664",
+            "#91BC8B",
+            "#9EC898",
+            "#B1D1AD",
             "#E5F3E3"
           ],
           "neutral": [
-            "#0D0D10",
-            "#17171A",
-            "#202024",
-            "#27272C",
-            "#2F2E34",
-            "#403F46",
-            "#515058",
-            "#888891",
-            "#9F9EA8",
-            "#B7B6BF",
-            "#CBCBD2",
-            "#EEEEF1"
+            "#0C0E0D",
+            "#161816",
+            "#1F211F",
+            "#262826",
+            "#2D302E",
+            "#3F413F",
+            "#4F5250",
+            "#868A87",
+            "#9DA09D",
+            "#B4B7B4",
+            "#C9CCC9",
+            "#EDEFEE"
           ]
         }
       },
       "roles": {
         "textPrimary": {
-          "light": "#1A1A20",
-          "dark": "#EEEEF1",
-          "lightContrast": "#101015",
-          "darkContrast": "#EEEEF1"
+          "light": "#191B19",
+          "dark": "#EDEFEE",
+          "lightContrast": "#0F1110",
+          "darkContrast": "#EDEFEE"
         },
         "textSecondary": {
-          "light": "#55555D",
-          "dark": "#C0BFC7",
-          "lightContrast": "#4D4C54",
-          "darkContrast": "#CBCBD2"
+          "light": "#535754",
+          "dark": "#BEC1BE",
+          "lightContrast": "#4A4E4B",
+          "darkContrast": "#C9CCC9"
         },
         "link": {
           "light": "#41653C",
-          "dark": "#A2C19D",
+          "dark": "#A9C9A5",
           "lightContrast": "#365B32",
-          "darkContrast": "#ACCCA8"
+          "darkContrast": "#B1D1AD"
         },
         "actionPrimary": {
           "light": "#4C7747",
-          "dark": "#3D6139",
+          "dark": "#89B584",
           "lightContrast": "#477142",
-          "darkContrast": "#385C34"
+          "darkContrast": "#91BC8B"
         },
         "actionPrimaryHover": {
           "light": "#436C3E",
-          "dark": "#496B45",
+          "dark": "#96C091",
           "lightContrast": "#3D6639",
-          "darkContrast": "#446640"
+          "darkContrast": "#9EC898"
         },
         "actionPrimaryPressed": {
           "light": "#386134",
-          "dark": "#345530",
+          "dark": "#7FA87A",
           "lightContrast": "#335B2E",
-          "darkContrast": "#30512C"
+          "darkContrast": "#86B081"
         },
         "onAction": {
           "light": "#FFFFFF",
-          "dark": "#EEEEF1",
+          "dark": "#0C0E0D",
           "lightContrast": "#FFFFFF",
-          "darkContrast": "#EEEEF1"
+          "darkContrast": "#0C0E0D"
         },
         "actionSecondary": {
-          "light": "#F3F2F5",
-          "dark": "rgba(39, 39, 44, 0.9)",
-          "lightContrast": "#F3F2F5",
-          "darkContrast": "#27272C"
+          "light": "#F2F3F2",
+          "dark": "rgba(38, 40, 38, 0.9)",
+          "lightContrast": "#F2F3F2",
+          "darkContrast": "#262826"
         },
         "surfaceBase": {
           "light": "#FDFDFD",
-          "dark": "rgba(13, 13, 16, 0.86)",
+          "dark": "rgba(12, 14, 13, 0.86)",
           "lightContrast": "#FDFDFD",
-          "darkContrast": "#0D0D10"
+          "darkContrast": "#0C0E0D"
         },
         "surfaceBaseSolid": {
           "light": "#FDFDFD",
-          "dark": "#0D0D10",
+          "dark": "#0C0E0D",
           "lightContrast": "#FDFDFD",
-          "darkContrast": "#0D0D10"
+          "darkContrast": "#0C0E0D"
         },
         "surfaceCard": {
-          "light": "#F9F9FA",
-          "dark": "#17171A",
-          "lightContrast": "#F9F9FA",
-          "darkContrast": "#17171A"
+          "light": "#F9F9F9",
+          "dark": "rgba(237, 239, 238, 0.044)",
+          "lightContrast": "#F9F9F9",
+          "darkContrast": "rgba(237, 239, 238, 0.044)"
         },
         "surfaceRaised": {
-          "light": "#F3F2F5",
-          "dark": "#202024",
-          "lightContrast": "#F3F2F5",
-          "darkContrast": "#202024"
+          "light": "#F2F3F2",
+          "dark": "#1F211F",
+          "lightContrast": "#F2F3F2",
+          "darkContrast": "#1F211F"
         },
         "surfaceMenu": {
           "light": "#FDFDFD",
-          "dark": "rgba(32, 32, 36, 0.96)",
+          "dark": "rgba(31, 33, 31, 0.96)",
           "lightContrast": "#FDFDFD",
-          "darkContrast": "#202024"
+          "darkContrast": "#1F211F"
         },
         "hairline": {
-          "light": "#DEDDE4",
-          "dark": "#39383F",
-          "lightContrast": "#7A7982",
-          "darkContrast": "#888891"
+          "light": "#DCDFDC",
+          "dark": "#373A38",
+          "lightContrast": "#787B79",
+          "darkContrast": "#868A87"
         },
         "controlBoundary": {
-          "light": "#83828C",
-          "dark": "#807F87",
-          "lightContrast": "#7A7982",
-          "darkContrast": "#888891"
+          "light": "#818482",
+          "dark": "#7D817E",
+          "lightContrast": "#787B79",
+          "darkContrast": "#868A87"
         },
         "focusRing": {
           "light": "#4C7747",
-          "dark": "#A2C19D",
+          "dark": "#A9C9A5",
           "lightContrast": "#477142",
-          "darkContrast": "#ACCCA8"
+          "darkContrast": "#B1D1AD"
         },
         "switchOff": {
-          "light": "#D3D2DA",
-          "dark": "#47474E",
-          "lightContrast": "#CCCBD4",
-          "darkContrast": "#515058"
+          "light": "#D1D4D1",
+          "dark": "#464846",
+          "lightContrast": "#CACDCB",
+          "darkContrast": "#4F5250"
         },
         "highlight": {
           "light": "#E2EEE4",
-          "dark": "#202D23",
+          "dark": "#253328",
           "lightContrast": "#D6E7D9",
-          "darkContrast": "#263629"
+          "darkContrast": "#2A3C2E"
         },
         "openRing": {
           "light": "#B5CFB9",
-          "dark": "#38523D",
+          "dark": "#39533E",
           "lightContrast": "#829F7E",
-          "darkContrast": "#3B5738"
+          "darkContrast": "#688664"
         },
         "track": {
-          "light": "#ECECF0",
-          "dark": "#27272C",
-          "lightContrast": "#ECECF0",
-          "darkContrast": "#27272C"
+          "light": "#EBEDEC",
+          "dark": "#262826",
+          "lightContrast": "#EBEDEC",
+          "darkContrast": "#262826"
         },
         "glassTint": {
-          "light": "#17171A",
-          "dark": "#17171A",
-          "lightContrast": "#17171A",
-          "darkContrast": "#17171A"
+          "light": "#161816",
+          "dark": "#161816",
+          "lightContrast": "#161816",
+          "darkContrast": "#161816"
         },
         "scrim": {
-          "light": "rgba(26, 26, 32, 0.2)",
+          "light": "rgba(25, 27, 25, 0.2)",
           "dark": "rgba(0, 0, 0, 0.36)",
-          "lightContrast": "rgba(16, 16, 21, 0.2)",
+          "lightContrast": "rgba(15, 17, 16, 0.2)",
           "darkContrast": "rgba(0, 0, 0, 0.36)"
         },
         "disabledFill": {
-          "light": "#D3D2DA",
-          "dark": "#47474E",
-          "lightContrast": "#CCCBD4",
-          "darkContrast": "#515058"
+          "light": "#D1D4D1",
+          "dark": "#464846",
+          "lightContrast": "#CACDCB",
+          "darkContrast": "#4F5250"
         },
         "toolbarIcon": {
-          "light": "#55555D",
-          "dark": "#C0BFC7",
-          "lightContrast": "#101015",
-          "darkContrast": "#EEEEF1"
+          "light": "#535754",
+          "dark": "#BEC1BE",
+          "lightContrast": "#0F1110",
+          "darkContrast": "#EDEFEE"
         },
         "surfacePill": {
           "light": "#FDFDFD",
-          "dark": "#27272C",
+          "dark": "#262826",
           "lightContrast": "#FDFDFD",
-          "darkContrast": "#27272C"
+          "darkContrast": "#262826"
         },
         "toolbarShade": {
-          "light": "#1A1A20",
-          "dark": "#EEEEF1",
-          "lightContrast": "#101015",
-          "darkContrast": "#EEEEF1"
+          "light": "#191B19",
+          "dark": "#EDEFEE",
+          "lightContrast": "#0F1110",
+          "darkContrast": "#EDEFEE"
         },
         "recording": {
           "light": "#BE4233",
-          "dark": "#FC8775",
+          "dark": "#FF9583",
           "lightContrast": "#B83D2E",
-          "darkContrast": "#FF9381"
+          "darkContrast": "#FFA090"
         },
         "status.success": {
-          "light": "#267B43",
-          "dark": "#196534",
-          "lightContrast": "#20763F",
-          "darkContrast": "#126030"
+          "light": "#007A6F",
+          "dark": "#43BBAD",
+          "lightContrast": "#00746A",
+          "darkContrast": "#4DC3B4"
         },
         "status.good": {
-          "light": "#186A36",
-          "dark": "#72BB84",
-          "lightContrast": "#035F2C",
-          "darkContrast": "#7AC38C"
+          "light": "#00685F",
+          "dark": "#51C7B8",
+          "lightContrast": "#005D55",
+          "darkContrast": "#59CEBF"
         },
         "status.warning": {
           "light": "#AA7F00",
-          "dark": "#CCA44D",
+          "dark": "#D5AE57",
           "lightContrast": "#A17800",
-          "darkContrast": "#D4AC55"
+          "darkContrast": "#DCB55E"
         },
         "status.warningText": {
           "light": "#765700",
-          "dark": "#FEEAC0",
+          "dark": "#FFEDC7",
           "lightContrast": "#694D00",
           "darkContrast": "#FFEDC7"
         },
         "status.warningFill": {
           "light": "#F8F2E5",
-          "dark": "#2A200A",
+          "dark": "#2D220C",
           "lightContrast": "#F8F2E5",
-          "darkContrast": "#2A200A"
+          "darkContrast": "#2D220C"
         },
         "status.danger": {
           "light": "#A63225",
-          "dark": "#FC8775",
+          "dark": "#FF9583",
           "lightContrast": "#9A261A",
-          "darkContrast": "#FF9381"
+          "darkContrast": "#FFA090"
         },
         "status.dangerFill": {
           "light": "#FFEEEB",
-          "dark": "#351813",
+          "dark": "#381A16",
           "lightContrast": "#FFEEEB",
-          "darkContrast": "#351813"
+          "darkContrast": "#381A16"
         }
       },
       "status": {
         "danger": {
           "hue": 30,
-          "dE": 17.9,
+          "dE": 16.5,
           "min": 10,
           "closest": "status.danger and link, dark"
         },
         "warning": {
           "hue": 85,
-          "dE": 10.4,
+          "dE": 10.2,
           "min": 10,
           "closest": "status.warning and link, dark"
         },
         "success": {
-          "hue": 151,
-          "dE": 3.5,
+          "hue": 184,
+          "dE": 5.9,
           "min": 10,
-          "closest": "status.success and actionPrimary, dark"
+          "closest": "status.good and link, light"
         }
       },
       "gate": {
@@ -1756,25 +1815,25 @@
             "fg": "textPrimary",
             "bg": "surfaceBase",
             "min": 4.5,
-            "ratio": 17.02,
+            "ratio": 17.03,
             "pass": true,
-            "lc": 102,
+            "lc": 103,
             "lcGoal": 75
           },
           {
             "fg": "textPrimary",
             "bg": "surfaceBaseSolid",
             "min": 4.5,
-            "ratio": 17.02,
+            "ratio": 17.03,
             "pass": true,
-            "lc": 102,
+            "lc": 103,
             "lcGoal": 75
           },
           {
             "fg": "textPrimary",
             "bg": "surfaceCard",
             "min": 4.5,
-            "ratio": 16.46,
+            "ratio": 16.45,
             "pass": true,
             "lc": 100,
             "lcGoal": 75
@@ -1783,7 +1842,7 @@
             "fg": "textPrimary",
             "bg": "surfaceRaised",
             "min": 4.5,
-            "ratio": 15.52,
+            "ratio": 15.57,
             "pass": true,
             "lc": 96,
             "lcGoal": 75
@@ -1792,9 +1851,9 @@
             "fg": "textPrimary",
             "bg": "surfaceMenu",
             "min": 4.5,
-            "ratio": 17.02,
+            "ratio": 17.03,
             "pass": true,
-            "lc": 102,
+            "lc": 103,
             "lcGoal": 75
           },
           {
@@ -1810,7 +1869,7 @@
             "fg": "textPrimary",
             "bg": "actionSecondary",
             "min": 4.5,
-            "ratio": 15.52,
+            "ratio": 15.57,
             "pass": true,
             "lc": 96,
             "lcGoal": 75
@@ -1819,7 +1878,7 @@
             "fg": "textSecondary",
             "bg": "surfaceBase",
             "min": 4.5,
-            "ratio": 7.25,
+            "ratio": 7.22,
             "pass": true,
             "lc": 84,
             "lcGoal": 60
@@ -1828,16 +1887,16 @@
             "fg": "textSecondary",
             "bg": "surfaceCard",
             "min": 4.5,
-            "ratio": 7.01,
+            "ratio": 6.97,
             "pass": true,
-            "lc": 82,
+            "lc": 81,
             "lcGoal": 60
           },
           {
             "fg": "textSecondary",
             "bg": "surfaceRaised",
             "min": 4.5,
-            "ratio": 6.62,
+            "ratio": 6.6,
             "pass": true,
             "lc": 78,
             "lcGoal": 60
@@ -1846,7 +1905,7 @@
             "fg": "textSecondary",
             "bg": "surfaceMenu",
             "min": 4.5,
-            "ratio": 7.25,
+            "ratio": 7.22,
             "pass": true,
             "lc": 84,
             "lcGoal": 60
@@ -1864,7 +1923,7 @@
             "fg": "link",
             "bg": "surfaceCard",
             "min": 4.5,
-            "ratio": 6.33,
+            "ratio": 6.32,
             "pass": true,
             "lc": 79,
             "lcGoal": 60
@@ -1900,9 +1959,9 @@
             "fg": "onAction",
             "bg": "status.success",
             "min": 4.5,
-            "ratio": 5.25,
+            "ratio": 5.23,
             "pass": true,
-            "lc": 81,
+            "lc": 80,
             "lcGoal": 60
           },
           {
@@ -1936,7 +1995,7 @@
             "fg": "status.good",
             "bg": "surfaceBase",
             "min": 4.5,
-            "ratio": 6.54,
+            "ratio": 6.56,
             "pass": true,
             "lc": 81,
             "lcGoal": 60
@@ -1945,7 +2004,7 @@
             "fg": "status.good",
             "bg": "highlight",
             "min": 4.5,
-            "ratio": 5.57,
+            "ratio": 5.59,
             "pass": true,
             "lc": 70,
             "lcGoal": 60
@@ -1955,6 +2014,20 @@
             "bg": "surfaceBase",
             "min": 3,
             "ratio": 3.59,
+            "pass": true
+          },
+          {
+            "fg": "actionPrimary",
+            "bg": "surfaceBase",
+            "min": 3,
+            "ratio": 5.11,
+            "pass": true
+          },
+          {
+            "fg": "actionPrimary",
+            "bg": "surfaceCard",
+            "min": 3,
+            "ratio": 4.94,
             "pass": true
           },
           {
@@ -1975,28 +2048,28 @@
             "fg": "controlBoundary",
             "bg": "surfaceBase",
             "min": 3,
-            "ratio": 3.72,
+            "ratio": 3.71,
             "pass": true
           },
           {
             "fg": "controlBoundary",
             "bg": "surfaceRaised",
             "min": 3,
-            "ratio": 3.4,
+            "ratio": 3.39,
             "pass": true
           },
           {
             "fg": "toolbarIcon",
             "bg": "surfacePill",
             "min": 3,
-            "ratio": 7.25,
+            "ratio": 7.22,
             "pass": true
           },
           {
             "fg": "toolbarIcon",
             "bg": "surfaceBase",
             "min": 3,
-            "ratio": 7.25,
+            "ratio": 7.22,
             "pass": true
           },
           {
@@ -2012,16 +2085,16 @@
             "fg": "textPrimary",
             "bg": "surfaceBase",
             "min": 4.5,
-            "ratio": 11.55,
+            "ratio": 11.53,
             "pass": true,
-            "lc": 91,
+            "lc": 92,
             "lcGoal": 75
           },
           {
             "fg": "textPrimary",
             "bg": "surfaceBaseSolid",
             "min": 4.5,
-            "ratio": 16.75,
+            "ratio": 16.76,
             "pass": true,
             "lc": 96,
             "lcGoal": 75
@@ -2030,16 +2103,16 @@
             "fg": "textPrimary",
             "bg": "surfaceCard",
             "min": 4.5,
-            "ratio": 15.44,
+            "ratio": 10.19,
             "pass": true,
-            "lc": 95,
+            "lc": 89,
             "lcGoal": 75
           },
           {
             "fg": "textPrimary",
             "bg": "surfaceRaised",
             "min": 4.5,
-            "ratio": 14.02,
+            "ratio": 14.03,
             "pass": true,
             "lc": 94,
             "lcGoal": 75
@@ -2048,7 +2121,7 @@
             "fg": "textPrimary",
             "bg": "surfaceMenu",
             "min": 4.5,
-            "ratio": 12.52,
+            "ratio": 12.53,
             "pass": true,
             "lc": 93,
             "lcGoal": 75
@@ -2057,16 +2130,16 @@
             "fg": "textPrimary",
             "bg": "highlight on surfaceMenu",
             "min": 4.5,
-            "ratio": 12.41,
+            "ratio": 11.48,
             "pass": true,
-            "lc": 93,
+            "lc": 92,
             "lcGoal": 75
           },
           {
             "fg": "textPrimary",
             "bg": "actionSecondary",
             "min": 4.5,
-            "ratio": 12.7,
+            "ratio": 12.72,
             "pass": true,
             "lc": 93,
             "lcGoal": 75
@@ -2084,16 +2157,16 @@
             "fg": "textSecondary",
             "bg": "surfaceCard",
             "min": 4.5,
-            "ratio": 9.81,
+            "ratio": 6.48,
             "pass": true,
-            "lc": 67,
+            "lc": 61,
             "lcGoal": 60
           },
           {
             "fg": "textSecondary",
             "bg": "surfaceRaised",
             "min": 4.5,
-            "ratio": 8.9,
+            "ratio": 8.92,
             "pass": true,
             "lc": 66,
             "lcGoal": 60
@@ -2102,129 +2175,143 @@
             "fg": "textSecondary",
             "bg": "surfaceMenu",
             "min": 4.5,
-            "ratio": 7.95,
+            "ratio": 7.97,
             "pass": true,
-            "lc": 64,
+            "lc": 65,
             "lcGoal": 60
           },
           {
             "fg": "link",
             "bg": "surfaceBase",
             "min": 4.5,
-            "ratio": 6.78,
+            "ratio": 7.35,
             "pass": true,
-            "lc": 59,
+            "lc": 63,
             "lcGoal": 60
           },
           {
             "fg": "link",
             "bg": "surfaceCard",
             "min": 4.5,
-            "ratio": 9.07,
+            "ratio": 6.49,
             "pass": true,
-            "lc": 63,
+            "lc": 61,
             "lcGoal": 60
           },
           {
             "fg": "onAction",
             "bg": "actionPrimary",
             "min": 4.5,
-            "ratio": 6.11,
+            "ratio": 8.3,
             "pass": true,
-            "lc": 78,
+            "lc": 57,
             "lcGoal": 60
           },
           {
             "fg": "onAction",
             "bg": "actionPrimaryHover",
             "min": 4.5,
-            "ratio": 5.22,
+            "ratio": 9.44,
             "pass": true,
-            "lc": 74,
+            "lc": 63,
             "lcGoal": 60
           },
           {
             "fg": "onAction",
             "bg": "actionPrimaryPressed",
             "min": 4.5,
-            "ratio": 7.28,
+            "ratio": 7.17,
             "pass": true,
-            "lc": 82,
+            "lc": 51,
             "lcGoal": 60
           },
           {
             "fg": "onAction",
             "bg": "status.success",
             "min": 4.5,
-            "ratio": 6.14,
+            "ratio": 8.25,
             "pass": true,
-            "lc": 78,
+            "lc": 57,
             "lcGoal": 60
           },
           {
             "fg": "status.danger",
             "bg": "surfaceBase",
             "min": 4.5,
-            "ratio": 5.64,
+            "ratio": 6.26,
             "pass": true,
-            "lc": 50,
+            "lc": 55,
             "lcGoal": 60
           },
           {
             "fg": "status.danger",
             "bg": "status.dangerFill",
             "min": 4.5,
-            "ratio": 6.86,
+            "ratio": 7.44,
             "pass": true,
-            "lc": 53,
+            "lc": 58,
             "lcGoal": 60
           },
           {
             "fg": "status.warningText",
             "bg": "status.warningFill",
             "min": 4.5,
-            "ratio": 13.55,
+            "ratio": 13.51,
             "pass": true,
-            "lc": 93,
+            "lc": 94,
             "lcGoal": 60
           },
           {
             "fg": "status.good",
             "bg": "surfaceBase",
             "min": 4.5,
-            "ratio": 5.83,
+            "ratio": 6.48,
             "pass": true,
-            "lc": 52,
+            "lc": 57,
             "lcGoal": 60
           },
           {
             "fg": "status.good",
             "bg": "highlight",
             "min": 4.5,
-            "ratio": 6.26,
+            "ratio": 6.45,
             "pass": true,
-            "lc": 53,
+            "lc": 57,
             "lcGoal": 60
           },
           {
             "fg": "status.warning",
             "bg": "surfaceBase",
             "min": 3,
-            "ratio": 5.72,
+            "ratio": 6.36,
+            "pass": true
+          },
+          {
+            "fg": "actionPrimary",
+            "bg": "surfaceBase",
+            "min": 3,
+            "ratio": 5.71,
+            "pass": true
+          },
+          {
+            "fg": "actionPrimary",
+            "bg": "surfaceCard",
+            "min": 3,
+            "ratio": 5.04,
             "pass": true
           },
           {
             "fg": "focusRing",
             "bg": "surfaceBase",
             "min": 3,
-            "ratio": 6.78,
+            "ratio": 7.35,
             "pass": true
           },
           {
             "fg": "focusRing",
             "bg": "surfaceCard",
             "min": 3,
-            "ratio": 9.07,
+            "ratio": 6.49,
             "pass": true
           },
           {
@@ -2245,7 +2332,7 @@
             "fg": "toolbarIcon",
             "bg": "surfacePill",
             "min": 3,
-            "ratio": 8.15,
+            "ratio": 8.17,
             "pass": true
           },
           {
@@ -2259,7 +2346,7 @@
             "fg": "recording",
             "bg": "surfacePill",
             "min": 3,
-            "ratio": 6.27,
+            "ratio": 6.98,
             "pass": true
           }
         ],
@@ -2268,7 +2355,7 @@
             "fg": "textPrimary",
             "bg": "surfaceBase",
             "min": 4.5,
-            "ratio": 18.64,
+            "ratio": 18.63,
             "pass": true,
             "lc": 104,
             "lcGoal": 75
@@ -2277,7 +2364,7 @@
             "fg": "textPrimary",
             "bg": "surfaceBaseSolid",
             "min": 4.5,
-            "ratio": 18.64,
+            "ratio": 18.63,
             "pass": true,
             "lc": 104,
             "lcGoal": 75
@@ -2286,7 +2373,7 @@
             "fg": "textPrimary",
             "bg": "surfaceCard",
             "min": 4.5,
-            "ratio": 18.02,
+            "ratio": 18,
             "pass": true,
             "lc": 101,
             "lcGoal": 75
@@ -2295,16 +2382,16 @@
             "fg": "textPrimary",
             "bg": "surfaceRaised",
             "min": 4.5,
-            "ratio": 17.01,
+            "ratio": 17.03,
             "pass": true,
-            "lc": 97,
+            "lc": 98,
             "lcGoal": 75
           },
           {
             "fg": "textPrimary",
             "bg": "surfaceMenu",
             "min": 4.5,
-            "ratio": 18.64,
+            "ratio": 18.63,
             "pass": true,
             "lc": 104,
             "lcGoal": 75
@@ -2313,7 +2400,7 @@
             "fg": "textPrimary",
             "bg": "highlight on surfaceMenu",
             "min": 4.5,
-            "ratio": 14.71,
+            "ratio": 14.7,
             "pass": true,
             "lc": 88,
             "lcGoal": 75
@@ -2322,25 +2409,25 @@
             "fg": "textPrimary",
             "bg": "actionSecondary",
             "min": 4.5,
-            "ratio": 17.01,
+            "ratio": 17.03,
             "pass": true,
-            "lc": 97,
+            "lc": 98,
             "lcGoal": 75
           },
           {
             "fg": "textSecondary",
             "bg": "surfaceBase",
             "min": 4.5,
-            "ratio": 8.33,
+            "ratio": 8.31,
             "pass": true,
-            "lc": 88,
+            "lc": 87,
             "lcGoal": 60
           },
           {
             "fg": "textSecondary",
             "bg": "surfaceCard",
             "min": 4.5,
-            "ratio": 8.05,
+            "ratio": 8.03,
             "pass": true,
             "lc": 85,
             "lcGoal": 60
@@ -2358,9 +2445,9 @@
             "fg": "textSecondary",
             "bg": "surfaceMenu",
             "min": 4.5,
-            "ratio": 8.33,
+            "ratio": 8.31,
             "pass": true,
-            "lc": 88,
+            "lc": 87,
             "lcGoal": 60
           },
           {
@@ -2376,7 +2463,7 @@
             "fg": "link",
             "bg": "surfaceCard",
             "min": 4.5,
-            "ratio": 7.39,
+            "ratio": 7.38,
             "pass": true,
             "lc": 83,
             "lcGoal": 60
@@ -2412,7 +2499,7 @@
             "fg": "onAction",
             "bg": "status.success",
             "min": 4.5,
-            "ratio": 5.63,
+            "ratio": 5.66,
             "pass": true,
             "lc": 83,
             "lcGoal": 60
@@ -2448,7 +2535,7 @@
             "fg": "status.good",
             "bg": "surfaceBase",
             "min": 4.5,
-            "ratio": 7.71,
+            "ratio": 7.65,
             "pass": true,
             "lc": 85,
             "lcGoal": 60
@@ -2457,7 +2544,7 @@
             "fg": "status.good",
             "bg": "highlight",
             "min": 4.5,
-            "ratio": 6.08,
+            "ratio": 6.04,
             "pass": true,
             "lc": 69,
             "lcGoal": 60
@@ -2467,6 +2554,20 @@
             "bg": "surfaceBase",
             "min": 3,
             "ratio": 3.96,
+            "pass": true
+          },
+          {
+            "fg": "actionPrimary",
+            "bg": "surfaceBase",
+            "min": 3,
+            "ratio": 5.56,
+            "pass": true
+          },
+          {
+            "fg": "actionPrimary",
+            "bg": "surfaceCard",
+            "min": 3,
+            "ratio": 5.37,
             "pass": true
           },
           {
@@ -2480,35 +2581,35 @@
             "fg": "focusRing",
             "bg": "surfaceCard",
             "min": 3,
-            "ratio": 5.38,
+            "ratio": 5.37,
             "pass": true
           },
           {
             "fg": "controlBoundary",
             "bg": "surfaceBase",
             "min": 3,
-            "ratio": 4.22,
+            "ratio": 4.2,
             "pass": true
           },
           {
             "fg": "controlBoundary",
             "bg": "surfaceRaised",
             "min": 3,
-            "ratio": 3.85,
+            "ratio": 3.84,
             "pass": true
           },
           {
             "fg": "toolbarIcon",
             "bg": "surfacePill",
             "min": 3,
-            "ratio": 18.64,
+            "ratio": 18.63,
             "pass": true
           },
           {
             "fg": "toolbarIcon",
             "bg": "surfaceBase",
             "min": 3,
-            "ratio": 18.64,
+            "ratio": 18.63,
             "pass": true
           },
           {
@@ -2524,7 +2625,7 @@
             "fg": "textPrimary",
             "bg": "surfaceBase",
             "min": 4.5,
-            "ratio": 16.75,
+            "ratio": 16.76,
             "pass": true,
             "lc": 96,
             "lcGoal": 75
@@ -2533,7 +2634,7 @@
             "fg": "textPrimary",
             "bg": "surfaceBaseSolid",
             "min": 4.5,
-            "ratio": 16.75,
+            "ratio": 16.76,
             "pass": true,
             "lc": 96,
             "lcGoal": 75
@@ -2542,16 +2643,16 @@
             "fg": "textPrimary",
             "bg": "surfaceCard",
             "min": 4.5,
-            "ratio": 15.44,
+            "ratio": 15.46,
             "pass": true,
-            "lc": 95,
+            "lc": 96,
             "lcGoal": 75
           },
           {
             "fg": "textPrimary",
             "bg": "surfaceRaised",
             "min": 4.5,
-            "ratio": 14.02,
+            "ratio": 14.03,
             "pass": true,
             "lc": 94,
             "lcGoal": 75
@@ -2560,7 +2661,7 @@
             "fg": "textPrimary",
             "bg": "surfaceMenu",
             "min": 4.5,
-            "ratio": 14.02,
+            "ratio": 14.03,
             "pass": true,
             "lc": 94,
             "lcGoal": 75
@@ -2569,16 +2670,16 @@
             "fg": "textPrimary",
             "bg": "highlight on surfaceMenu",
             "min": 4.5,
-            "ratio": 11.04,
+            "ratio": 10.19,
             "pass": true,
-            "lc": 91,
+            "lc": 89,
             "lcGoal": 75
           },
           {
             "fg": "textPrimary",
             "bg": "actionSecondary",
             "min": 4.5,
-            "ratio": 12.83,
+            "ratio": 12.85,
             "pass": true,
             "lc": 93,
             "lcGoal": 75
@@ -2587,16 +2688,16 @@
             "fg": "textSecondary",
             "bg": "surfaceBase",
             "min": 4.5,
-            "ratio": 12.02,
+            "ratio": 11.95,
             "pass": true,
-            "lc": 75,
+            "lc": 74,
             "lcGoal": 60
           },
           {
             "fg": "textSecondary",
             "bg": "surfaceCard",
             "min": 4.5,
-            "ratio": 11.08,
+            "ratio": 11.02,
             "pass": true,
             "lc": 74,
             "lcGoal": 60
@@ -2605,97 +2706,97 @@
             "fg": "textSecondary",
             "bg": "surfaceRaised",
             "min": 4.5,
-            "ratio": 10.05,
+            "ratio": 10,
             "pass": true,
-            "lc": 73,
+            "lc": 72,
             "lcGoal": 60
           },
           {
             "fg": "textSecondary",
             "bg": "surfaceMenu",
             "min": 4.5,
-            "ratio": 10.05,
+            "ratio": 10,
+            "pass": true,
+            "lc": 72,
+            "lcGoal": 60
+          },
+          {
+            "fg": "link",
+            "bg": "surfaceBase",
+            "min": 4.5,
+            "ratio": 11.61,
             "pass": true,
             "lc": 73,
             "lcGoal": 60
           },
           {
             "fg": "link",
-            "bg": "surfaceBase",
-            "min": 4.5,
-            "ratio": 11.04,
-            "pass": true,
-            "lc": 70,
-            "lcGoal": 60
-          },
-          {
-            "fg": "link",
             "bg": "surfaceCard",
             "min": 4.5,
-            "ratio": 10.18,
+            "ratio": 10.7,
             "pass": true,
-            "lc": 69,
+            "lc": 72,
             "lcGoal": 60
           },
           {
             "fg": "onAction",
             "bg": "actionPrimary",
             "min": 4.5,
-            "ratio": 6.59,
+            "ratio": 9.01,
             "pass": true,
-            "lc": 80,
+            "lc": 61,
             "lcGoal": 60
           },
           {
             "fg": "onAction",
             "bg": "actionPrimaryHover",
             "min": 4.5,
-            "ratio": 5.63,
+            "ratio": 10.3,
             "pass": true,
-            "lc": 76,
+            "lc": 67,
             "lcGoal": 60
           },
           {
             "fg": "onAction",
             "bg": "actionPrimaryPressed",
             "min": 4.5,
-            "ratio": 7.75,
+            "ratio": 7.87,
             "pass": true,
-            "lc": 83,
+            "lc": 55,
             "lcGoal": 60
           },
           {
             "fg": "onAction",
             "bg": "status.success",
             "min": 4.5,
-            "ratio": 6.61,
+            "ratio": 9.02,
             "pass": true,
-            "lc": 80,
+            "lc": 61,
             "lcGoal": 60
           },
           {
             "fg": "status.danger",
             "bg": "surfaceBase",
             "min": 4.5,
-            "ratio": 9,
+            "ratio": 9.85,
             "pass": true,
-            "lc": 59,
+            "lc": 64,
             "lcGoal": 60
           },
           {
             "fg": "status.danger",
             "bg": "status.dangerFill",
             "min": 4.5,
-            "ratio": 7.54,
+            "ratio": 8.04,
             "pass": true,
-            "lc": 57,
+            "lc": 62,
             "lcGoal": 60
           },
           {
             "fg": "status.warningText",
             "bg": "status.warningFill",
             "min": 4.5,
-            "ratio": 13.89,
+            "ratio": 13.51,
             "pass": true,
             "lc": 94,
             "lcGoal": 60
@@ -2704,74 +2805,88 @@
             "fg": "status.good",
             "bg": "surfaceBase",
             "min": 4.5,
-            "ratio": 9.25,
+            "ratio": 10.15,
             "pass": true,
-            "lc": 61,
+            "lc": 66,
             "lcGoal": 60
           },
           {
             "fg": "status.good",
             "bg": "highlight",
             "min": 4.5,
-            "ratio": 6.09,
+            "ratio": 6.16,
             "pass": true,
-            "lc": 55,
+            "lc": 59,
             "lcGoal": 60
           },
           {
             "fg": "status.warning",
             "bg": "surfaceBase",
             "min": 3,
-            "ratio": 9.08,
+            "ratio": 9.97,
+            "pass": true
+          },
+          {
+            "fg": "actionPrimary",
+            "bg": "surfaceBase",
+            "min": 3,
+            "ratio": 9.01,
+            "pass": true
+          },
+          {
+            "fg": "actionPrimary",
+            "bg": "surfaceCard",
+            "min": 3,
+            "ratio": 8.3,
             "pass": true
           },
           {
             "fg": "focusRing",
             "bg": "surfaceBase",
             "min": 3,
-            "ratio": 11.04,
+            "ratio": 11.61,
             "pass": true
           },
           {
             "fg": "focusRing",
             "bg": "surfaceCard",
             "min": 3,
-            "ratio": 10.18,
+            "ratio": 10.7,
             "pass": true
           },
           {
             "fg": "controlBoundary",
             "bg": "surfaceBase",
             "min": 3,
-            "ratio": 5.52,
+            "ratio": 5.53,
             "pass": true
           },
           {
             "fg": "controlBoundary",
             "bg": "surfaceRaised",
             "min": 3,
-            "ratio": 4.62,
+            "ratio": 4.63,
             "pass": true
           },
           {
             "fg": "toolbarIcon",
             "bg": "surfacePill",
             "min": 3,
-            "ratio": 12.83,
+            "ratio": 12.85,
             "pass": true
           },
           {
             "fg": "toolbarIcon",
             "bg": "surfaceBase",
             "min": 3,
-            "ratio": 16.75,
+            "ratio": 16.76,
             "pass": true
           },
           {
             "fg": "recording",
             "bg": "surfacePill",
             "min": 3,
-            "ratio": 6.89,
+            "ratio": 7.55,
             "pass": true
           }
         ]
@@ -2780,28 +2895,29 @@
     "keys": {
       "inputs": {
         "accentHue": 45,
-        "accentChroma": 0.11,
+        "accentChroma": 0.13,
         "neutralHue": 60,
         "neutralTint": 0.012,
         "contrast": 0.5,
         "darkGround": 0.16,
-        "darkSolid": "glow"
+        "darkSolid": "glow",
+        "accentHueDark": 50
       },
       "scales": {
         "light": {
           "accent": [
             "#FFFCFB",
-            "#FEF8F5",
-            "#FBF0E9",
-            "#F8E7DC",
-            "#F4DCCE",
-            "#EED0BE",
-            "#E4BFA8",
-            "#C69179",
-            "#A35935",
-            "#964F2C",
-            "#8A4B2C",
-            "#402112"
+            "#FFF8F4",
+            "#FDEFE7",
+            "#FBE6D9",
+            "#F8DBCA",
+            "#F2CEB9",
+            "#E9BDA2",
+            "#CC8E72",
+            "#AC5327",
+            "#9E491D",
+            "#924620",
+            "#441E0C"
           ],
           "neutral": [
             "#FDFDFC",
@@ -2820,18 +2936,18 @@
         },
         "dark": {
           "accent": [
-            "#130E0B",
-            "#1D1511",
-            "#2B1E17",
-            "#36251A",
-            "#422C1E",
-            "#503523",
-            "#64412B",
-            "#9A664E",
-            "#DE9979",
-            "#E9A587",
-            "#EEB59C",
-            "#FFE7DC"
+            "#130E09",
+            "#1E150F",
+            "#302015",
+            "#3F2A19",
+            "#4A301C",
+            "#55361E",
+            "#684122",
+            "#A06543",
+            "#EB9461",
+            "#F6A170",
+            "#F5B38F",
+            "#FFEADE"
           ],
           "neutral": [
             "#0F0D0B",
@@ -2851,17 +2967,17 @@
         "lightContrast": {
           "accent": [
             "#FFFCFB",
-            "#FEF8F5",
-            "#FBF0E9",
-            "#F8E7DC",
-            "#F4DCCE",
-            "#E8CAB8",
-            "#DBB7A0",
-            "#BE8A73",
-            "#9E5330",
-            "#904927",
-            "#7F4122",
-            "#331506"
+            "#FFF8F4",
+            "#FDEFE7",
+            "#FBE6D9",
+            "#F8DBCA",
+            "#ECC8B3",
+            "#E0B59A",
+            "#C5876C",
+            "#A64E20",
+            "#994417",
+            "#863C14",
+            "#361201"
           ],
           "neutral": [
             "#FDFDFC",
@@ -2880,18 +2996,18 @@
         },
         "darkContrast": {
           "accent": [
-            "#130E0B",
-            "#1D1511",
-            "#2B1E17",
-            "#36251A",
-            "#422C1E",
-            "#583C2B",
-            "#6F4B35",
-            "#A46F57",
-            "#E7A181",
-            "#F1AE8F",
-            "#F6BDA4",
-            "#FFE9E0"
+            "#130E09",
+            "#1E150F",
+            "#302015",
+            "#3F2A19",
+            "#4A301C",
+            "#5E3F26",
+            "#734C2D",
+            "#AB6E4C",
+            "#F49C69",
+            "#FEA978",
+            "#FEBB97",
+            "#FFEADE"
           ],
           "neutral": [
             "#0F0D0B",
@@ -2923,28 +3039,28 @@
           "darkContrast": "#D0CBC6"
         },
         "link": {
-          "light": "#8A4B2C",
-          "dark": "#EEB59C",
-          "lightContrast": "#7F4122",
-          "darkContrast": "#F6BDA4"
+          "light": "#924620",
+          "dark": "#F5B38F",
+          "lightContrast": "#863C14",
+          "darkContrast": "#FEBB97"
         },
         "actionPrimary": {
-          "light": "#A35935",
-          "dark": "#DE9979",
-          "lightContrast": "#9E5330",
-          "darkContrast": "#E7A181"
+          "light": "#AC5327",
+          "dark": "#EB9461",
+          "lightContrast": "#A64E20",
+          "darkContrast": "#F49C69"
         },
         "actionPrimaryHover": {
-          "light": "#964F2C",
-          "dark": "#E9A587",
-          "lightContrast": "#904927",
-          "darkContrast": "#F1AE8F"
+          "light": "#9E491D",
+          "dark": "#F6A170",
+          "lightContrast": "#994417",
+          "darkContrast": "#FEA978"
         },
         "actionPrimaryPressed": {
-          "light": "#8A4421",
-          "dark": "#CF8E70",
-          "lightContrast": "#843F1C",
-          "darkContrast": "#D89678"
+          "light": "#923E0E",
+          "dark": "#DC8959",
+          "lightContrast": "#8C3905",
+          "darkContrast": "#E49161"
         },
         "onAction": {
           "light": "#FFFFFF",
@@ -2972,9 +3088,9 @@
         },
         "surfaceCard": {
           "light": "#FAF9F8",
-          "dark": "#191614",
+          "dark": "rgba(241, 238, 236, 0.041)",
           "lightContrast": "#FAF9F8",
-          "darkContrast": "#191614"
+          "darkContrast": "rgba(241, 238, 236, 0.041)"
         },
         "surfaceRaised": {
           "light": "#F4F2F1",
@@ -3001,10 +3117,10 @@
           "darkContrast": "#8F8882"
         },
         "focusRing": {
-          "light": "#A35935",
-          "dark": "#EEB59C",
-          "lightContrast": "#9E5330",
-          "darkContrast": "#F6BDA4"
+          "light": "#AC5327",
+          "dark": "#F5B38F",
+          "lightContrast": "#A64E20",
+          "darkContrast": "#FEBB97"
         },
         "switchOff": {
           "light": "#D8D2CD",
@@ -3013,16 +3129,16 @@
           "darkContrast": "#56504C"
         },
         "highlight": {
-          "light": "#F8E7DC",
-          "dark": "#36251A",
-          "lightContrast": "#F4DCCE",
-          "darkContrast": "#422C1E"
+          "light": "#FBE6D9",
+          "dark": "#3F2A19",
+          "lightContrast": "#F8DBCA",
+          "darkContrast": "#4A301C"
         },
         "openRing": {
-          "light": "#E4BFA8",
-          "dark": "#64412B",
-          "lightContrast": "#BE8A73",
-          "darkContrast": "#A46F57"
+          "light": "#E9BDA2",
+          "dark": "#684122",
+          "lightContrast": "#C5876C",
+          "darkContrast": "#AB6E4C"
         },
         "track": {
           "light": "#EFECE9",
@@ -3067,72 +3183,72 @@
           "darkContrast": "#F1EEEC"
         },
         "recording": {
-          "light": "#C7344B",
-          "dark": "#FF828A",
-          "lightContrast": "#C12E47",
-          "darkContrast": "#FF9096"
+          "light": "#CC2954",
+          "dark": "#FF919F",
+          "lightContrast": "#C62150",
+          "darkContrast": "#FF9DA9"
         },
         "status.success": {
-          "light": "#247C37",
-          "dark": "#6FBA78",
-          "lightContrast": "#1D7732",
-          "darkContrast": "#76C27F"
+          "light": "#147D30",
+          "dark": "#68BB73",
+          "lightContrast": "#09782B",
+          "darkContrast": "#70C37A"
         },
         "status.good": {
-          "light": "#136A29",
-          "dark": "#71BC7A",
+          "light": "#006B24",
+          "dark": "#74C77E",
           "lightContrast": "#00601F",
-          "darkContrast": "#78C481"
+          "darkContrast": "#7BCE85"
         },
         "status.warning": {
-          "light": "#A88000",
-          "dark": "#CEA43A",
-          "lightContrast": "#A07900",
-          "darkContrast": "#D6AC43"
+          "light": "#A28200",
+          "dark": "#D4B034",
+          "lightContrast": "#9A7B00",
+          "darkContrast": "#DBB73D"
         },
         "status.warningText": {
-          "light": "#745700",
-          "dark": "#FFEABB",
-          "lightContrast": "#684E00",
-          "darkContrast": "#FFEDC5"
+          "light": "#705900",
+          "dark": "#FFEEBB",
+          "lightContrast": "#644F00",
+          "darkContrast": "#FFEEBB"
         },
         "status.warningFill": {
-          "light": "#F8F2E4",
-          "dark": "#2B2006",
-          "lightContrast": "#F8F2E4",
-          "darkContrast": "#2B2006"
+          "light": "#F8F2E2",
+          "dark": "#2C2305",
+          "lightContrast": "#F8F2E2",
+          "darkContrast": "#2C2305"
         },
         "status.danger": {
-          "light": "#AE243C",
-          "dark": "#FF828A",
-          "lightContrast": "#A11333",
-          "darkContrast": "#FF9096"
+          "light": "#B31545",
+          "dark": "#FF919F",
+          "lightContrast": "#A5003C",
+          "darkContrast": "#FF9DA9"
         },
         "status.dangerFill": {
-          "light": "#FFEEEE",
-          "dark": "#371518",
-          "lightContrast": "#FFEEEE",
-          "darkContrast": "#371518"
+          "light": "#FFEEEF",
+          "dark": "#3C161C",
+          "lightContrast": "#FFEEEF",
+          "darkContrast": "#3C161C"
         }
       },
       "status": {
         "danger": {
-          "hue": 17,
-          "dE": 8.2,
+          "hue": 12,
+          "dE": 9,
           "min": 10,
           "closest": "status.danger and actionPrimary, dark"
         },
         "warning": {
-          "hue": 86.5,
-          "dE": 8.5,
+          "hue": 91.5,
+          "dE": 9.8,
           "min": 10,
           "closest": "status.warning and actionPrimary, dark"
         },
         "success": {
           "hue": 147,
-          "dE": 16.8,
+          "dE": 18,
           "min": 10,
-          "closest": "status.good and actionPrimary, dark"
+          "closest": "status.good and link, dark"
         }
       },
       "gate": {
@@ -3186,7 +3302,7 @@
             "fg": "textPrimary",
             "bg": "highlight on surfaceMenu",
             "min": 4.5,
-            "ratio": 14.47,
+            "ratio": 14.44,
             "pass": true,
             "lc": 91,
             "lcGoal": 75
@@ -3240,7 +3356,7 @@
             "fg": "link",
             "bg": "surfaceBase",
             "min": 4.5,
-            "ratio": 6.6,
+            "ratio": 6.61,
             "pass": true,
             "lc": 81,
             "lcGoal": 60
@@ -3249,7 +3365,7 @@
             "fg": "link",
             "bg": "surfaceCard",
             "min": 4.5,
-            "ratio": 6.39,
+            "ratio": 6.4,
             "pass": true,
             "lc": 79,
             "lcGoal": 60
@@ -3258,7 +3374,7 @@
             "fg": "onAction",
             "bg": "actionPrimary",
             "min": 4.5,
-            "ratio": 5.2,
+            "ratio": 5.22,
             "pass": true,
             "lc": 80,
             "lcGoal": 60
@@ -3267,7 +3383,7 @@
             "fg": "onAction",
             "bg": "actionPrimaryHover",
             "min": 4.5,
-            "ratio": 6.08,
+            "ratio": 6.13,
             "pass": true,
             "lc": 85,
             "lcGoal": 60
@@ -3276,7 +3392,7 @@
             "fg": "onAction",
             "bg": "actionPrimaryPressed",
             "min": 4.5,
-            "ratio": 7.16,
+            "ratio": 7.19,
             "pass": true,
             "lc": 89,
             "lcGoal": 60
@@ -3285,7 +3401,7 @@
             "fg": "onAction",
             "bg": "status.success",
             "min": 4.5,
-            "ratio": 5.23,
+            "ratio": 5.24,
             "pass": true,
             "lc": 80,
             "lcGoal": 60
@@ -3294,7 +3410,7 @@
             "fg": "status.danger",
             "bg": "surfaceBase",
             "min": 4.5,
-            "ratio": 6.61,
+            "ratio": 6.63,
             "pass": true,
             "lc": 80,
             "lcGoal": 60
@@ -3303,7 +3419,7 @@
             "fg": "status.danger",
             "bg": "status.dangerFill",
             "min": 4.5,
-            "ratio": 6,
+            "ratio": 6.02,
             "pass": true,
             "lc": 73,
             "lcGoal": 60
@@ -3312,7 +3428,7 @@
             "fg": "status.warningText",
             "bg": "status.warningFill",
             "min": 4.5,
-            "ratio": 6.05,
+            "ratio": 6.02,
             "pass": true,
             "lc": 75,
             "lcGoal": 60
@@ -3321,7 +3437,7 @@
             "fg": "status.good",
             "bg": "surfaceBase",
             "min": 4.5,
-            "ratio": 6.61,
+            "ratio": 6.59,
             "pass": true,
             "lc": 81,
             "lcGoal": 60
@@ -3330,30 +3446,44 @@
             "fg": "status.good",
             "bg": "highlight",
             "min": 4.5,
-            "ratio": 5.59,
+            "ratio": 5.56,
             "pass": true,
-            "lc": 70,
+            "lc": 69,
             "lcGoal": 60
           },
           {
             "fg": "status.warning",
             "bg": "surfaceBase",
             "min": 3,
-            "ratio": 3.58,
+            "ratio": 3.6,
+            "pass": true
+          },
+          {
+            "fg": "actionPrimary",
+            "bg": "surfaceBase",
+            "min": 3,
+            "ratio": 5.13,
+            "pass": true
+          },
+          {
+            "fg": "actionPrimary",
+            "bg": "surfaceCard",
+            "min": 3,
+            "ratio": 4.96,
             "pass": true
           },
           {
             "fg": "focusRing",
             "bg": "surfaceBase",
             "min": 3,
-            "ratio": 5.1,
+            "ratio": 5.13,
             "pass": true
           },
           {
             "fg": "focusRing",
             "bg": "surfaceCard",
             "min": 3,
-            "ratio": 4.94,
+            "ratio": 4.96,
             "pass": true
           },
           {
@@ -3388,7 +3518,7 @@
             "fg": "recording",
             "bg": "surfacePill",
             "min": 3,
-            "ratio": 5.13,
+            "ratio": 5.14,
             "pass": true
           }
         ],
@@ -3415,9 +3545,9 @@
             "fg": "textPrimary",
             "bg": "surfaceCard",
             "min": 4.5,
-            "ratio": 15.59,
+            "ratio": 10.31,
             "pass": true,
-            "lc": 96,
+            "lc": 90,
             "lcGoal": 75
           },
           {
@@ -3442,9 +3572,9 @@
             "fg": "textPrimary",
             "bg": "highlight on surfaceMenu",
             "min": 4.5,
-            "ratio": 12.65,
+            "ratio": 11.68,
             "pass": true,
-            "lc": 93,
+            "lc": 92,
             "lcGoal": 75
           },
           {
@@ -3469,9 +3599,9 @@
             "fg": "textSecondary",
             "bg": "surfaceCard",
             "min": 4.5,
-            "ratio": 9.89,
+            "ratio": 6.54,
             "pass": true,
-            "lc": 67,
+            "lc": 61,
             "lcGoal": 60
           },
           {
@@ -3505,9 +3635,9 @@
             "fg": "link",
             "bg": "surfaceCard",
             "min": 4.5,
-            "ratio": 10.05,
+            "ratio": 6.65,
             "pass": true,
-            "lc": 68,
+            "lc": 62,
             "lcGoal": 60
           },
           {
@@ -3523,7 +3653,7 @@
             "fg": "onAction",
             "bg": "actionPrimaryHover",
             "min": 4.5,
-            "ratio": 9.41,
+            "ratio": 9.46,
             "pass": true,
             "lc": 63,
             "lcGoal": 60
@@ -3532,7 +3662,7 @@
             "fg": "onAction",
             "bg": "actionPrimaryPressed",
             "min": 4.5,
-            "ratio": 7.16,
+            "ratio": 7.17,
             "pass": true,
             "lc": 51,
             "lcGoal": 60
@@ -3541,7 +3671,7 @@
             "fg": "onAction",
             "bg": "status.success",
             "min": 4.5,
-            "ratio": 8.28,
+            "ratio": 8.26,
             "pass": true,
             "lc": 57,
             "lcGoal": 60
@@ -3550,52 +3680,66 @@
             "fg": "status.danger",
             "bg": "surfaceBase",
             "min": 4.5,
-            "ratio": 5.6,
+            "ratio": 6.23,
             "pass": true,
-            "lc": 50,
+            "lc": 55,
             "lcGoal": 60
           },
           {
             "fg": "status.danger",
             "bg": "status.dangerFill",
             "min": 4.5,
-            "ratio": 6.86,
+            "ratio": 7.4,
             "pass": true,
-            "lc": 53,
+            "lc": 57,
             "lcGoal": 60
           },
           {
             "fg": "status.warningText",
             "bg": "status.warningFill",
             "min": 4.5,
-            "ratio": 13.52,
+            "ratio": 13.48,
             "pass": true,
-            "lc": 92,
+            "lc": 94,
             "lcGoal": 60
           },
           {
             "fg": "status.good",
             "bg": "surfaceBase",
             "min": 4.5,
-            "ratio": 5.83,
+            "ratio": 6.49,
             "pass": true,
-            "lc": 52,
+            "lc": 57,
             "lcGoal": 60
           },
           {
             "fg": "status.good",
             "bg": "highlight",
             "min": 4.5,
-            "ratio": 6.38,
+            "ratio": 6.56,
             "pass": true,
-            "lc": 53,
+            "lc": 57,
             "lcGoal": 60
           },
           {
             "fg": "status.warning",
             "bg": "surfaceBase",
             "min": 3,
-            "ratio": 5.72,
+            "ratio": 6.4,
+            "pass": true
+          },
+          {
+            "fg": "actionPrimary",
+            "bg": "surfaceBase",
+            "min": 3,
+            "ratio": 5.68,
+            "pass": true
+          },
+          {
+            "fg": "actionPrimary",
+            "bg": "surfaceCard",
+            "min": 3,
+            "ratio": 5.07,
             "pass": true
           },
           {
@@ -3609,7 +3753,7 @@
             "fg": "focusRing",
             "bg": "surfaceCard",
             "min": 3,
-            "ratio": 10.05,
+            "ratio": 6.65,
             "pass": true
           },
           {
@@ -3644,7 +3788,7 @@
             "fg": "recording",
             "bg": "surfacePill",
             "min": 3,
-            "ratio": 6.21,
+            "ratio": 6.91,
             "pass": true
           }
         ],
@@ -3752,7 +3896,7 @@
             "fg": "link",
             "bg": "surfaceBase",
             "min": 4.5,
-            "ratio": 7.69,
+            "ratio": 7.72,
             "pass": true,
             "lc": 85,
             "lcGoal": 60
@@ -3761,7 +3905,7 @@
             "fg": "link",
             "bg": "surfaceCard",
             "min": 4.5,
-            "ratio": 7.44,
+            "ratio": 7.47,
             "pass": true,
             "lc": 83,
             "lcGoal": 60
@@ -3772,14 +3916,14 @@
             "min": 4.5,
             "ratio": 5.62,
             "pass": true,
-            "lc": 83,
+            "lc": 82,
             "lcGoal": 60
           },
           {
             "fg": "onAction",
             "bg": "actionPrimaryHover",
             "min": 4.5,
-            "ratio": 6.62,
+            "ratio": 6.57,
             "pass": true,
             "lc": 87,
             "lcGoal": 60
@@ -3788,7 +3932,7 @@
             "fg": "onAction",
             "bg": "actionPrimaryPressed",
             "min": 4.5,
-            "ratio": 7.75,
+            "ratio": 7.77,
             "pass": true,
             "lc": 91,
             "lcGoal": 60
@@ -3797,7 +3941,7 @@
             "fg": "onAction",
             "bg": "status.success",
             "min": 4.5,
-            "ratio": 5.61,
+            "ratio": 5.62,
             "pass": true,
             "lc": 82,
             "lcGoal": 60
@@ -3806,16 +3950,16 @@
             "fg": "status.danger",
             "bg": "surfaceBase",
             "min": 4.5,
-            "ratio": 7.76,
+            "ratio": 7.74,
             "pass": true,
-            "lc": 84,
+            "lc": 83,
             "lcGoal": 60
           },
           {
             "fg": "status.danger",
             "bg": "status.dangerFill",
             "min": 4.5,
-            "ratio": 7.04,
+            "ratio": 7.02,
             "pass": true,
             "lc": 77,
             "lcGoal": 60
@@ -3824,7 +3968,7 @@
             "fg": "status.warningText",
             "bg": "status.warningFill",
             "min": 4.5,
-            "ratio": 7.02,
+            "ratio": 7.06,
             "pass": true,
             "lc": 79,
             "lcGoal": 60
@@ -3851,7 +3995,21 @@
             "fg": "status.warning",
             "bg": "surfaceBase",
             "min": 3,
-            "ratio": 3.94,
+            "ratio": 3.96,
+            "pass": true
+          },
+          {
+            "fg": "actionPrimary",
+            "bg": "surfaceBase",
+            "min": 3,
+            "ratio": 5.52,
+            "pass": true
+          },
+          {
+            "fg": "actionPrimary",
+            "bg": "surfaceCard",
+            "min": 3,
+            "ratio": 5.35,
             "pass": true
           },
           {
@@ -3865,7 +4023,7 @@
             "fg": "focusRing",
             "bg": "surfaceCard",
             "min": 3,
-            "ratio": 5.34,
+            "ratio": 5.35,
             "pass": true
           },
           {
@@ -3900,7 +4058,7 @@
             "fg": "recording",
             "bg": "surfacePill",
             "min": 3,
-            "ratio": 5.5,
+            "ratio": 5.52,
             "pass": true
           }
         ],
@@ -3927,7 +4085,7 @@
             "fg": "textPrimary",
             "bg": "surfaceCard",
             "min": 4.5,
-            "ratio": 15.59,
+            "ratio": 15.58,
             "pass": true,
             "lc": 96,
             "lcGoal": 75
@@ -3954,9 +4112,9 @@
             "fg": "textPrimary",
             "bg": "highlight on surfaceMenu",
             "min": 4.5,
-            "ratio": 11.28,
+            "ratio": 10.5,
             "pass": true,
-            "lc": 91,
+            "lc": 90,
             "lcGoal": 75
           },
           {
@@ -4008,16 +4166,16 @@
             "fg": "link",
             "bg": "surfaceBase",
             "min": 4.5,
-            "ratio": 11.76,
+            "ratio": 11.79,
             "pass": true,
-            "lc": 73,
+            "lc": 74,
             "lcGoal": 60
           },
           {
             "fg": "link",
             "bg": "surfaceCard",
             "min": 4.5,
-            "ratio": 10.91,
+            "ratio": 10.94,
             "pass": true,
             "lc": 73,
             "lcGoal": 60
@@ -4026,7 +4184,7 @@
             "fg": "onAction",
             "bg": "actionPrimary",
             "min": 4.5,
-            "ratio": 9.06,
+            "ratio": 9.05,
             "pass": true,
             "lc": 61,
             "lcGoal": 60
@@ -4035,7 +4193,7 @@
             "fg": "onAction",
             "bg": "actionPrimaryHover",
             "min": 4.5,
-            "ratio": 10.33,
+            "ratio": 10.3,
             "pass": true,
             "lc": 68,
             "lcGoal": 60
@@ -4044,7 +4202,7 @@
             "fg": "onAction",
             "bg": "actionPrimaryPressed",
             "min": 4.5,
-            "ratio": 7.9,
+            "ratio": 7.87,
             "pass": true,
             "lc": 55,
             "lcGoal": 60
@@ -4053,7 +4211,7 @@
             "fg": "onAction",
             "bg": "status.success",
             "min": 4.5,
-            "ratio": 9.04,
+            "ratio": 9.02,
             "pass": true,
             "lc": 61,
             "lcGoal": 60
@@ -4062,25 +4220,25 @@
             "fg": "status.danger",
             "bg": "surfaceBase",
             "min": 4.5,
-            "ratio": 8.94,
+            "ratio": 9.83,
             "pass": true,
-            "lc": 59,
+            "lc": 64,
             "lcGoal": 60
           },
           {
             "fg": "status.danger",
             "bg": "status.dangerFill",
             "min": 4.5,
-            "ratio": 7.54,
+            "ratio": 8.04,
             "pass": true,
-            "lc": 57,
+            "lc": 61,
             "lcGoal": 60
           },
           {
             "fg": "status.warningText",
             "bg": "status.warningFill",
             "min": 4.5,
-            "ratio": 13.85,
+            "ratio": 13.48,
             "pass": true,
             "lc": 94,
             "lcGoal": 60
@@ -4089,39 +4247,53 @@
             "fg": "status.good",
             "bg": "surfaceBase",
             "min": 4.5,
-            "ratio": 9.24,
+            "ratio": 10.16,
             "pass": true,
-            "lc": 61,
+            "lc": 65,
             "lcGoal": 60
           },
           {
             "fg": "status.good",
             "bg": "highlight",
             "min": 4.5,
-            "ratio": 6.21,
+            "ratio": 6.36,
             "pass": true,
-            "lc": 55,
+            "lc": 59,
             "lcGoal": 60
           },
           {
             "fg": "status.warning",
             "bg": "surfaceBase",
             "min": 3,
-            "ratio": 9.08,
+            "ratio": 10.02,
+            "pass": true
+          },
+          {
+            "fg": "actionPrimary",
+            "bg": "surfaceBase",
+            "min": 3,
+            "ratio": 9.05,
+            "pass": true
+          },
+          {
+            "fg": "actionPrimary",
+            "bg": "surfaceCard",
+            "min": 3,
+            "ratio": 8.4,
             "pass": true
           },
           {
             "fg": "focusRing",
             "bg": "surfaceBase",
             "min": 3,
-            "ratio": 11.76,
+            "ratio": 11.79,
             "pass": true
           },
           {
             "fg": "focusRing",
             "bg": "surfaceCard",
             "min": 3,
-            "ratio": 10.91,
+            "ratio": 10.94,
             "pass": true
           },
           {
@@ -4156,7 +4328,7 @@
             "fg": "recording",
             "bg": "surfacePill",
             "min": 3,
-            "ratio": 6.83,
+            "ratio": 7.51,
             "pass": true
           }
         ]
@@ -4170,7 +4342,7 @@
         "neutralTint": 0.008,
         "contrast": 0.5,
         "darkGround": 0.16,
-        "darkSolid": "deep"
+        "darkSolid": "glow"
       },
       "scales": {
         "light": {
@@ -4207,16 +4379,16 @@
           "accent": [
             "#0A1014",
             "#10181F",
-            "#16232E",
-            "#192B3B",
-            "#1D3447",
-            "#213F57",
-            "#284E6D",
-            "#1F547D",
-            "#125C8F",
-            "#266799",
-            "#88BDEA",
-            "#DCEFFF"
+            "#172632",
+            "#1D3142",
+            "#21394E",
+            "#24415A",
+            "#294F6E",
+            "#4479A4",
+            "#62B0EF",
+            "#72BCF9",
+            "#90C7F5",
+            "#E1F1FF"
           ],
           "neutral": [
             "#0C0D0F",
@@ -4267,15 +4439,15 @@
           "accent": [
             "#0A1014",
             "#10181F",
-            "#16232E",
-            "#192B3B",
-            "#1D3447",
-            "#29465F",
-            "#2C5271",
-            "#1F547D",
-            "#09578A",
-            "#206293",
-            "#93C8F6",
+            "#172632",
+            "#1D3142",
+            "#21394E",
+            "#2C4A62",
+            "#345A79",
+            "#4E82AE",
+            "#6AB7F7",
+            "#7BC3FF",
+            "#98CEFD",
             "#E1F1FF"
           ],
           "neutral": [
@@ -4309,33 +4481,33 @@
         },
         "link": {
           "light": "#146095",
-          "dark": "#88BDEA",
+          "dark": "#90C7F5",
           "lightContrast": "#005589",
-          "darkContrast": "#93C8F6"
+          "darkContrast": "#98CEFD"
         },
         "actionPrimary": {
           "light": "#1771AF",
-          "dark": "#125C8F",
+          "dark": "#62B0EF",
           "lightContrast": "#0D6CAA",
-          "darkContrast": "#09578A"
+          "darkContrast": "#6AB7F7"
         },
         "actionPrimaryHover": {
           "light": "#0866A1",
-          "dark": "#266799",
+          "dark": "#72BCF9",
           "lightContrast": "#00619B",
-          "darkContrast": "#206293"
+          "darkContrast": "#7BC3FF"
         },
         "actionPrimaryPressed": {
           "light": "#005B92",
-          "dark": "#075281",
+          "dark": "#5AA3DF",
           "lightContrast": "#00568A",
-          "darkContrast": "#004D7C"
+          "darkContrast": "#61ABE7"
         },
         "onAction": {
           "light": "#FFFFFF",
-          "dark": "#EDEFF0",
+          "dark": "#0C0D0F",
           "lightContrast": "#FFFFFF",
-          "darkContrast": "#EDEFF0"
+          "darkContrast": "#0C0D0F"
         },
         "actionSecondary": {
           "light": "#F2F3F4",
@@ -4357,9 +4529,9 @@
         },
         "surfaceCard": {
           "light": "#F9F9FA",
-          "dark": "#161719",
+          "dark": "rgba(237, 239, 240, 0.044)",
           "lightContrast": "#F9F9FA",
-          "darkContrast": "#161719"
+          "darkContrast": "rgba(237, 239, 240, 0.044)"
         },
         "surfaceRaised": {
           "light": "#F2F3F4",
@@ -4387,9 +4559,9 @@
         },
         "focusRing": {
           "light": "#1771AF",
-          "dark": "#88BDEA",
+          "dark": "#90C7F5",
           "lightContrast": "#0D6CAA",
-          "darkContrast": "#93C8F6"
+          "darkContrast": "#98CEFD"
         },
         "switchOff": {
           "light": "#D0D3D7",
@@ -4399,15 +4571,15 @@
         },
         "highlight": {
           "light": "#DCEDFC",
-          "dark": "#192B3B",
+          "dark": "#1D3142",
           "lightContrast": "#CEE5FA",
-          "darkContrast": "#1D3447"
+          "darkContrast": "#21394E"
         },
         "openRing": {
           "light": "#A7CCEC",
-          "dark": "#284E6D",
+          "dark": "#294F6E",
           "lightContrast": "#6A9CC6",
-          "darkContrast": "#1F547D"
+          "darkContrast": "#4E82AE"
         },
         "track": {
           "light": "#EBEDEE",
@@ -4453,71 +4625,71 @@
         },
         "recording": {
           "light": "#CC2D41",
-          "dark": "#FF8385",
+          "dark": "#FF9393",
           "lightContrast": "#C6263C",
-          "darkContrast": "#FF9091"
+          "darkContrast": "#FF9E9D"
         },
         "status.success": {
           "light": "#007D4B",
-          "dark": "#00663C",
+          "dark": "#54BD84",
           "lightContrast": "#007747",
-          "darkContrast": "#006038"
+          "darkContrast": "#5CC48B"
         },
         "status.good": {
           "light": "#006A3F",
-          "dark": "#56BF86",
+          "dark": "#60C88E",
           "lightContrast": "#005F38",
-          "darkContrast": "#5FC78D"
+          "darkContrast": "#68D096"
         },
         "status.warning": {
           "light": "#AA7F00",
-          "dark": "#D2A32D",
+          "dark": "#DCAC39",
           "lightContrast": "#A17800",
-          "darkContrast": "#DBAB38"
+          "darkContrast": "#E3B342"
         },
         "status.warningText": {
           "light": "#765700",
-          "dark": "#FFEABE",
+          "dark": "#FFEDC7",
           "lightContrast": "#694E00",
           "darkContrast": "#FFEDC7"
         },
         "status.warningFill": {
           "light": "#F9F2E3",
-          "dark": "#2C2004",
+          "dark": "#2E2206",
           "lightContrast": "#F9F2E3",
-          "darkContrast": "#2C2004"
+          "darkContrast": "#2E2206"
         },
         "status.danger": {
           "light": "#B31A33",
-          "dark": "#FF8385",
+          "dark": "#FF9393",
           "lightContrast": "#A60129",
-          "darkContrast": "#FF9091"
+          "darkContrast": "#FF9E9D"
         },
         "status.dangerFill": {
           "light": "#FFEEED",
-          "dark": "#391416",
+          "dark": "#3C1718",
           "lightContrast": "#FFEEED",
-          "darkContrast": "#391416"
+          "darkContrast": "#3C1718"
         }
       },
       "status": {
         "danger": {
           "hue": 20,
-          "dE": 22.2,
+          "dE": 20.5,
           "min": 10,
           "closest": "status.danger and link, dark"
         },
         "warning": {
           "hue": 85,
-          "dE": 22.3,
+          "dE": 22.5,
           "min": 10,
           "closest": "status.warning and link, dark"
         },
         "success": {
           "hue": 157,
-          "dE": 14.9,
+          "dE": 15.3,
           "min": 10,
-          "closest": "status.success and actionPrimary, dark"
+          "closest": "status.good and link, light"
         }
       },
       "gate": {
@@ -4728,6 +4900,20 @@
             "pass": true
           },
           {
+            "fg": "actionPrimary",
+            "bg": "surfaceBase",
+            "min": 3,
+            "ratio": 5.13,
+            "pass": true
+          },
+          {
+            "fg": "actionPrimary",
+            "bg": "surfaceCard",
+            "min": 3,
+            "ratio": 4.96,
+            "pass": true
+          },
+          {
             "fg": "focusRing",
             "bg": "surfaceBase",
             "min": 3,
@@ -4800,9 +4986,9 @@
             "fg": "textPrimary",
             "bg": "surfaceCard",
             "min": 4.5,
-            "ratio": 15.55,
+            "ratio": 10.27,
             "pass": true,
-            "lc": 96,
+            "lc": 90,
             "lcGoal": 75
           },
           {
@@ -4827,9 +5013,9 @@
             "fg": "textPrimary",
             "bg": "highlight on surfaceMenu",
             "min": 4.5,
-            "ratio": 12.55,
+            "ratio": 11.59,
             "pass": true,
-            "lc": 93,
+            "lc": 92,
             "lcGoal": 75
           },
           {
@@ -4854,9 +5040,9 @@
             "fg": "textSecondary",
             "bg": "surfaceCard",
             "min": 4.5,
-            "ratio": 9.89,
+            "ratio": 6.54,
             "pass": true,
-            "lc": 67,
+            "lc": 61,
             "lcGoal": 60
           },
           {
@@ -4881,16 +5067,16 @@
             "fg": "link",
             "bg": "surfaceBase",
             "min": 4.5,
-            "ratio": 6.71,
+            "ratio": 7.46,
             "pass": true,
-            "lc": 58,
+            "lc": 64,
             "lcGoal": 60
           },
           {
             "fg": "link",
             "bg": "surfaceCard",
             "min": 4.5,
-            "ratio": 8.98,
+            "ratio": 6.59,
             "pass": true,
             "lc": 62,
             "lcGoal": 60
@@ -4899,102 +5085,116 @@
             "fg": "onAction",
             "bg": "actionPrimary",
             "min": 4.5,
-            "ratio": 6.16,
+            "ratio": 8.31,
             "pass": true,
-            "lc": 78,
+            "lc": 57,
             "lcGoal": 60
           },
           {
             "fg": "onAction",
             "bg": "actionPrimaryHover",
             "min": 4.5,
-            "ratio": 5.22,
+            "ratio": 9.51,
             "pass": true,
-            "lc": 74,
+            "lc": 63,
             "lcGoal": 60
           },
           {
             "fg": "onAction",
             "bg": "actionPrimaryPressed",
             "min": 4.5,
-            "ratio": 7.18,
+            "ratio": 7.16,
             "pass": true,
-            "lc": 82,
+            "lc": 51,
             "lcGoal": 60
           },
           {
             "fg": "onAction",
             "bg": "status.success",
             "min": 4.5,
-            "ratio": 6.13,
+            "ratio": 8.32,
             "pass": true,
-            "lc": 78,
+            "lc": 57,
             "lcGoal": 60
           },
           {
             "fg": "status.danger",
             "bg": "surfaceBase",
             "min": 4.5,
-            "ratio": 5.64,
+            "ratio": 6.29,
             "pass": true,
-            "lc": 50,
+            "lc": 55,
             "lcGoal": 60
           },
           {
             "fg": "status.danger",
             "bg": "status.dangerFill",
             "min": 4.5,
-            "ratio": 6.87,
+            "ratio": 7.41,
             "pass": true,
-            "lc": 53,
+            "lc": 57,
             "lcGoal": 60
           },
           {
             "fg": "status.warningText",
             "bg": "status.warningFill",
             "min": 4.5,
-            "ratio": 13.5,
+            "ratio": 13.49,
             "pass": true,
-            "lc": 93,
+            "lc": 94,
             "lcGoal": 60
           },
           {
             "fg": "status.good",
             "bg": "surfaceBase",
             "min": 4.5,
-            "ratio": 5.87,
+            "ratio": 6.48,
             "pass": true,
-            "lc": 52,
+            "lc": 57,
             "lcGoal": 60
           },
           {
             "fg": "status.good",
             "bg": "highlight",
             "min": 4.5,
-            "ratio": 6.33,
+            "ratio": 6.46,
             "pass": true,
-            "lc": 53,
+            "lc": 57,
             "lcGoal": 60
           },
           {
             "fg": "status.warning",
             "bg": "surfaceBase",
             "min": 3,
-            "ratio": 5.76,
+            "ratio": 6.39,
+            "pass": true
+          },
+          {
+            "fg": "actionPrimary",
+            "bg": "surfaceBase",
+            "min": 3,
+            "ratio": 5.73,
+            "pass": true
+          },
+          {
+            "fg": "actionPrimary",
+            "bg": "surfaceCard",
+            "min": 3,
+            "ratio": 5.06,
             "pass": true
           },
           {
             "fg": "focusRing",
             "bg": "surfaceBase",
             "min": 3,
-            "ratio": 6.71,
+            "ratio": 7.46,
             "pass": true
           },
           {
             "fg": "focusRing",
             "bg": "surfaceCard",
             "min": 3,
-            "ratio": 8.98,
+            "ratio": 6.59,
             "pass": true
           },
           {
@@ -5029,7 +5229,7 @@
             "fg": "recording",
             "bg": "surfacePill",
             "min": 3,
-            "ratio": 6.24,
+            "ratio": 6.95,
             "pass": true
           }
         ],
@@ -5240,6 +5440,20 @@
             "pass": true
           },
           {
+            "fg": "actionPrimary",
+            "bg": "surfaceBase",
+            "min": 3,
+            "ratio": 5.51,
+            "pass": true
+          },
+          {
+            "fg": "actionPrimary",
+            "bg": "surfaceCard",
+            "min": 3,
+            "ratio": 5.33,
+            "pass": true
+          },
+          {
             "fg": "focusRing",
             "bg": "surfaceBase",
             "min": 3,
@@ -5312,7 +5526,7 @@
             "fg": "textPrimary",
             "bg": "surfaceCard",
             "min": 4.5,
-            "ratio": 15.55,
+            "ratio": 15.56,
             "pass": true,
             "lc": 96,
             "lcGoal": 75
@@ -5339,9 +5553,9 @@
             "fg": "textPrimary",
             "bg": "highlight on surfaceMenu",
             "min": 4.5,
-            "ratio": 11.13,
+            "ratio": 10.34,
             "pass": true,
-            "lc": 91,
+            "lc": 90,
             "lcGoal": 75
           },
           {
@@ -5366,7 +5580,7 @@
             "fg": "textSecondary",
             "bg": "surfaceCard",
             "min": 4.5,
-            "ratio": 11.09,
+            "ratio": 11.1,
             "pass": true,
             "lc": 74,
             "lcGoal": 60
@@ -5393,79 +5607,79 @@
             "fg": "link",
             "bg": "surfaceBase",
             "min": 4.5,
-            "ratio": 10.95,
+            "ratio": 11.64,
             "pass": true,
-            "lc": 69,
+            "lc": 73,
             "lcGoal": 60
           },
           {
             "fg": "link",
             "bg": "surfaceCard",
             "min": 4.5,
-            "ratio": 10.1,
+            "ratio": 10.75,
             "pass": true,
-            "lc": 69,
+            "lc": 72,
             "lcGoal": 60
           },
           {
             "fg": "onAction",
             "bg": "actionPrimary",
             "min": 4.5,
-            "ratio": 6.63,
+            "ratio": 9,
             "pass": true,
-            "lc": 80,
+            "lc": 61,
             "lcGoal": 60
           },
           {
             "fg": "onAction",
             "bg": "actionPrimaryHover",
             "min": 4.5,
-            "ratio": 5.63,
+            "ratio": 10.26,
             "pass": true,
-            "lc": 76,
+            "lc": 67,
             "lcGoal": 60
           },
           {
             "fg": "onAction",
             "bg": "actionPrimaryPressed",
             "min": 4.5,
-            "ratio": 7.73,
+            "ratio": 7.85,
             "pass": true,
-            "lc": 83,
+            "lc": 55,
             "lcGoal": 60
           },
           {
             "fg": "onAction",
             "bg": "status.success",
             "min": 4.5,
-            "ratio": 6.66,
+            "ratio": 9,
             "pass": true,
-            "lc": 80,
+            "lc": 61,
             "lcGoal": 60
           },
           {
             "fg": "status.danger",
             "bg": "surfaceBase",
             "min": 4.5,
-            "ratio": 8.93,
+            "ratio": 9.84,
             "pass": true,
-            "lc": 59,
+            "lc": 64,
             "lcGoal": 60
           },
           {
             "fg": "status.danger",
             "bg": "status.dangerFill",
             "min": 4.5,
-            "ratio": 7.5,
+            "ratio": 8,
             "pass": true,
-            "lc": 57,
+            "lc": 61,
             "lcGoal": 60
           },
           {
             "fg": "status.warningText",
             "bg": "status.warningFill",
             "min": 4.5,
-            "ratio": 13.82,
+            "ratio": 13.49,
             "pass": true,
             "lc": 94,
             "lcGoal": 60
@@ -5474,39 +5688,53 @@
             "fg": "status.good",
             "bg": "surfaceBase",
             "min": 4.5,
-            "ratio": 9.29,
+            "ratio": 10.23,
             "pass": true,
-            "lc": 61,
+            "lc": 66,
             "lcGoal": 60
           },
           {
             "fg": "status.good",
             "bg": "highlight",
             "min": 4.5,
-            "ratio": 6.14,
+            "ratio": 6.27,
             "pass": true,
-            "lc": 55,
+            "lc": 59,
             "lcGoal": 60
           },
           {
             "fg": "status.warning",
             "bg": "surfaceBase",
             "min": 3,
-            "ratio": 9.16,
+            "ratio": 9.99,
+            "pass": true
+          },
+          {
+            "fg": "actionPrimary",
+            "bg": "surfaceBase",
+            "min": 3,
+            "ratio": 9,
+            "pass": true
+          },
+          {
+            "fg": "actionPrimary",
+            "bg": "surfaceCard",
+            "min": 3,
+            "ratio": 8.31,
             "pass": true
           },
           {
             "fg": "focusRing",
             "bg": "surfaceBase",
             "min": 3,
-            "ratio": 10.95,
+            "ratio": 11.64,
             "pass": true
           },
           {
             "fg": "focusRing",
             "bg": "surfaceCard",
             "min": 3,
-            "ratio": 10.1,
+            "ratio": 10.75,
             "pass": true
           },
           {
@@ -5541,7 +5769,7 @@
             "fg": "recording",
             "bg": "surfacePill",
             "min": 3,
-            "ratio": 6.81,
+            "ratio": 7.5,
             "pass": true
           }
         ]

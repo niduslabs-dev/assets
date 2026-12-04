@@ -22,74 +22,74 @@ enum ThemeTokens {
         }
         enum Role {
             /// Body text and titles.
-            static let textPrimary = ThemeColour(light: .init(0x1A1A20), dark: .init(0xEEEEF1), lightContrast: .init(0x101015), darkContrast: .init(0xEEEEF1))
+            static let textPrimary = ThemeColour(light: .init(0x191B19), dark: .init(0xEDEFEE), lightContrast: .init(0x0F1110), darkContrast: .init(0xEDEFEE))
             /// Captions, meta, group labels. Muted darkened until 4.5:1 is measured on every surface.
-            static let textSecondary = ThemeColour(light: .init(0x55555D), dark: .init(0xC0BFC7), lightContrast: .init(0x4D4C54), darkContrast: .init(0xCBCBD2))
+            static let textSecondary = ThemeColour(light: .init(0x535754), dark: .init(0xBEC1BE), lightContrast: .init(0x4A4E4B), darkContrast: .init(0xC9CCC9))
             /// Links and accent icons. A moss shade that clears 4.5:1. Dark lifted from #8DBB82 on 2026-12-04: 4.26:1 on a card over dark glass.
-            static let link = ThemeColour(light: .init(0x41653C), dark: .init(0xA2C19D), lightContrast: .init(0x365B32), darkContrast: .init(0xACCCA8))
+            static let link = ThemeColour(light: .init(0x41653C), dark: .init(0xA9C9A5), lightContrast: .init(0x365B32), darkContrast: .init(0xB1D1AD))
             /// The fill of the one primary action per surface.
-            static let actionPrimary = ThemeColour(light: .init(0x4C7747), dark: .init(0x3D6139), lightContrast: .init(0x477142), darkContrast: .init(0x385C34))
+            static let actionPrimary = ThemeColour(light: .init(0x4C7747), dark: .init(0x89B584), lightContrast: .init(0x477142), darkContrast: .init(0x91BC8B))
             /// Primary fill under the pointer. Lighter on dark.
-            static let actionPrimaryHover = ThemeColour(light: .init(0x436C3E), dark: .init(0x496B45), lightContrast: .init(0x3D6639), darkContrast: .init(0x446640))
+            static let actionPrimaryHover = ThemeColour(light: .init(0x436C3E), dark: .init(0x96C091), lightContrast: .init(0x3D6639), darkContrast: .init(0x9EC898))
             /// Primary fill while pressed.
-            static let actionPrimaryPressed = ThemeColour(light: .init(0x386134), dark: .init(0x345530), lightContrast: .init(0x335B2E), darkContrast: .init(0x30512C))
+            static let actionPrimaryPressed = ThemeColour(light: .init(0x386134), dark: .init(0x7FA87A), lightContrast: .init(0x335B2E), darkContrast: .init(0x86B081))
             /// Label on the primary fill. 4.9:1 on moss.
-            static let onAction = ThemeColour(light: .init(0xFFFFFF), dark: .init(0xEEEEF1), lightContrast: .init(0xFFFFFF), darkContrast: .init(0xEEEEF1))
+            static let onAction = ThemeColour(light: .init(0xFFFFFF), dark: .init(0x0C0E0D), lightContrast: .init(0xFFFFFF), darkContrast: .init(0x0C0E0D))
             /// Secondary button fill, with a hairline.
-            static let actionSecondary = ThemeColour(light: .init(0xF3F2F5), dark: .init(0x27272C, alpha: 0.9), lightContrast: .init(0xF3F2F5), darkContrast: .init(0x27272C))
+            static let actionSecondary = ThemeColour(light: .init(0xF2F3F2), dark: .init(0x262826, alpha: 0.9), lightContrast: .init(0xF2F3F2), darkContrast: .init(0x262826))
             /// Window and panel background, including the title bar. Dark is ink glass over a behind-window blur.
-            static let surfaceBase = ThemeColour(light: .init(0xFDFDFD), dark: .init(0x0D0D10, alpha: 0.86), lightContrast: .init(0xFDFDFD), darkContrast: .init(0x0D0D10))
+            static let surfaceBase = ThemeColour(light: .init(0xFDFDFD), dark: .init(0x0C0E0D, alpha: 0.86), lightContrast: .init(0xFDFDFD), darkContrast: .init(0x0C0E0D))
             /// surfaceBase with Reduce Transparency on, or where no blur is drawn.
-            static let surfaceBaseSolid = ThemeColour(light: .init(0xFDFDFD), dark: .init(0x0D0D10), lightContrast: .init(0xFDFDFD), darkContrast: .init(0x0D0D10))
+            static let surfaceBaseSolid = ThemeColour(light: .init(0xFDFDFD), dark: .init(0x0C0E0D), lightContrast: .init(0xFDFDFD), darkContrast: .init(0x0C0E0D))
             /// Cards inside a window and info cards: ink at 4% over the surface (Drop's shipped fill). No shadow.
-            static let surfaceCard = ThemeColour(light: .init(0xF9F9FA), dark: .init(0x17171A), lightContrast: .init(0xF9F9FA), darkContrast: .init(0x17171A))
+            static let surfaceCard = ThemeColour(light: .init(0xF9F9F9), dark: .init(0xEDEFEE, alpha: 0.044), lightContrast: .init(0xF9F9F9), darkContrast: .init(0xEDEFEE, alpha: 0.044))
             /// Selects and fields: paper on light (Drop's shipped fill), with a hairline.
-            static let surfaceRaised = ThemeColour(light: .init(0xF3F2F5), dark: .init(0x202024), lightContrast: .init(0xF3F2F5), darkContrast: .init(0x202024))
+            static let surfaceRaised = ThemeColour(light: .init(0xF2F3F2), dark: .init(0x1F211F), lightContrast: .init(0xF2F3F2), darkContrast: .init(0x1F211F))
             /// Menu panels. Dark sits over a behind-window blur.
-            static let surfaceMenu = ThemeColour(light: .init(0xFDFDFD), dark: .init(0x202024, alpha: 0.96), lightContrast: .init(0xFDFDFD), darkContrast: .init(0x202024))
+            static let surfaceMenu = ThemeColour(light: .init(0xFDFDFD), dark: .init(0x1F211F, alpha: 0.96), lightContrast: .init(0xFDFDFD), darkContrast: .init(0x1F211F))
             /// The thin edge on cards and controls.
-            static let hairline = ThemeColour(light: .init(0xDEDDE4), dark: .init(0x39383F), lightContrast: .init(0x7A7982), darkContrast: .init(0x888891))
+            static let hairline = ThemeColour(light: .init(0xDCDFDC), dark: .init(0x373A38), lightContrast: .init(0x787B79), darkContrast: .init(0x868A87))
             /// Edges that carry a control's state. 3:1 against the surface. Dark lifted from #7A7983 on 2026-12-04: 2.59:1 on dark glass.
-            static let controlBoundary = ThemeColour(light: .init(0x83828C), dark: .init(0x807F87), lightContrast: .init(0x7A7982), darkContrast: .init(0x888891))
+            static let controlBoundary = ThemeColour(light: .init(0x818482), dark: .init(0x7D817E), lightContrast: .init(0x787B79), darkContrast: .init(0x868A87))
             /// The keyboard focus ring. Solid, at least 3:1.
-            static let focusRing = ThemeColour(light: .init(0x4C7747), dark: .init(0xA2C19D), lightContrast: .init(0x477142), darkContrast: .init(0xACCCA8))
+            static let focusRing = ThemeColour(light: .init(0x4C7747), dark: .init(0xA9C9A5), lightContrast: .init(0x477142), darkContrast: .init(0xB1D1AD))
             /// An off switch's track.
-            static let switchOff = ThemeColour(light: .init(0xD3D2DA), dark: .init(0x47474E), lightContrast: .init(0xCCCBD4), darkContrast: .init(0x515058))
+            static let switchOff = ThemeColour(light: .init(0xD1D4D1), dark: .init(0x464846), lightContrast: .init(0xCACDCB), darkContrast: .init(0x4F5250))
             /// Hovered or keyboard-highlighted menu row.
-            static let highlight = ThemeColour(light: .init(0xE2EEE4), dark: .init(0x202D23), lightContrast: .init(0xD6E7D9), darkContrast: .init(0x263629))
+            static let highlight = ThemeColour(light: .init(0xE2EEE4), dark: .init(0x253328), lightContrast: .init(0xD6E7D9), darkContrast: .init(0x2A3C2E))
             /// The soft ring a select wears while its menu is open.
-            static let openRing = ThemeColour(light: .init(0xB5CFB9), dark: .init(0x38523D), lightContrast: .init(0x829F7E), darkContrast: .init(0x3B5738))
+            static let openRing = ThemeColour(light: .init(0xB5CFB9), dark: .init(0x39533E), lightContrast: .init(0x829F7E), darkContrast: .init(0x688664))
             /// A progress bar's unfilled part.
-            static let track = ThemeColour(light: .init(0xECECF0), dark: .init(0x27272C), lightContrast: .init(0xECECF0), darkContrast: .init(0x27272C))
+            static let track = ThemeColour(light: .init(0xEBEDEC), dark: .init(0x262826), lightContrast: .init(0xEBEDEC), darkContrast: .init(0x262826))
             /// The ink the dark glass is tinted with, at opacity.glassTint. surfaceBase dark is this pair.
-            static let glassTint = ThemeColour(fixed: .init(0x17171A))
+            static let glassTint = ThemeColour(fixed: .init(0x161816))
             /// Dim over a window behind a sheet.
-            static let scrim = ThemeColour(light: .init(0x1A1A20, alpha: 0.2), dark: .init(0x000000, alpha: 0.36), lightContrast: .init(0x101015, alpha: 0.2), darkContrast: .init(0x000000, alpha: 0.36))
+            static let scrim = ThemeColour(light: .init(0x191B19, alpha: 0.2), dark: .init(0x000000, alpha: 0.36), lightContrast: .init(0x0F1110, alpha: 0.2), darkContrast: .init(0x000000, alpha: 0.36))
             /// A disabled primary on the kit board. In code, disabled is opacity.disabled on the live control.
-            static let disabledFill = ThemeColour(light: .init(0xD3D2DA), dark: .init(0x47474E), lightContrast: .init(0xCCCBD4), darkContrast: .init(0x515058))
+            static let disabledFill = ThemeColour(light: .init(0xD1D4D1), dark: .init(0x464846), lightContrast: .init(0xCACDCB), darkContrast: .init(0x4F5250))
             /// Glyphs on a GlassToolbar, a ModePill and an app's title row.
-            static let toolbarIcon = ThemeColour(light: .init(0x55555D), dark: .init(0xC0BFC7), lightContrast: .init(0x101015), darkContrast: .init(0xEEEEF1))
+            static let toolbarIcon = ThemeColour(light: .init(0x535754), dark: .init(0xBEC1BE), lightContrast: .init(0x0F1110), darkContrast: .init(0xEDEFEE))
             /// The GlassToolbar capsule and circle, and the ModePill.
-            static let surfacePill = ThemeColour(light: .init(0xFDFDFD), dark: .init(0x27272C), lightContrast: .init(0xFDFDFD), darkContrast: .init(0x27272C))
+            static let surfacePill = ThemeColour(light: .init(0xFDFDFD), dark: .init(0x262826), lightContrast: .init(0xFDFDFD), darkContrast: .init(0x262826))
             /// Hover and press shade on glass buttons, at opacity.toolbarHover or opacity.toolbarPressed.
-            static let toolbarShade = ThemeColour(light: .init(0x1A1A20), dark: .init(0xEEEEF1), lightContrast: .init(0x101015), darkContrast: .init(0xEEEEF1))
+            static let toolbarShade = ThemeColour(light: .init(0x191B19), dark: .init(0xEDEFEE), lightContrast: .init(0x0F1110), darkContrast: .init(0xEDEFEE))
             /// A recording in progress: GlassToolbar's recording state.
-            static let recording = ThemeColour(light: .init(0xBE4233), dark: .init(0xFC8775), lightContrast: .init(0xB83D2E), darkContrast: .init(0xFF9381))
+            static let recording = ThemeColour(light: .init(0xBE4233), dark: .init(0xFF9583), lightContrast: .init(0xB83D2E), darkContrast: .init(0xFFA090))
             enum Status {
                 /// Fill of a done badge. White on it is 5.3:1.
-                static let success = ThemeColour(light: .init(0x267B43), dark: .init(0x196534), lightContrast: .init(0x20763F), darkContrast: .init(0x126030))
+                static let success = ThemeColour(light: .init(0x007A6F), dark: .init(0x43BBAD), lightContrast: .init(0x00746A), darkContrast: .init(0x4DC3B4))
                 /// Green status icons and text. Dark is mossOnDark's Increase Contrast step, so a success chip (on highlight) clears 4.5:1 over glass on any wallpaper.
-                static let good = ThemeColour(light: .init(0x186A36), dark: .init(0x72BB84), lightContrast: .init(0x035F2C), darkContrast: .init(0x7AC38C))
+                static let good = ThemeColour(light: .init(0x00685F), dark: .init(0x51C7B8), lightContrast: .init(0x005D55), darkContrast: .init(0x59CEBF))
                 /// Warning icons and a warning action's label.
-                static let warning = ThemeColour(light: .init(0xAA7F00), dark: .init(0xCCA44D), lightContrast: .init(0xA17800), darkContrast: .init(0xD4AC55))
+                static let warning = ThemeColour(light: .init(0xAA7F00), dark: .init(0xD5AE57), lightContrast: .init(0xA17800), darkContrast: .init(0xDCB55E))
                 /// Text on a warning fill.
-                static let warningText = ThemeColour(light: .init(0x765700), dark: .init(0xFEEAC0), lightContrast: .init(0x694D00), darkContrast: .init(0xFFEDC7))
+                static let warningText = ThemeColour(light: .init(0x765700), dark: .init(0xFFEDC7), lightContrast: .init(0x694D00), darkContrast: .init(0xFFEDC7))
                 /// A warning card's fill.
-                static let warningFill = ThemeColour(light: .init(0xF8F2E5), dark: .init(0x2A200A), lightContrast: .init(0xF8F2E5), darkContrast: .init(0x2A200A))
+                static let warningFill = ThemeColour(light: .init(0xF8F2E5), dark: .init(0x2D220C), lightContrast: .init(0xF8F2E5), darkContrast: .init(0x2D220C))
                 /// Error icons and error text. Dark clears 4.5:1 on dangerFill over glass on any wallpaper.
-                static let danger = ThemeColour(light: .init(0xA63225), dark: .init(0xFC8775), lightContrast: .init(0x9A261A), darkContrast: .init(0xFF9381))
+                static let danger = ThemeColour(light: .init(0xA63225), dark: .init(0xFF9583), lightContrast: .init(0x9A261A), darkContrast: .init(0xFFA090))
                 /// An error card's fill, and a field's error halo.
-                static let dangerFill = ThemeColour(light: .init(0xFFEEEB), dark: .init(0x351813), lightContrast: .init(0xFFEEEB), darkContrast: .init(0x351813))
+                static let dangerFill = ThemeColour(light: .init(0xFFEEEB), dark: .init(0x381A16), lightContrast: .init(0xFFEEEB), darkContrast: .init(0x381A16))
             }
         }
     }
@@ -474,51 +474,51 @@ enum ThemeTokens {
             /// Step 2 of its accent scale (palette.mjs).
             static let step2 = ThemeColour(light: .init(0xF7FBF7), dark: .init(0x131914), lightContrast: .init(0xF7FBF7), darkContrast: .init(0x131914))
             /// Step 3 of its accent scale (palette.mjs).
-            static let step3 = ThemeColour(light: .init(0xEDF5EE), dark: .init(0x1B241D), lightContrast: .init(0xEDF5EE), darkContrast: .init(0x1B241D))
+            static let step3 = ThemeColour(light: .init(0xEDF5EE), dark: .init(0x1D271F), lightContrast: .init(0xEDF5EE), darkContrast: .init(0x1D271F))
             /// Step 4 of its accent scale (palette.mjs).
-            static let step4 = ThemeColour(light: .init(0xE2EEE4), dark: .init(0x202D23), lightContrast: .init(0xE2EEE4), darkContrast: .init(0x202D23))
+            static let step4 = ThemeColour(light: .init(0xE2EEE4), dark: .init(0x253328), lightContrast: .init(0xE2EEE4), darkContrast: .init(0x253328))
             /// Step 5 of its accent scale (palette.mjs).
-            static let step5 = ThemeColour(light: .init(0xD6E7D9), dark: .init(0x263629), lightContrast: .init(0xD6E7D9), darkContrast: .init(0x263629))
+            static let step5 = ThemeColour(light: .init(0xD6E7D9), dark: .init(0x2A3C2E), lightContrast: .init(0xD6E7D9), darkContrast: .init(0x2A3C2E))
             /// Step 6 of its accent scale (palette.mjs).
-            static let step6 = ThemeColour(light: .init(0xC8DDCB), dark: .init(0x2D4231), lightContrast: .init(0xC2D7C5), darkContrast: .init(0x354939))
+            static let step6 = ThemeColour(light: .init(0xC8DDCB), dark: .init(0x304434), lightContrast: .init(0xC2D7C5), darkContrast: .init(0x384D3C))
             /// Step 7 of its accent scale (palette.mjs).
-            static let step7 = ThemeColour(light: .init(0xB5CFB9), dark: .init(0x38523D), lightContrast: .init(0xADC7B1), darkContrast: .init(0x3A543E))
+            static let step7 = ThemeColour(light: .init(0xB5CFB9), dark: .init(0x39533E), lightContrast: .init(0xADC7B1), darkContrast: .init(0x435E48))
             /// Step 8 of its accent scale (palette.mjs).
-            static let step8 = ThemeColour(light: .init(0x89A685), dark: .init(0x3C5839), lightContrast: .init(0x829F7E), darkContrast: .init(0x3B5738))
+            static let step8 = ThemeColour(light: .init(0x89A685), dark: .init(0x5F7C5B), lightContrast: .init(0x829F7E), darkContrast: .init(0x688664))
             /// Step 9 of its accent scale (palette.mjs).
-            static let step9 = ThemeColour(light: .init(0x4C7747), dark: .init(0x3D6139), lightContrast: .init(0x477142), darkContrast: .init(0x385C34))
+            static let step9 = ThemeColour(light: .init(0x4C7747), dark: .init(0x89B584), lightContrast: .init(0x477142), darkContrast: .init(0x91BC8B))
             /// Step 10 of its accent scale (palette.mjs).
-            static let step10 = ThemeColour(light: .init(0x436C3E), dark: .init(0x496B45), lightContrast: .init(0x3D6639), darkContrast: .init(0x446640))
+            static let step10 = ThemeColour(light: .init(0x436C3E), dark: .init(0x96C091), lightContrast: .init(0x3D6639), darkContrast: .init(0x9EC898))
             /// Step 11 of its accent scale (palette.mjs).
-            static let step11 = ThemeColour(light: .init(0x41653C), dark: .init(0xA2C19D), lightContrast: .init(0x365B32), darkContrast: .init(0xACCCA8))
+            static let step11 = ThemeColour(light: .init(0x41653C), dark: .init(0xA9C9A5), lightContrast: .init(0x365B32), darkContrast: .init(0xB1D1AD))
             /// Step 12 of its accent scale (palette.mjs).
-            static let step12 = ThemeColour(light: .init(0x1C2E1A), dark: .init(0xE2F1E0), lightContrast: .init(0x11220F), darkContrast: .init(0xE5F3E3))
+            static let step12 = ThemeColour(light: .init(0x1C2E1A), dark: .init(0xE5F3E3), lightContrast: .init(0x11220F), darkContrast: .init(0xE5F3E3))
         }
         enum Neutral {
             /// Step 1 of its neutral scale (palette.mjs).
-            static let step1 = ThemeColour(light: .init(0xFDFDFD), dark: .init(0x0D0D10), lightContrast: .init(0xFDFDFD), darkContrast: .init(0x0D0D10))
+            static let step1 = ThemeColour(light: .init(0xFDFDFD), dark: .init(0x0C0E0D), lightContrast: .init(0xFDFDFD), darkContrast: .init(0x0C0E0D))
             /// Step 2 of its neutral scale (palette.mjs).
-            static let step2 = ThemeColour(light: .init(0xF9F9FA), dark: .init(0x17171A), lightContrast: .init(0xF9F9FA), darkContrast: .init(0x17171A))
+            static let step2 = ThemeColour(light: .init(0xF9F9F9), dark: .init(0x161816), lightContrast: .init(0xF9F9F9), darkContrast: .init(0x161816))
             /// Step 3 of its neutral scale (palette.mjs).
-            static let step3 = ThemeColour(light: .init(0xF3F2F5), dark: .init(0x202024), lightContrast: .init(0xF3F2F5), darkContrast: .init(0x202024))
+            static let step3 = ThemeColour(light: .init(0xF2F3F2), dark: .init(0x1F211F), lightContrast: .init(0xF2F3F2), darkContrast: .init(0x1F211F))
             /// Step 4 of its neutral scale (palette.mjs).
-            static let step4 = ThemeColour(light: .init(0xECECF0), dark: .init(0x27272C), lightContrast: .init(0xECECF0), darkContrast: .init(0x27272C))
+            static let step4 = ThemeColour(light: .init(0xEBEDEC), dark: .init(0x262826), lightContrast: .init(0xEBEDEC), darkContrast: .init(0x262826))
             /// Step 5 of its neutral scale (palette.mjs).
-            static let step5 = ThemeColour(light: .init(0xE6E5EA), dark: .init(0x2F2E34), lightContrast: .init(0xE6E5EA), darkContrast: .init(0x2F2E34))
+            static let step5 = ThemeColour(light: .init(0xE5E7E5), dark: .init(0x2D302E), lightContrast: .init(0xE5E7E5), darkContrast: .init(0x2D302E))
             /// Step 6 of its neutral scale (palette.mjs).
-            static let step6 = ThemeColour(light: .init(0xDEDDE4), dark: .init(0x39383F), lightContrast: .init(0xD9D8DF), darkContrast: .init(0x403F46))
+            static let step6 = ThemeColour(light: .init(0xDCDFDC), dark: .init(0x373A38), lightContrast: .init(0xD7DAD7), darkContrast: .init(0x3F413F))
             /// Step 7 of its neutral scale (palette.mjs).
-            static let step7 = ThemeColour(light: .init(0xD3D2DA), dark: .init(0x47474E), lightContrast: .init(0xCCCBD4), darkContrast: .init(0x515058))
+            static let step7 = ThemeColour(light: .init(0xD1D4D1), dark: .init(0x464846), lightContrast: .init(0xCACDCB), darkContrast: .init(0x4F5250))
             /// Step 8 of its neutral scale (palette.mjs).
-            static let step8 = ThemeColour(light: .init(0x83828C), dark: .init(0x807F87), lightContrast: .init(0x7A7982), darkContrast: .init(0x888891))
+            static let step8 = ThemeColour(light: .init(0x818482), dark: .init(0x7D817E), lightContrast: .init(0x787B79), darkContrast: .init(0x868A87))
             /// Step 9 of its neutral scale (palette.mjs).
-            static let step9 = ThemeColour(light: .init(0x73727B), dark: .init(0x96959E), lightContrast: .init(0x6A6972), darkContrast: .init(0x9F9EA8))
+            static let step9 = ThemeColour(light: .init(0x717471), dark: .init(0x939693), lightContrast: .init(0x686B68), darkContrast: .init(0x9DA09D))
             /// Step 10 of its neutral scale (palette.mjs).
-            static let step10 = ThemeColour(light: .init(0x63626B), dark: .init(0xACABB5), lightContrast: .init(0x5A5962), darkContrast: .init(0xB7B6BF))
+            static let step10 = ThemeColour(light: .init(0x616461), dark: .init(0xA9ADAA), lightContrast: .init(0x585B58), darkContrast: .init(0xB4B7B4))
             /// Step 11 of its neutral scale (palette.mjs).
-            static let step11 = ThemeColour(light: .init(0x55555D), dark: .init(0xC0BFC7), lightContrast: .init(0x4D4C54), darkContrast: .init(0xCBCBD2))
+            static let step11 = ThemeColour(light: .init(0x535754), dark: .init(0xBEC1BE), lightContrast: .init(0x4A4E4B), darkContrast: .init(0xC9CCC9))
             /// Step 12 of its neutral scale (palette.mjs).
-            static let step12 = ThemeColour(light: .init(0x1A1A20), dark: .init(0xEEEEF1), lightContrast: .init(0x101015), darkContrast: .init(0xEEEEF1))
+            static let step12 = ThemeColour(light: .init(0x191B19), dark: .init(0xEDEFEE), lightContrast: .init(0x0F1110), darkContrast: .init(0xEDEFEE))
         }
     }
 }

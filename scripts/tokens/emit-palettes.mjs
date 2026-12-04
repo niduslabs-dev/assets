@@ -26,6 +26,8 @@ export function palettesJson(palettes) {
         contrast: input.contrast,
         darkGround: input.darkGround,
         darkSolid: input.darkSolid,
+        ...(input.accentHueDark === undefined ? {} : { accentHueDark: input.accentHueDark }),
+        ...(Object.keys(input.statusHues).length ? { statusHues: input.statusHues } : {}),
       },
       scales: Object.fromEntries(
         MODES.map((mode) => [mode, Object.fromEntries(Object.entries(scales[mode]).map(([which, steps]) => [which, steps.map((c) => css(c))]))]),
