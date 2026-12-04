@@ -9,32 +9,114 @@ The studio's logo, icons, social images, store art and design tokens.
 
 ## What's here
 
-| Folder | Files | Use |
-| --- | --- | --- |
-| `logo/` | `mark`, `lockup` (mark + wordmark), each `on-dark`, `mono-black`, `mono-white` (SVG). PNGs in `logo/png/` | Anywhere the logo appears. Prefer the SVG |
-| `logo/artifacts-mark*` | `artifacts-mark.svg`, `artifacts-mark-on-dark.svg`. PNGs in `logo/png/` | The Artifacts site's mark, "Grid": the Nidus tile holding three cards, the seed in the fourth slot |
-| `avatar/` | `avatar.svg`, `avatar-1024.png`, `avatar-512.png` | GitHub, npm and other profile pictures. Safe for a circle crop |
-| `web/` | `favicon.svg`, `favicon.ico` (16, 32, 48), `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png` | Websites and web app manifests |
-| `social/` | `og-image.png` (1200×630), `github-social-preview.png` (1280×640) | Link previews and the GitHub social preview |
-| `stores/` | `google-play-header.png` (4096×2304), `google-play-icon-512.png` | The Google Play developer page. 24-bit PNGs (Play refuses transparency) |
-| `apps/splito/` | `google-play-icon-512.png`, `google-play-feature-graphic.png` (1024×500), `screenshots/app-store/` (six, 1320×2868), `screenshots/play/` (six, 1080×1920) | Splito's store listing. All 24-bit RGB, no alpha. See [Splito's store art](#splitos-store-art) |
-| `apps/splito/store-art/` | `art.html`, `captures/` (real iOS and Android captures), `fonts/` (Manrope, JetBrains Mono; OFL), `splito-wordmark.svg` | Source of Splito's store art. It may leave the app's design kit (Splito's `AGENTS.md` › Design deviations), but every screen in it is a real capture |
-| `apps/drop/` | `icon.svg`, `icon-small.svg`, `Drop.iconset/` (every macOS size), `Drop.icns` | Drop's app icon. See [App icons](#app-icons) |
-| `apps/pane/` | `icon.svg`, `icon-32.svg`, `icon-16.svg`, `png/` (1024, 512, 256, 128), `Pane.iconset/`, `Pane.icns`, `AppIcon.appiconset/`, `favicon.svg`, `favicon-32.png` | Pane's app icon. See [App icons](#app-icons) |
-| `apps/keys/` | `icon.svg`, `icon-32.svg`, `icon-16.svg`, `Keys.iconset/` (every macOS size), `Keys.icns` | Keys' Mac icon (the CLI's Touch ID helper). See [App icons](#app-icons) |
-| `apps/artifacts/` | `icon.svg`, `favicon-32.png`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png` | artifacts.niduslabs.dev's favicon and web app icons. See [App icons](#app-icons) |
-| `tokens.json` | Brand colours, byline, wordmark type, and the shared design tokens: spacing, type scale, radii, colour roles (light, dark, Increase Contrast), motion, component sizes, app palettes | The single source (DTCG 2025.10). See [Design tokens](#design-tokens) |
-| `dist/tokens/` | `ThemeTokens.swift`, `tokens.css`, `tokens.ts`, `tokens.kit.json`, `splito.ts`, `palettes.kit.json`, and each app's palette in `<app>/` | Generated from `tokens.json` for Swift, the web, React Native and the kit page. Never edit |
+**`logo/`**
+
+- Files: `mark`, `lockup` (mark + wordmark), each `on-dark`, `mono-black`, `mono-white` (SVG). PNGs in `logo/png/`.
+- Use: anywhere the logo appears. Prefer the SVG.
+
+**`logo/artifacts-mark*`**
+
+- Files: `artifacts-mark.svg`, `artifacts-mark-on-dark.svg`. PNGs in `logo/png/`.
+- Use: the Artifacts site's mark, "Grid": the Nidus tile holding three cards, the seed in the fourth slot.
+
+**`avatar/`**
+
+- Files: `avatar.svg`, `avatar-1024.png`, `avatar-512.png`.
+- Use: GitHub, npm and other profile pictures. Safe for a circle crop.
+
+**`web/`**
+
+- Files: `favicon.svg`, `favicon.ico` (16, 32, 48), `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`.
+- Use: websites and web app manifests.
+
+**`social/`**
+
+- Files: `og-image.png` (1200×630), `github-social-preview.png` (1280×640).
+- Use: link previews and the GitHub social preview.
+
+**`stores/`**
+
+- Files: `google-play-header.png` (4096×2304), `google-play-icon-512.png`.
+- Use: the Google Play developer page.
+- 24-bit PNGs (Play refuses transparency).
+
+**`apps/splito/`**
+
+- Files: `google-play-icon-512.png`, `google-play-feature-graphic.png` (1024×500), `screenshots/app-store/` (six, 1320×2868), `screenshots/play/` (six, 1080×1920).
+- Use: Splito's store listing.
+- All 24-bit RGB, no alpha. See [Splito's store art](#splitos-store-art).
+
+**`apps/splito/store-art/`**
+
+- Files: `art.html`, `captures/` (real iOS and Android captures), `fonts/` (Manrope, JetBrains Mono; OFL), `splito-wordmark.svg`.
+- Use: source of Splito's store art.
+- It may leave the app's design kit (Splito's `AGENTS.md` › Design deviations), but every screen in it is a real capture.
+
+**`apps/drop/`**
+
+- Files: `icon.svg`, `icon-small.svg`, `Drop.iconset/` (every macOS size), `Drop.icns`.
+- Use: Drop's app icon. See [App icons](#app-icons).
+
+**`apps/pane/`**
+
+- Files: `icon.svg`, `icon-32.svg`, `icon-16.svg`, `png/` (1024, 512, 256, 128), `Pane.iconset/`, `Pane.icns`, `AppIcon.appiconset/`, `favicon.svg`, `favicon-32.png`.
+- Use: Pane's app icon. See [App icons](#app-icons).
+
+**`apps/keys/`**
+
+- Files: `icon.svg`, `icon-32.svg`, `icon-16.svg`, `Keys.iconset/` (every macOS size), `Keys.icns`.
+- Use: Keys' Mac icon (the CLI's Touch ID helper). See [App icons](#app-icons).
+
+**`apps/artifacts/`**
+
+- Files: `icon.svg`, `favicon-32.png`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`.
+- Use: artifacts.niduslabs.dev's favicon and web app icons. See [App icons](#app-icons).
+
+**`tokens.json`**
+
+- Holds: brand colours, byline, wordmark type, and the shared design tokens: spacing, type scale, radii, colour roles (light, dark, Increase Contrast), motion, component sizes, app palettes.
+- Use: the single source (DTCG 2025.10). See [Design tokens](#design-tokens).
+
+**`dist/tokens/`**
+
+- Files: `ThemeTokens.swift`, `tokens.css`, `tokens.ts`, `tokens.kit.json`, `splito.ts`, `palettes.kit.json`, and each app's palette in `<app>/`.
+- Use: generated from `tokens.json` for Swift, the web, React Native and the kit page. Never edit.
 
 ## App icons
 
-| App | Icon | Notes |
-| --- | --- | --- |
-| Drop | "The Slot": an app tile carrying the Nidus mark drops into a glowing moss slot, on Apple's 1024 grid | Small cut (`icon-small.svg`) at 32 px and below. Pack `Drop.icns` after `npm run build`: `iconutil -c icns apps/drop/Drop.iconset -o apps/drop/Drop.icns` |
-| Pane | "Phone behind glass": a phone with a moss screen behind a clear tilted pane of glass, the Nidus seed on the glass, on a paper tile on Apple's 1024 grid | Drawn in `scripts/pane-icon.mjs`. 32 px and 16 px have their own pixel-grid cuts (16 drops the seed). `npm run build` packs `Pane.icns` (on a Mac). The favicon is the 32 px cut on a tile that fills the canvas |
-| Keys (Mac) | The Seal with a classic keyhole: copper wax on Keys' dark ground, on Apple's 1024 grid with Pane's shadow and Drop's faint white edge | Drawn in `scripts/keys-icon.mjs` from the web icon's art, `scripts/keys-seal.svg` (a copy of `keys/public/icon.svg`, lit rim removed, Apple's corner). 32 px and 16 px have their own cuts (flat wax and keyhole). `npm run build` packs `Keys.icns` (on a Mac); Keys copies it with `scripts/sync-icon.sh`. The web icon lives in the keys repo |
-| Artifacts | The Artifacts mark | `icon.svg` follows `prefers-color-scheme`. `favicon-32.png` is the fallback for browsers without SVG favicons: the mark on the solid ink favicon tile (as `web/favicon.*`), so it reads on light and dark tab bars. `apple-touch-icon.png` (180), `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`: the mark on a full ink square (as `web/icon-*`); the maskable one keeps the mark inside the safe zone |
-| Splito (Play icon) | Redrawn from the app's shapes | Made by `npm run build` |
+**Drop**
+
+- Icon: "The Slot": an app tile carrying the Nidus mark drops into a glowing moss slot, on Apple's 1024 grid.
+- Small cut (`icon-small.svg`) at 32 px and below.
+- Pack `Drop.icns` after `npm run build`: `iconutil -c icns apps/drop/Drop.iconset -o apps/drop/Drop.icns`.
+
+**Pane**
+
+- Icon: "Phone behind glass": a phone with a moss screen behind a clear tilted pane of glass, the Nidus seed on the glass, on a paper tile on Apple's 1024 grid.
+- Drawn in `scripts/pane-icon.mjs`.
+- 32 px and 16 px have their own pixel-grid cuts (16 drops the seed).
+- `npm run build` packs `Pane.icns` (on a Mac).
+- The favicon is the 32 px cut on a tile that fills the canvas.
+
+**Keys (Mac)**
+
+- Icon: the Seal with a classic keyhole: copper wax on Keys' dark ground, on Apple's 1024 grid with Pane's shadow and Drop's faint white edge.
+- Drawn in `scripts/keys-icon.mjs` from the web icon's art, `scripts/keys-seal.svg` (a copy of `keys/public/icon.svg`, lit rim removed, Apple's corner).
+- 32 px and 16 px have their own cuts (flat wax and keyhole).
+- `npm run build` packs `Keys.icns` (on a Mac); Keys copies it with `scripts/sync-icon.sh`.
+- The web icon lives in the keys repo.
+
+**Artifacts**
+
+- Icon: the Artifacts mark.
+- `icon.svg` follows `prefers-color-scheme`.
+- `favicon-32.png` is the fallback for browsers without SVG favicons: the mark on the solid ink favicon tile (as `web/favicon.*`), so it reads on light and dark tab bars.
+- `apple-touch-icon.png` (180), `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`: the mark on a full ink square (as `web/icon-*`); the maskable one keeps the mark inside the safe zone.
+
+**Splito (Play icon)**
+
+- Icon: redrawn from the app's shapes.
+- Made by `npm run build`.
 
 ## Colours
 
@@ -69,13 +151,30 @@ The studio's logo, icons, social images, store art and design tokens.
 - Why this format and generator, and how app palettes work: [docs/tokens.md](docs/tokens.md).
 - How apps use it (in the workspace repo): `../studio/design/language.md`, `../tools/design/MIGRATION.md`.
 
-| Topic | How it works |
-| --- | --- |
-| Groups | `color.brand`, `color.role` (named by job), `font`, `space`, `type`, `lineHeight` (multiples of the font size, for web text), `radius`, `border`, `opacity`, `shadow`, `motion`, `size` (component sizes off the spacing scale), `app.<name>` (values one app owns) |
-| Modes | A colour's `$value` is light. Dark and the two Increase Contrast values sit in `$extensions["dev.niduslabs.modes"]`. A missing mode falls back: `darkContrast` to `dark`, the others to light |
-| Springs | Two numbers, `response` and `damping` (SwiftUI's damping fraction). The TypeScript output adds stiffness, damping and mass |
-| Units | Dimensions are px (points on Apple platforms). A count with no unit is a `number`: `size.readingMeasure` is 68 characters; CSS makes it a width with `calc(var(--size-reading-measure) * 1ch)` |
-| Brand text | Name, byline and app names, in the root `$extensions["dev.niduslabs.brand"]`. `scripts/tokens/brand.mjs` hands the artwork build the plain shape it reads |
+**Groups**
+
+- `color.brand`, `color.role` (named by job), `font`, `space`, `type`, `lineHeight` (multiples of the font size, for web text), `radius`, `border`, `opacity`, `shadow`, `motion`, `size` (component sizes off the spacing scale), `app.<name>` (values one app owns).
+
+**Modes**
+
+- A colour's `$value` is light.
+- Dark and the two Increase Contrast values sit in `$extensions["dev.niduslabs.modes"]`.
+- A missing mode falls back: `darkContrast` to `dark`, the others to light.
+
+**Springs**
+
+- Two numbers, `response` and `damping` (SwiftUI's damping fraction).
+- The TypeScript output adds stiffness, damping and mass.
+
+**Units**
+
+- Dimensions are px (points on Apple platforms).
+- A count with no unit is a `number`: `size.readingMeasure` is 68 characters; CSS makes it a width with `calc(var(--size-reading-measure) * 1ch)`.
+
+**Brand text**
+
+- Name, byline and app names, in the root `$extensions["dev.niduslabs.brand"]`.
+- `scripts/tokens/brand.mjs` hands the artwork build the plain shape it reads.
 
 Which outputs get a value (`$extensions["dev.niduslabs.outputs"]`):
 - **An app with its own language** (Splito) marks its group. The shared outputs leave it out; its own emitter (`scripts/tokens/emit-splito.mjs`) writes `dist/tokens/splito.ts`. Its shadows may carry a dark mode too.
@@ -102,10 +201,11 @@ npm run build
 | --- | --- |
 | `npm run build` | Artwork (`scripts/build.mjs`), then tokens |
 | `npm run build:tokens` | Writes `dist/tokens/`. Fails if a palette misses the contrast gate |
-| `npm run check:tokens` | Fails when a committed output is stale, a palette misses the contrast gate, or the palette tests fail. Run before committing |
+| `npm run check:tokens` | Checks outputs and palettes (below). Run before committing |
 | `npm test` | Palette tests |
 | `npm run render:splito` | Splito's store art (below) |
 
+- `npm run check:tokens` fails when a committed output is stale, a palette misses the contrast gate, or the palette tests fail.
 - The build outlines text from the Manrope and Plus Jakarta Sans files in `scripts/fonts/` (SIL Open Font License; see the `OFL-*.txt` files there) and renders PNGs with resvg.
 - The token generator (`scripts/tokens/`) has no dependencies.
 

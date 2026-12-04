@@ -8,21 +8,45 @@ The decisions behind `tokens.json` and its generator (`scripts/tokens/`).
 
 ## Format and generator
 
-| Decision | Why |
-|---|---|
-| **Format: Design Tokens Format Module 2025.10 (DTCG)**, the W3C community group's first stable version | Style Dictionary, Terrazzo and Figma-side tools all read it, so the file outlives our scripts. Colours are sRGB objects with a hex; lengths and durations carry units; aliases are `{group.token}` |
-| **File name stays `tokens.json`** (the spec prefers `.tokens.json` and allows this) | Guides and the artwork build already point at it |
-| **Modes** (dark, Increase Contrast light and dark) in `$extensions["dev.niduslabs.modes"]` on each colour | The format has no modes. Its separate Resolver module does, with one file per mode: heavier than four values side by side |
-| **Generator: our own,** about 450 lines, no dependencies | See the options below. The source stays standard, so moving to a tool later is a config file, not a rewrite |
-| **Springs** are two number tokens (`response`, `damping`) | The format has no spring type. The TypeScript output adds stiffness, damping and mass |
+**Format: Design Tokens Format Module 2025.10 (DTCG)**, the W3C community group's first stable version
+
+- Style Dictionary, Terrazzo and Figma-side tools all read it, so the file outlives our scripts.
+- Colours are sRGB objects with a hex; lengths and durations carry units; aliases are `{group.token}`.
+
+**File name stays `tokens.json`** (the spec prefers `.tokens.json` and allows this)
+
+- Guides and the artwork build already point at it.
+
+**Modes** (dark, Increase Contrast light and dark) in `$extensions["dev.niduslabs.modes"]` on each colour
+
+- The format has no modes.
+- Its separate Resolver module does, with one file per mode: heavier than four values side by side.
+
+**Generator: our own,** about 450 lines, no dependencies
+
+- See the options below.
+- The source stays standard, so moving to a tool later is a config file, not a rewrite.
+
+**Springs** are two number tokens (`response`, `damping`)
+
+- The format has no spring type.
+- The TypeScript output adds stiffness, damping and mass.
 
 Generators considered (npm versions checked 2026-11-17):
 
-| Option | Why not |
-|---|---|
-| Style Dictionary 5.8.0 (maintained, reads DTCG, 13 dependencies) | Its stock Swift, CSS and React Native outputs don't do colours with four appearances, springs or nested Swift enums. All four outputs would be custom formats, plus a dependency tree for reference resolution (40 lines) |
-| Terrazzo 2.10.0 (DTCG-native, maintained, modes built in, 18 dependencies for the CLI) | Its Swift plugin writes asset catalogs, which a Swift package without an Xcode project can't use. Same custom work for React Native |
-| Doing nothing (values in the guide and each `Theme.swift`) | What let Pane drift |
+**Style Dictionary 5.8.0** (maintained, reads DTCG, 13 dependencies)
+
+- Its stock Swift, CSS and React Native outputs don't do colours with four appearances, springs or nested Swift enums.
+- All four outputs would be custom formats, plus a dependency tree for reference resolution (40 lines).
+
+**Terrazzo 2.10.0** (DTCG-native, maintained, modes built in, 18 dependencies for the CLI)
+
+- Its Swift plugin writes asset catalogs, which a Swift package without an Xcode project can't use.
+- Same custom work for React Native.
+
+**Doing nothing** (values in the guide and each `Theme.swift`)
+
+- What let Pane drift.
 
 ## Contracts, guide and checks
 
@@ -74,26 +98,22 @@ Two 12-step scales per app (accent and neutral), light and dark designed separat
 
 In `tokens.json` as `app.<name>.palette` (Linear's three, plus a dark ground):
 
-| Input | Meaning |
-|---|---|
-| `neutralHue`, `neutralTint` | The base |
-| `accentHue`, `accentChroma` | The accent |
-| `contrast` | 0 to 1. Moves the targets for text, borders and the solid. Increase Contrast adds 0.6 |
-| `darkGround` | The dark step 1's OKLCH lightness |
-| `accentHueDark` (optional) | The accent's hue in dark, when the same hue reads wrong at a glow's lightness. Keys: 50, so copper isn't salmon |
-| `darkTint` (optional) | Multiplier on the dark accent tints' chroma. Splito: 1.8, so its accent tiles stay as rich as Night's |
-| `lightGround` (optional) | The light step 1's lightness. Default 0.993, a whisper off white. Drop and Pane use 1 (pure white, as macOS windows are) |
+- **`neutralHue`, `neutralTint`:** the base.
+- **`accentHue`, `accentChroma`:** the accent.
+- **`contrast`:** 0 to 1. Moves the targets for text, borders and the solid. Increase Contrast adds 0.6.
+- **`darkGround`:** the dark step 1's OKLCH lightness.
+- **`accentHueDark`** (optional): the accent's hue in dark, when the same hue reads wrong at a glow's lightness. Keys: 50, so copper isn't salmon.
+- **`darkTint`** (optional): multiplier on the dark accent tints' chroma. Splito: 1.8, so its accent tiles stay as rich as Night's.
+- **`lightGround`** (optional): the light step 1's lightness. Default 0.993, a whisper off white. Drop and Pane use 1 (pure white, as macOS windows are).
 
 The palette's `$extensions["dev.niduslabs.palette"]` holds:
 
-| Key | Meaning |
-|---|---|
-| `darkSolid` | `glow` (default) or `deep`. See [The dark solid](#the-dark-solid) |
-| `statusHues` | A status's home hue for this app, such as Drop's teal success at 172 |
-| `outputs` | Which outputs get the palette |
-| `overrides` | `{ role, mode?, value }` |
-| `matches` | `{ token path: role }`. The build fails unless that token equals the palette's role in every look (see [Accent tokens](#accent-tokens)) |
-| `roleKeys`, `solidIsText`, `gate` | Splito only so far. See [An app's own pairs](#an-apps-own-pairs-gate) and [A solid drawn as text](#a-solid-drawn-as-text-solidistext) |
+- **`darkSolid`:** `glow` (default) or `deep`. See [The dark solid](#the-dark-solid).
+- **`statusHues`:** a status's home hue for this app, such as Drop's teal success at 172.
+- **`outputs`:** which outputs get the palette.
+- **`overrides`:** `{ role, mode?, value }`.
+- **`matches`:** `{ token path: role }`. The build fails unless that token equals the palette's role in every look (see [Accent tokens](#accent-tokens)).
+- **`roleKeys`, `solidIsText`, `gate`:** Splito only so far. See [An app's own pairs](#an-apps-own-pairs-gate) and [A solid drawn as text](#a-solid-drawn-as-text-solidistext).
 
 ### Dark on good blacks
 
@@ -118,7 +138,7 @@ The palette's `$extensions["dev.niduslabs.palette"]` holds:
 | Text | 12 and 11 |
 | Link | 11 |
 | Solid, hover, pressed | 9, 10, one past 10 |
-| Card | 2. In dark: step 12 laid over at the alpha that lands on step 2 over the ground, so a card or a selected menu row lifts whatever it sits on |
+| Card | 2 (dark: below) |
 | Raised | 3 |
 | Menu | 1 (light), 3 (dark) |
 | Hairline | 6 (8 in Increase Contrast) |
@@ -127,6 +147,7 @@ The palette's `$extensions["dev.niduslabs.palette"]` holds:
 | Open ring | 7 |
 | Track | 4 |
 
+- **Card in dark:** step 12 laid over at the alpha that lands on step 2 over the ground, so a card or a selected menu row lifts whatever it sits on.
 - Mac glass keeps its alpha: `surfaceBase` 0.86, `surfaceMenu` 0.96, `actionSecondary` 0.9 in dark.
 
 ### Status colours
