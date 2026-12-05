@@ -8,6 +8,7 @@
     "check:tokens": "node scripts/tokens/build.mjs --check && node --test scripts/tokens/",
     "test": "node --test scripts/tokens/",
     "render:splito": "node scripts/render-splito-store-art.mjs",
+    "render:splito-header": "node scripts/render-splito-store-art.mjs --header",
     "render:readme": "node scripts/readme-cards.mjs"
   },
   "devDependencies": {

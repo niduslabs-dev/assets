@@ -9,7 +9,10 @@
  * agent-browser must be on PATH. The script serves the art folder on a free
  * localhost port, renders in its own agent-browser session and closes both.
  *
- * Run by hand: `npm run render:splito`.
+ * Run by hand: `npm run render:splito`. With `--header`, renders only the App Store
+ * product-page Header options (frames `hdr*`, at 5244×2950 and 3840×1646, each also
+ * with Apple's art safe area drawn over it, `&ov=1`) into `.claude/screens/store-header/`,
+ * a gitignored scratch folder, until one is approved.
  */
 import { execFile } from 'node:child_process';
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -42,6 +45,21 @@ const targets = [
   { dir: 'apps/splito/screenshots/app-store', query: '', viewport: [440, 956, 3], size: [1320, 2868] },
   { dir: 'apps/splito/screenshots/play', query: '&p=play', viewport: [360, 640, 3], size: [1080, 1920] },
 ];
+
+/** Header options: frame key and file name. Rendered only with `--header`. */
+const headerFrames = [
+  ['hdr1', 'hdr1-phones'],
+  ['hdr2', 'hdr2-owed'],
+  ['hdr3', 'hdr3-receipt'],
+];
+
+/** Header sizes App Store Connect accepts, authored at half size and rendered at 2x. */
+const headerTargets = [
+  { suffix: 'wide', query: '&s=wide', viewport: [2622, 1475, 2], size: [5244, 2950] },
+  { suffix: 'ultra', query: '&s=ultra', viewport: [1920, 823, 2], size: [3840, 1646] },
+];
+const headerDir = '.claude/screens/store-header';
+const headerOnly = process.argv.includes('--header');
 
 const types = {
   '.html': 'text/html; charset=utf-8',
@@ -80,9 +98,9 @@ async function browser(...args) {
   return stdout;
 }
 
-/** Opens a frame, waits for its fonts and images, and returns the screenshot as a PNG buffer. */
+/** Opens a frame (once more if the first navigation is aborted, as a fresh session's can be), waits for its fonts and images, and returns the screenshot as a PNG buffer. */
 async function capture(query, scratch) {
-  await browser('open', `${base}?${query}`);
+  await browser('open', `${base}?${query}`).catch(() => browser('open', `${base}?${query}`));
   await browser('eval', 'document.fonts.ready.then(() => Promise.all([...document.images].map((i) => i.decode().catch(() => {})))).then(() => true)');
   await browser('wait', '300');
   const file = join(scratch, 'shot.png');
@@ -108,15 +126,28 @@ const write = (path, data) => {
 
 try {
   await browser('open', 'about:blank').catch(() => {});
-  for (const target of targets) {
+  if (headerOnly) {
+    for (const target of headerTargets) {
+      await browser('set', 'viewport', ...target.viewport.map(String));
+      for (const [key, name] of headerFrames) {
+        for (const [overlay, tail] of [['', ''], ['&ov=1', '-overlay']]) {
+          const file = `${name}-${target.suffix}${tail}`;
+          write(`${headerDir}/${file}.png`, toRgb(await capture(`f=${key}${target.query}${overlay}`, scratch), target.size, file));
+        }
+      }
+    }
+  }
+  for (const target of headerOnly ? [] : targets) {
     await browser('set', 'viewport', ...target.viewport.map(String));
     for (const [key, name] of frames) {
       const png = await capture(`f=${key}${target.query}`, scratch);
       write(`${target.dir}/${name}.png`, toRgb(png, target.size, name));
     }
   }
-  await browser('set', 'viewport', '512', '250', '2');
-  write('apps/splito/google-play-feature-graphic.png', toRgb(await capture('f=fg', scratch), [1024, 500], 'feature graphic'));
+  if (!headerOnly) {
+    await browser('set', 'viewport', '512', '250', '2');
+    write('apps/splito/google-play-feature-graphic.png', toRgb(await capture('f=fg', scratch), [1024, 500], 'feature graphic'));
+  }
 } finally {
   try {
     await browser('close');

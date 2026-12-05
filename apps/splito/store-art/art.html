@@ -164,5 +164,86 @@ const F = {
 document.getElementById("root").innerHTML = F[f];
 if (play) { document.querySelector(".frame")?.classList.add("play"); document.body.style.zoom = String(360 / 440); }
 </script>
+<style>
+  /* App Store product-page Header options (?f=hdr1…3, &s=wide 5244 × 2950 or &s=ultra 3840 × 1646, &ov=1 draws the
+     product page's overlay on top for review). Authored at half size; 1em (and 1vh) is a hundredth of the frame's height; text boxes are placed in vh, since their own em is their font size, so both
+     sizes share one layout and only the width changes. Render with `npm run render:splito-header`. */
+  .hdr { position: relative; width: 100vw; height: 100vh; overflow: hidden; font-family: Manrope, system-ui, sans-serif; font-size: 1vh; }
+  .hdr .device { left: auto; top: auto; width: auto; border-radius: 6.4em; padding: 1em; box-shadow: 0 0 0 .2em rgba(255,255,255,.14) inset, 0 3.6em 7em rgba(0,0,0,.30), 0 .8em 1.8em rgba(0,0,0,.18); }
+  .hdr .device img { border-radius: 5.4em; }
+  .hdr .hmark { position: absolute; width: 5em; height: 5em; }
+  .hdr .hmark svg { width: 100%; height: 100%; }
+  .h-eyebrow { position: absolute; font-size: 4.6em; font-weight: 700; letter-spacing: -.04em; opacity: .86; white-space: nowrap; }
+  .h-display { position: absolute; font-size: 19em; font-weight: 800; letter-spacing: -.06em; line-height: 1; white-space: nowrap; }
+  .h-display .cur { font-size: .66em; vertical-align: .22em; margin-right: .02em; letter-spacing: 0; }
+  .h-display small { font-size: .42em; letter-spacing: -.04em; vertical-align: .86em; margin-left: .04em; }
+  .h-sub { position: absolute; font-size: 4.2em; font-weight: 600; line-height: 1.24; letter-spacing: -.015em; }
+  .h-strips { position: absolute; transform-origin: 0 0; }
+  .ov { position: absolute; inset: 0; pointer-events: none; }
+</style>
+<script>
+/**
+ * The Header options. `wide` is the universal asset, 5244 × 2950 (16:9, header and search results); `ultra` the
+ * header-only asset, 3840 × 1646 (21:9). `SAFE` is Apple's art safe area for each, in em (creative assets
+ * specifications: 1402 × 962 at 1921, 660; 1646 × 661 at 1097, 493). The idea sits inside it; the rest is background.
+ */
+const ultra = q.get("s") === "ultra";
+const W = ultra ? 233.33 : 177.78;
+const SAFE = ultra ? { x: 66.67, y: 29.95, w: 100, h: 40.16 } : { x: 65.12, y: 22.37, w: 47.53, h: 32.61 };
+const SAFE_CX = SAFE.x + SAFE.w / 2, SAFE_CY = SAFE.y + SAFE.h / 2;
+const hdev = (src, style) => `<div class="device" style="${style}"><img src="${S}${src}" alt=""></div>`;
+
+const H = {
+  /** Phone cluster: three real screens fanned on purple. The middle phone's top, with the owed card, is in the safe area. */
+  hdr1: () => {
+    const pw = ultra ? 34 : 30, gap = pw * 0.86, top = SAFE.y - pw * 0.2;
+    return `<div class="hdr f-purple">
+      ${hdev("ios-goa-dark.png", `left:${SAFE_CX - pw / 2 - gap}em;top:${top + 6}em;width:${pw}em;transform:rotate(-7deg)`)}
+      ${hdev("ios-plan-dark.png", `left:${SAFE_CX - pw / 2 + gap}em;top:${top + 6}em;width:${pw}em;transform:rotate(7deg)`)}
+      ${hdev("ios-friends.png", `left:${SAFE_CX - pw / 2}em;top:${top}em;width:${pw}em`)}
+    </div>`;
+  },
+  /** The big number: frame 1's promise, centred in the safe area on green, with two screens as background either side. */
+  hdr2: () => {
+    const pw = ultra ? 30 : 26, side = SAFE.w / 2 + pw * (ultra ? 0.9 : 1.05), size = ultra ? 1 : 0.7;
+    return `<div class="hdr f-green">
+      ${hdev("ios-goa-dark.png", `left:${SAFE_CX - side - pw / 2}em;top:${SAFE.y - 4}em;width:${pw}em;transform:rotate(-6deg)`)}
+      ${hdev("ios-friends.png", `left:${SAFE_CX + side - pw / 2}em;top:${SAFE.y - 4}em;width:${pw}em;transform:rotate(6deg)`)}
+      <div class="h-eyebrow" style="left:${SAFE_CX}vh;top:${SAFE.y + (ultra ? 2 : 5)}vh;transform:translateX(-50%)">Overall, you're owed</div>
+      <div class="h-display" style="left:${SAFE_CX}vh;top:${SAFE.y + (ultra ? 8.5 : 11)}vh;font-size:${19 * size}em;transform:translateX(-50%)"><span class="cur">₹</span>5,872<small>.76</small></div>
+    </div>`;
+  },
+  /** The torn bill: frame 3's three strips on orange. Your strip is centred in the safe area; Rudy's and Krrish's lean out of it. */
+  hdr3: () => {
+    const k = (innerHeight / 100) * (ultra ? 0.165 : 0.17), px = innerHeight / 100;
+    const rows = [["Prawns", "493.33"], ["Fish thali", "256.00"], ["Beer", "346.67"]];
+    return `<div class="hdr f-orange">
+      <div class="h-strips" style="left:${SAFE_CX * px - 221 * k}px;top:${SAFE_CY * px - 68 * k}px;transform:scale(${k})">
+        ${strip({ x: -14, y: 30, rot: -7, seed: 11, w: 140, who: "Rudy", colour: "#4E7FC4", initial: "R", rows, total: "₹1,096.00" })}
+        ${strip({ x: 316, y: 24, rot: 7, seed: 29, w: 140, who: "Krrish", colour: "#A35BB0", initial: "K", rows, total: "₹1,096.00" })}
+        ${strip({ x: 150, y: 0, rot: -1.5, seed: 7, w: 142, who: "You", colour: "#0E9E6B", initial: "J", rows: [["Prawns", "493.34"], ["Fish thali", "256.00"], ["Crab xacuti", "530.00"]], total: "₹1,279.34" })}
+      </div>
+    </div>`;
+  },
+};
+
+/**
+ * Review only, never in the uploaded file. Apple publishes the art safe area but not where the App Store draws the
+ * icon, name or Get button, so this dims everything outside the safe area (what some device may crop or cover)
+ * and outlines the box.
+ */
+function overlay() {
+  const r = SAFE;
+  return `<svg class="ov" viewBox="0 0 ${W} 100" preserveAspectRatio="none">
+    <path fill-rule="evenodd" fill="rgba(0,0,0,.5)" d="M0 0H${W}V100H0Z M${r.x} ${r.y}h${r.w}v${r.h}h${-r.w}Z"/>
+    <rect x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" fill="none" stroke="#fff" stroke-width=".35" stroke-dasharray="1.4 1"/>
+  </svg>
+  <div style="position:absolute;left:${r.x}vh;top:${r.y - 4.4}vh;font:700 2.8vh Manrope;color:#fff">Art safe area</div>`;
+}
+
+if (f.startsWith("hdr") && H[f]) {
+  document.getElementById("root").innerHTML = H[f]() + (q.get("ov") === "1" ? overlay() : "");
+}
+</script>
 </body>
 </html>
