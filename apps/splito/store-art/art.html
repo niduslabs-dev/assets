@@ -165,7 +165,7 @@ document.getElementById("root").innerHTML = F[f];
 if (play) { document.querySelector(".frame")?.classList.add("play"); document.body.style.zoom = String(360 / 440); }
 </script>
 <style>
-  /* App Store product-page Header options (?f=hdr1…3, &s=wide 5244 × 2950 or &s=ultra 3840 × 1646, &ov=1 draws the
+  /* App Store product-page Header options (?f=hdr1…3 or hdr3big, &s=wide 5244 × 2950 or &s=ultra 3840 × 1646, &ov=1 draws the
      product page's overlay on top for review). Authored at half size; 1em (and 1vh) is a hundredth of the frame's height; text boxes are placed in vh, since their own em is their font size, so both
      sizes share one layout and only the width changes. Render with `npm run render:splito-header`. */
   .hdr { position: relative; width: 100vw; height: 100vh; overflow: hidden; font-family: Manrope, system-ui, sans-serif; font-size: 1vh; }
@@ -214,18 +214,23 @@ const H = {
     </div>`;
   },
   /** The torn bill: frame 3's three strips on orange, all three inside the safe area (the side strips tuck under yours). */
-  hdr3: () => {
-    const px = innerHeight / 100, k = ((SAFE.w * px) / 470) * (ultra ? 0.8 : 0.94);
-    const rows = [["Prawns", "493.33"], ["Fish thali", "256.00"], ["Beer", "346.67"]];
-    return `<div class="hdr f-orange">
-      <div class="h-strips" style="left:${SAFE_CX * px - 221 * k}px;top:${SAFE_CY * px - 92 * k}px;transform:scale(${k})">
-        ${strip({ x: 10, y: 30, rot: -7, seed: 11, w: 140, who: "Rudy", colour: "#4E7FC4", initial: "R", rows, total: "₹1,096.00" })}
-        ${strip({ x: 292, y: 24, rot: 7, seed: 29, w: 140, who: "Krrish", colour: "#A35BB0", initial: "K", rows, total: "₹1,096.00" })}
-        ${strip({ x: 150, y: 0, rot: -1.5, seed: 7, w: 142, who: "You", colour: "#0E9E6B", initial: "J", rows: [["Prawns", "493.34"], ["Fish thali", "256.00"], ["Crab xacuti", "530.00"]], total: "₹1,279.34" })}
-      </div>
-    </div>`;
-  },
+  hdr3: () => torn(((SAFE.w * innerHeight) / 100 / 470) * (ultra ? 0.8 : 0.94)),
+  /** The torn bill, bigger: the same strips spanning 62% of the frame's width, past the safe area, at the same centre. */
+  hdr3big: () => torn((W * 0.62 * innerHeight) / 100 / 440),
 };
+
+/** The torn bill's three strips on orange, scaled by `k` and centred on the safe area's centre. */
+function torn(k) {
+  const px = innerHeight / 100;
+  const rows = [["Prawns", "493.33"], ["Fish thali", "256.00"], ["Beer", "346.67"]];
+  return `<div class="hdr f-orange">
+    <div class="h-strips" style="left:${SAFE_CX * px - 221 * k}px;top:${SAFE_CY * px - 92 * k}px;transform:scale(${k})">
+      ${strip({ x: 10, y: 30, rot: -7, seed: 11, w: 140, who: "Rudy", colour: "#4E7FC4", initial: "R", rows, total: "₹1,096.00" })}
+      ${strip({ x: 292, y: 24, rot: 7, seed: 29, w: 140, who: "Krrish", colour: "#A35BB0", initial: "K", rows, total: "₹1,096.00" })}
+      ${strip({ x: 150, y: 0, rot: -1.5, seed: 7, w: 142, who: "You", colour: "#0E9E6B", initial: "J", rows: [["Prawns", "493.34"], ["Fish thali", "256.00"], ["Crab xacuti", "530.00"]], total: "₹1,279.34" })}
+    </div>
+  </div>`;
+}
 
 /**
  * Review only, never in the uploaded file. Apple publishes the art safe area but not where the App Store draws the

@@ -52,6 +52,7 @@ const headerFrames = [
   ['hdr1', 'hdr1-phones'],
   ['hdr2', 'hdr2-owed'],
   ['hdr3', 'hdr3-receipt'],
+  ['hdr3big', 'hdr3big-receipt'],
 ];
 
 /** Header sizes App Store Connect accepts, authored at half size and rendered at 2x. */
