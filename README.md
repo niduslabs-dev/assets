@@ -48,7 +48,8 @@ The studio's logo, icons, social images, store art and design tokens.
 **`apps/splito/`**
 
 - Files: `google-play-icon-512.png`, `google-play-feature-graphic.png` (1024×500), `screenshots/app-store/` (six, 1320×2868), `screenshots/play/` (six, 1080×1920).
-- App Store Header: `screenshots/app-store-header/header-5244x2950.png` (universal, uploaded) and `header-3840x1646.png` (header-only fallback); sRGB, from `npm run render:splito-header` (frame `hdr3`).
+- App Store Header: live header is option 1, the phones: `screenshots/app-store-header/header-5244x2950.png` (universal, uploaded; sRGB, from `npm run render:splito-header`, frame `hdr1`).
+- Option 3 (torn bill, frame `hdr3`) is kept as an alternative: `header-option3-5244x2950.png` and `header-option3-3840x1646.png`.
 - Use: Splito's store listing.
 - All 24-bit RGB, no alpha. See [Splito's store art](#splitos-store-art).
 
