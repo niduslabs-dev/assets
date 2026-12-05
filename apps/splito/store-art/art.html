@@ -194,13 +194,13 @@ const SAFE_CX = SAFE.x + SAFE.w / 2, SAFE_CY = SAFE.y + SAFE.h / 2;
 const hdev = (src, style) => `<div class="device" style="${style}"><img src="${S}${src}" alt=""></div>`;
 
 const H = {
-  /** Phone cluster: three real screens fanned on purple. The middle phone's top, with the owed card, is in the safe area. */
+  /** Phone cluster: three real screens fanned on purple. The middle phone's top, the bill, is in the safe area. */
   hdr1: () => {
     const pw = ultra ? 34 : 30, gap = pw * 0.86, top = SAFE.y - pw * 0.2;
     return `<div class="hdr f-purple">
       ${hdev("ios-goa-dark.png", `left:${SAFE_CX - pw / 2 - gap}em;top:${top + 6}em;width:${pw}em;transform:rotate(-7deg)`)}
       ${hdev("ios-plan-dark.png", `left:${SAFE_CX - pw / 2 + gap}em;top:${top + 6}em;width:${pw}em;transform:rotate(7deg)`)}
-      ${hdev("ios-friends.png", `left:${SAFE_CX - pw / 2}em;top:${top}em;width:${pw}em`)}
+      ${hdev("ios-expense.png", `left:${SAFE_CX - pw / 2}em;top:${top}em;width:${pw}em`)}
     </div>`;
   },
   /** The big number: frame 1's promise, centred in the safe area on green, with two screens as background either side. */
@@ -208,19 +208,19 @@ const H = {
     const pw = ultra ? 30 : 26, side = SAFE.w / 2 + pw * (ultra ? 0.9 : 1.05), size = ultra ? 1 : 0.7;
     return `<div class="hdr f-green">
       ${hdev("ios-goa-dark.png", `left:${SAFE_CX - side - pw / 2}em;top:${SAFE.y - 4}em;width:${pw}em;transform:rotate(-6deg)`)}
-      ${hdev("ios-friends.png", `left:${SAFE_CX + side - pw / 2}em;top:${SAFE.y - 4}em;width:${pw}em;transform:rotate(6deg)`)}
+      ${hdev("ios-expense.png", `left:${SAFE_CX + side - pw / 2}em;top:${SAFE.y - 4}em;width:${pw}em;transform:rotate(6deg)`)}
       <div class="h-eyebrow" style="left:${SAFE_CX}vh;top:${SAFE.y + (ultra ? 2 : 5)}vh;transform:translateX(-50%)">Overall, you're owed</div>
       <div class="h-display" style="left:${SAFE_CX}vh;top:${SAFE.y + (ultra ? 8.5 : 11)}vh;font-size:${19 * size}em;transform:translateX(-50%)"><span class="cur">₹</span>5,872<small>.76</small></div>
     </div>`;
   },
-  /** The torn bill: frame 3's three strips on orange. Your strip is centred in the safe area; Rudy's and Krrish's lean out of it. */
+  /** The torn bill: frame 3's three strips on orange, all three inside the safe area (the side strips tuck under yours). */
   hdr3: () => {
-    const k = (innerHeight / 100) * (ultra ? 0.165 : 0.17), px = innerHeight / 100;
+    const px = innerHeight / 100, k = ((SAFE.w * px) / 470) * (ultra ? 0.8 : 0.94);
     const rows = [["Prawns", "493.33"], ["Fish thali", "256.00"], ["Beer", "346.67"]];
     return `<div class="hdr f-orange">
-      <div class="h-strips" style="left:${SAFE_CX * px - 221 * k}px;top:${SAFE_CY * px - 68 * k}px;transform:scale(${k})">
-        ${strip({ x: -14, y: 30, rot: -7, seed: 11, w: 140, who: "Rudy", colour: "#4E7FC4", initial: "R", rows, total: "₹1,096.00" })}
-        ${strip({ x: 316, y: 24, rot: 7, seed: 29, w: 140, who: "Krrish", colour: "#A35BB0", initial: "K", rows, total: "₹1,096.00" })}
+      <div class="h-strips" style="left:${SAFE_CX * px - 221 * k}px;top:${SAFE_CY * px - 92 * k}px;transform:scale(${k})">
+        ${strip({ x: 10, y: 30, rot: -7, seed: 11, w: 140, who: "Rudy", colour: "#4E7FC4", initial: "R", rows, total: "₹1,096.00" })}
+        ${strip({ x: 292, y: 24, rot: 7, seed: 29, w: 140, who: "Krrish", colour: "#A35BB0", initial: "K", rows, total: "₹1,096.00" })}
         ${strip({ x: 150, y: 0, rot: -1.5, seed: 7, w: 142, who: "You", colour: "#0E9E6B", initial: "J", rows: [["Prawns", "493.34"], ["Fish thali", "256.00"], ["Crab xacuti", "530.00"]], total: "₹1,279.34" })}
       </div>
     </div>`;

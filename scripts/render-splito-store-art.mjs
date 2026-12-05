@@ -12,7 +12,7 @@
  * Run by hand: `npm run render:splito`. With `--header`, renders only the App Store
  * product-page Header options (frames `hdr*`, at 5244×2950 and 3840×1646, each also
  * with Apple's art safe area drawn over it, `&ov=1`) into `.claude/screens/store-header/`,
- * a gitignored scratch folder, until one is approved.
+ * a gitignored scratch folder, until one is approved. Header PNGs carry an sRGB ICC profile.
  */
 import { execFile } from 'node:child_process';
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -21,6 +21,7 @@ import { tmpdir } from 'node:os';
 import { dirname, extname, join, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
+import { deflateSync } from 'node:zlib';
 import { PNG } from 'pngjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -117,6 +118,30 @@ function toRgb(buffer, [width, height], name) {
   return PNG.sync.write(image, { colorType: 2, inputHasAlpha: true });
 }
 
+/** macOS's sRGB ICC profile, embedded in the header PNGs so App Store Connect reads their colours as sRGB. */
+const srgbProfile = '/System/Library/ColorSync/Profiles/sRGB Profile.icc';
+
+/** Inserts an `iCCP` chunk (the sRGB profile, deflated) right after the PNG's IHDR chunk. */
+function withSrgb(png) {
+  const crcTable = Array.from({ length: 256 }, (_, n) => {
+    let c = n;
+    for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;
+    return c >>> 0;
+  });
+  const crc = (bytes) => {
+    let c = 0xffffffff;
+    for (const b of bytes) c = crcTable[(c ^ b) & 0xff] ^ (c >>> 8);
+    return (c ^ 0xffffffff) >>> 0;
+  };
+  const body = Buffer.concat([Buffer.from('iCCP'), Buffer.from('sRGB\0\0', 'latin1'), deflateSync(readFileSync(srgbProfile))]);
+  const chunk = Buffer.alloc(body.length + 8);
+  chunk.writeUInt32BE(body.length - 4, 0);
+  body.copy(chunk, 4);
+  chunk.writeUInt32BE(crc(body), body.length + 4);
+  const ihdrEnd = 8 + 8 + 13 + 4;
+  return Buffer.concat([png.subarray(0, ihdrEnd), chunk, png.subarray(ihdrEnd)]);
+}
+
 const scratch = mkdtempSync(join(tmpdir(), 'splito-store-art-'));
 const write = (path, data) => {
   mkdirSync(dirname(join(root, path)), { recursive: true });
@@ -132,7 +157,7 @@ try {
       for (const [key, name] of headerFrames) {
         for (const [overlay, tail] of [['', ''], ['&ov=1', '-overlay']]) {
           const file = `${name}-${target.suffix}${tail}`;
-          write(`${headerDir}/${file}.png`, toRgb(await capture(`f=${key}${target.query}${overlay}`, scratch), target.size, file));
+          write(`${headerDir}/${file}.png`, withSrgb(toRgb(await capture(`f=${key}${target.query}${overlay}`, scratch), target.size, file)));
         }
       }
     }
