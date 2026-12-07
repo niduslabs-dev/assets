@@ -23,6 +23,7 @@ import {
   splitoIosPngs,
   splitoLayers,
   splitoMark,
+  splitoMarkAt,
   splitoPlayIcon,
   splitoMarkModule,
   splitoMarkScript,
@@ -392,6 +393,46 @@ const splitoTokens = tokens.apps.splito.color;
 const IOS_DARK_ICON_GROUND = ['#1F1F1F', '#161617', '#0F0F0F'];
 /** The splash grounds, as in the app's expo-splash-screen config (light white, dark near-black). */
 const SPLITO_SPLASH_GROUND = { light: '#FFFFFF', dark: '#0B0C0E' };
+const jakartaExtraBold = font('PlusJakartaSans_800ExtraBold.ttf');
+const jakartaMedium = font('PlusJakartaSans_500Medium.ttf');
+
+/**
+ * Splito's link-preview image (niduslabs.dev/splito): the flat mark on the brand purple, two faint
+ * white circles, and the name, headline and line in Plus Jakarta Sans, Splito's own type.
+ * Sizes are pixels on the 1200 x 630 card; text positions are baselines.
+ */
+const SPLITO_OG = {
+  width: 1200,
+  height: 630,
+  mark: { cx: 260, cy: 315, height: 226 },
+  circles: [
+    { cx: 1120, cy: 80, r: 300, opacity: 0.07 },
+    { cx: 90, cy: 670, r: 250, opacity: 0.05 },
+  ],
+  textX: 480,
+  name: { text: 'Splito', size: 64, tracking: -0.01, baseline: 256 },
+  headline: { lines: ['Split expenses.', 'Stay friends.'], size: 76, baselines: [348, 433] },
+  line: { text: 'Split what you share. Settle over UPI.', size: 30, baseline: 494 },
+};
+
+function splitoOg() {
+  const { width, height, mark, circles, textX, name, headline, line } = SPLITO_OG;
+  const white = splitoTokens.onPrimary;
+  const lilac = splitoTokens.brandLilac;
+  const text = (face, t, baseline, size, fill, letterSpacing = 0) =>
+    `<path d="${textPath(face, t, textX, baseline, size, letterSpacing).d}" fill="${fill}"/>`;
+  return svgDoc(
+    width,
+    height,
+    circles.map((c) => `<circle cx="${c.cx}" cy="${c.cy}" r="${c.r}" fill="${white}" fill-opacity="${c.opacity}"/>`).join('') +
+      splitoMarkAt(mark.cx, mark.cy, mark.height, white, lilac) +
+      text(jakartaExtraBold, name.text, name.baseline, name.size, lilac, name.tracking) +
+      headline.lines.map((l, i) => text(jakartaExtraBold, l, headline.baselines[i], headline.size, white)).join('') +
+      text(jakartaMedium, line.text, line.baseline, line.size, white),
+    splitoTokens.brandPurple,
+  );
+}
+
 const splitoColors = {
   purple: splitoTokens.brandPurple,
   lilac: splitoTokens.brandLilac,
@@ -416,6 +457,7 @@ write('apps/splito/google-play-icon-512.png', opaquePng(splitoPlayIcon(splitoCol
 const splitoSplashes = splitoSplash(splitoColors, SPLITO_SPLASH_GROUND);
 write('apps/splito/splash/splash-icon.png', opaquePng(splitoSplashes.light, splitoSplashes.size));
 write('apps/splito/splash/splash-icon-dark.png', opaquePng(splitoSplashes.dark, splitoSplashes.size));
+write('apps/splito/web/og.png', opaquePng(splitoOg(), SPLITO_OG.width));
 write('apps/splito/splito-mark.svg', splitoMarkTwoTone(splitoColors));
 write('apps/splito/splito-mark.generated.ts', splitoMarkModule());
 write('apps/splito/store-art/splito-mark.generated.js', splitoMarkScript());

@@ -58,6 +58,11 @@ The studio's logo, icons, social images, store art and design tokens.
 - Files: `icon.svg` and `icon-dark.svg` (1024, Apple's grid), `mark.svg` (one colour), `layers/` (flat layers), `Splito.icon/` (Icon Composer), `ios/` (1024 PNG fallbacks: light, dark, tinted), `android/` (adaptive foreground, background, monochrome), `google-play-icon-512.png`.
 - Use: Splito's app icon; the app copies `Splito.icon/` and `android/`. See [App icons](#app-icons).
 
+**`apps/splito/web/og.png`**
+
+- Splito's link-preview image (1200×630): the flat mark on the brand purple, name, headline and line in Plus Jakarta Sans.
+- Made by `npm run build` (`splitoOg` in `scripts/build.mjs`); `icons:sync` copies it to `website/public/splito/og.png`.
+
 **`apps/splito/store-art/`**
 
 - Files: `art.html`, `captures/` (real iOS and Android captures), `fonts/` (Manrope, JetBrains Mono; OFL), `splito-wordmark.svg`.

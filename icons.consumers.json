@@ -100,6 +100,7 @@
       { "from": "apps/splito/ios/icon.png", "make": { "png": 168 }, "out": "apps/splito/web/icon-168.png", "to": "website/public/splito/icon.png" },
       { "from": "apps/splito/ios/icon.png", "make": { "png": 32 }, "out": "apps/splito/web/favicon-32.png", "to": "website/public/splito/favicon-32.png" },
       { "from": "apps/splito/ios/icon.png", "make": { "ico": [16, 32, 48] }, "out": "apps/splito/web/favicon.ico", "to": "website/public/splito/favicon.ico" },
+      { "from": "apps/splito/web/og.png", "to": "website/public/splito/og.png" },
       { "from": "apps/splito/icon.svg", "make": { "webp": 256 }, "out": "apps/splito/studio-tile.webp", "to": "studio/splito/icon.webp" },
       { "from": "readme/cards/splito-light.png", "to": "org-profile/profile/cards/splito-light.png" },
       { "from": "readme/cards/splito-dark.png", "to": "org-profile/profile/cards/splito-dark.png" }

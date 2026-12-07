@@ -285,6 +285,9 @@ export function splitoSplash(c, grounds) {
   };
 }
 
+/** The flat two-tone mark as an SVG group, centred on (cx, cy) at a height (both halves, offset included). */
+export const splitoMarkAt = (cx, cy, height, left, right) => halves(place(cx, cy, height)[0], left, right);
+
 /** The two-tone mark cropped to its drawn bounds, in the caller's brand colours (the app's `splito-mark.svg`). */
 export const splitoMarkTwoTone = (c) =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${boundsViewBox()}"><path d="${LEFT}" fill="${c.purple}"/><path d="${RIGHT}" fill="${c.lilac}"/></svg>\n`;
