@@ -37,7 +37,7 @@ The studio's logo, icons, social images, store art and design tokens.
 **`readme/`**
 
 - Files: `cards/<card>-light.png` and `-dark.png`, one per app plus Work, Nidus Labs and Keys; `logos/headout.png` (Headout's GitHub avatar).
-- Use: the cards on the GitHub profile READMEs (`niduslabs-dev/.github` and `jatindotdev/jatindotdev`). Edit the copy in `scripts/readme-cards.mjs`, run `npm run render:readme`, then copy the changed cards into those repos.
+- Use: the cards on the GitHub profile READMEs (`niduslabs-dev/.github` and `jatindotdev/jatindotdev`). Edit the copy in `scripts/readme-cards.mjs`; `npm run build` renders them and `npm run icons:sync` copies them into those repos.
 
 **`stores/`**
 
@@ -136,7 +136,7 @@ The studio's logo, icons, social images, store art and design tokens.
 - One colour: `mark.svg`.
 - `npm run build` packs `Keys.icns` (on a Mac).
 - Web (`web/`): `favicon.svg` and `icon.svg`, `icon-192.png`, `icon-512.png` are the rounded tile filling the canvas; `apple-touch-icon.png` is full bleed; the maskable icons keep the seal inside the safe circle.
-- Keys copies the Mac icon and the web icons with its `scripts/sync-icon.sh`.
+- `Keys-helper.icns`: the Mac icon without its 32 px sizes, for Keys' Touch ID helper (the prompt draws a 32 px image inside a thick plate).
 
 **Artifacts**
 
@@ -155,6 +155,42 @@ The studio's logo, icons, social images, store art and design tokens.
 - Check it with Icon Composer's `ictool` (`…/Icon Composer.app/Contents/Executables/ictool Splito.icon --export-image --rendition Dark …`) or `xcrun actool`.
 - `ios/`: PNG fallbacks for an asset catalog; the app uses the `.icon`. The dark PNG has no ground, as Apple's dark icon spec asks.
 - `android/`: the adaptive layers on the 108 dp canvas, the mark inside the 66 dp safe circle; `monochrome.png` is the themed icon.
+
+## Where the icons go
+
+Every copy of an icon file outside this repo is listed in `icons.consumers.json`. Nothing is resized or drawn by hand anywhere else.
+
+- **Commands:**
+  - `npm run build` makes every output, then checks every copy (fails on a stale or missing one; a repo that isn't checked out is skipped with a warning).
+  - `npm run icons:sync [app]` copies every output to its destinations and prints the repos with files to commit. It never commits or pushes.
+  - `npm run icons:check [app]` compares every destination with its output by hash; exits 1 listing stale and missing files.
+- **After an icon change:** build, `icons:sync`, then commit the copies in each repo it lists (site repos deploy on push).
+- **Store art** (the Play icon, screenshots, the feature graphic) is uploaded to the stores by hand; it has no copy in a repo.
+- **Not listed on purpose:** the design boards' images (`studio/<app>/boards/img/`), which show the icon as it was when drawn.
+
+**Format**
+
+```json
+{
+  "roots": { "workspace": "..", "keys": "../../keys", "jatindotdev": "../../jatindotdev" },
+  "apps": {
+    "drop": [
+      { "from": "apps/drop/Drop.icns", "to": "drop/Resources/AppIcon.icns" },
+      { "from": "apps/drop/icon.svg", "make": { "png": 180 }, "out": "apps/drop/web/apple-touch-icon.png", "to": "website/public/drop/apple-touch-icon.png" }
+    ]
+  }
+}
+```
+
+- `roots`: folders relative to this repo. `ICONS_ROOT_<NAME>` (say `ICONS_ROOT_KEYS`) overrides one.
+- `to`: the destination, relative to the workspace root, or to another root as `<root>:<path>` (`keys:public/icon.svg`).
+- `from`: a build output, copied as it is.
+- `make` and `out`: the build makes `out` from `from` (`scripts/icons/consumers.mjs`), and `out` is copied:
+  - `{ "png": 180 }`: rendered at that width; `"crop": [x, y, w, h]` first crops to that box (the Mac icons' 824 tile).
+  - `{ "webp": 256 }`: the same, encoded with `cwebp -q 90` (the studio tiles).
+  - `{ "ico": [16, 32, 48] }`: an .ico of those sizes.
+  - `{ "icns": { "omit": [...] } }`: an `.icns` from an `.iconset`, without the named files (iconutil).
+- A new consumer gets a line here in the same change. `scripts/sync-icon.sh` in Drop, Pane and Keys calls `icons:sync` for that app.
 
 ## Colours
 
@@ -237,10 +273,12 @@ npm run build
 
 | Command | Does |
 | --- | --- |
-| `npm run build` | Artwork (`scripts/build.mjs`), then tokens |
+| `npm run build` | Artwork (`scripts/build.mjs`), the README cards, the icon copies' outputs, tokens, then `icons:check` |
+| `npm run icons:sync` | Copies the icons to every consumer ([Where the icons go](#where-the-icons-go)) |
+| `npm run icons:check` | Checks every copy matches |
 | `npm run build:tokens` | Writes `dist/tokens/`. Fails if a palette misses the contrast gate |
 | `npm run check:tokens` | Checks outputs and palettes (below). Run before committing |
-| `npm test` | Palette tests |
+| `npm test` | Palette and icon-copy tests |
 | `npm run render:splito` | Splito's store art (below) |
 
 - `npm run check:tokens` fails when a committed output is stale, a palette misses the contrast gate, or the palette tests fail.

@@ -1,0 +1,108 @@
+{
+  "$comment": "Every copy of an icon file outside this repo. Format: README, 'Where the icons go'. npm run icons:sync copies, icons:check compares.",
+  "roots": {
+    "workspace": "..",
+    "keys": "../../keys",
+    "jatindotdev": "../../jatindotdev"
+  },
+  "apps": {
+    "nidus": [
+      { "from": "web/favicon.ico", "to": "website/public/favicon.ico" },
+      { "from": "web/favicon.svg", "to": "website/public/favicon.svg" },
+      { "from": "web/apple-touch-icon.png", "to": "website/public/apple-touch-icon.png" },
+      { "from": "web/icon-192.png", "to": "website/public/icon-192.png" },
+      { "from": "web/icon-512.png", "to": "website/public/icon-512.png" },
+      { "from": "logo/mark.svg", "to": "website/public/mark.svg" },
+      { "from": "logo/mark-on-dark.svg", "to": "website/public/mark-on-dark.svg" },
+      { "from": "social/og-image.png", "to": "website/public/og-image.png" },
+      { "from": "web/favicon.svg", "to": "dashboard/public/favicon.svg" },
+      { "from": "web/favicon-16.png", "to": "dashboard/public/icons/favicon-16.png" },
+      { "from": "web/favicon-32.png", "to": "dashboard/public/icons/favicon-32.png" },
+      { "from": "web/apple-touch-icon.png", "to": "dashboard/public/icons/apple-touch-icon.png" },
+      { "from": "web/icon-192.png", "to": "dashboard/public/icons/icon-192.png" },
+      { "from": "web/icon-512.png", "to": "dashboard/public/icons/icon-512.png" },
+      { "from": "web/icon-maskable-512.png", "to": "dashboard/public/icons/icon-maskable-512.png" },
+      { "from": "web/icon-monochrome-512.png", "to": "dashboard/public/icons/icon-monochrome-512.png" },
+      { "from": "logo/png/lockup-1200.png", "to": "org-profile/profile/assets/lockup-1200.png" },
+      { "from": "logo/png/lockup-on-dark-1200.png", "to": "org-profile/profile/assets/lockup-on-dark-1200.png" },
+      { "from": "readme/cards/nidus-light.png", "to": "jatindotdev:cards/nidus-light.png" },
+      { "from": "readme/cards/nidus-dark.png", "to": "jatindotdev:cards/nidus-dark.png" },
+      { "from": "readme/cards/work-light.png", "to": "jatindotdev:cards/work-light.png" },
+      { "from": "readme/cards/work-dark.png", "to": "jatindotdev:cards/work-dark.png" }
+    ],
+    "artifacts": [
+      { "from": "apps/artifacts/icon.svg", "to": "studio/artifacts/icon.svg" },
+      { "from": "apps/artifacts/icon.svg", "to": "artifacts/public/_site/artifacts-icon.svg" },
+      { "from": "apps/artifacts/favicon-32.png", "to": "artifacts/public/_site/artifacts-icon-32.png" },
+      { "from": "apps/artifacts/apple-touch-icon.png", "to": "artifacts/public/_site/artifacts-apple-touch-icon.png" },
+      { "from": "apps/artifacts/icon-192.png", "to": "artifacts/public/_site/artifacts-icon-192.png" },
+      { "from": "apps/artifacts/icon-512.png", "to": "artifacts/public/_site/artifacts-icon-512.png" },
+      { "from": "apps/artifacts/icon-maskable-512.png", "to": "artifacts/public/_site/artifacts-icon-maskable-512.png" },
+      { "from": "logo/artifacts-mark.svg", "to": "artifacts/public/_site/artifacts-mark.svg" },
+      { "from": "logo/artifacts-mark-on-dark.svg", "to": "artifacts/public/_site/artifacts-mark-dark.svg" }
+    ],
+    "drop": [
+      { "from": "apps/drop/Drop.icns", "to": "drop/Resources/AppIcon.icns" },
+      { "from": "apps/drop/Drop.iconset/icon_256x256.png", "to": "drop/docs/icon.png" },
+      { "from": "apps/drop/Drop.iconset/icon_32x32.png", "to": "website/public/drop/favicon-32.png" },
+      { "from": "apps/drop/icon.svg", "make": { "png": 180 }, "out": "apps/drop/web/apple-touch-icon.png", "to": "website/public/drop/apple-touch-icon.png" },
+      { "from": "apps/drop/icon.svg", "make": { "png": 168 }, "out": "apps/drop/web/icon-168.png", "to": "website/public/drop/icon.png" },
+      { "from": "apps/drop/icon.svg", "make": { "webp": 256, "crop": [100, 100, 824, 824] }, "out": "apps/drop/studio-tile.webp", "to": "studio/drop/icon.webp" },
+      { "from": "readme/cards/drop-light.png", "to": "org-profile/profile/cards/drop-light.png" },
+      { "from": "readme/cards/drop-dark.png", "to": "org-profile/profile/cards/drop-dark.png" }
+    ],
+    "pane": [
+      { "from": "apps/pane/Pane.icns", "to": "pane/Resources/AppIcon.icns" },
+      { "from": "apps/pane/png/icon-256.png", "to": "pane/docs/icon.png" },
+      { "from": "apps/pane/favicon-32.png", "to": "website/public/pane/favicon-32.png" },
+      { "from": "apps/pane/icon.svg", "make": { "png": 180 }, "out": "apps/pane/web/apple-touch-icon.png", "to": "website/public/pane/apple-touch-icon.png" },
+      { "from": "apps/pane/icon.svg", "make": { "png": 168 }, "out": "apps/pane/web/icon-168.png", "to": "website/public/pane/icon.png" },
+      { "from": "apps/pane/icon.svg", "make": { "webp": 256, "crop": [100, 100, 824, 824] }, "out": "apps/pane/studio-tile.webp", "to": "studio/pane/icon.webp" },
+      { "from": "readme/cards/pane-light.png", "to": "org-profile/profile/cards/pane-light.png" },
+      { "from": "readme/cards/pane-dark.png", "to": "org-profile/profile/cards/pane-dark.png" }
+    ],
+    "shelf": [
+      { "from": "apps/shelf/favicon.ico", "to": "shelf/site/favicon.ico" },
+      { "from": "apps/shelf/favicon.svg", "to": "shelf/site/favicon.svg" },
+      { "from": "apps/shelf/apple-touch-icon.png", "to": "shelf/site/apple-touch-icon.png" },
+      { "from": "apps/shelf/icon-192.png", "to": "shelf/site/icon-192.png" },
+      { "from": "apps/shelf/icon-512.png", "to": "shelf/site/icon-512.png" },
+      { "from": "apps/shelf/favicon.svg", "make": { "webp": 256 }, "out": "apps/shelf/studio-tile.webp", "to": "studio/shelf/icon.webp" },
+      { "from": "readme/cards/shelf-light.png", "to": "org-profile/profile/cards/shelf-light.png" },
+      { "from": "readme/cards/shelf-dark.png", "to": "org-profile/profile/cards/shelf-dark.png" }
+    ],
+    "keys": [
+      { "from": "apps/keys/Keys.iconset", "make": { "icns": { "omit": ["icon_32x32.png", "icon_32x32@2x.png"] } }, "out": "apps/keys/Keys-helper.icns", "to": "keys:cli/enclave/Keys.icns" },
+      { "from": "apps/keys/web/favicon.svg", "to": "keys:public/favicon.svg" },
+      { "from": "apps/keys/web/icon.svg", "to": "keys:public/icon.svg" },
+      { "from": "apps/keys/web/icon-maskable.svg", "to": "keys:public/icon-maskable.svg" },
+      { "from": "apps/keys/web/apple-touch-icon.png", "to": "keys:public/apple-touch-icon.png" },
+      { "from": "apps/keys/web/icon-192.png", "to": "keys:public/icon-192.png" },
+      { "from": "apps/keys/web/icon-512.png", "to": "keys:public/icon-512.png" },
+      { "from": "apps/keys/web/icon-maskable-512.png", "to": "keys:public/icon-maskable-512.png" },
+      { "from": "apps/keys/icon.svg", "make": { "webp": 256, "crop": [100, 100, 824, 824] }, "out": "apps/keys/studio-tile.webp", "to": "studio/keys/icon.webp" },
+      { "from": "readme/cards/keys-light.png", "to": "jatindotdev:cards/keys-light.png" },
+      { "from": "readme/cards/keys-dark.png", "to": "jatindotdev:cards/keys-dark.png" }
+    ],
+    "splito": [
+      { "from": "apps/splito/Splito.icon/icon.json", "to": "splito/apps/mobile/assets/images/Splito.icon/icon.json" },
+      { "from": "apps/splito/Splito.icon/Assets/left.svg", "to": "splito/apps/mobile/assets/images/Splito.icon/Assets/left.svg" },
+      { "from": "apps/splito/Splito.icon/Assets/right.svg", "to": "splito/apps/mobile/assets/images/Splito.icon/Assets/right.svg" },
+      { "from": "apps/splito/ios/icon.png", "to": "splito/apps/mobile/assets/images/icon.png" },
+      { "from": "apps/splito/android/foreground.png", "to": "splito/apps/mobile/assets/images/android-icon-foreground.png" },
+      { "from": "apps/splito/android/monochrome.png", "to": "splito/apps/mobile/assets/images/android-icon-monochrome.png" },
+      { "from": "apps/splito/splash/splash-icon.png", "to": "splito/apps/mobile/assets/images/splash-icon.png" },
+      { "from": "apps/splito/splash/splash-icon-dark.png", "to": "splito/apps/mobile/assets/images/splash-icon-dark.png" },
+      { "from": "apps/splito/splito-mark.svg", "to": "splito/apps/mobile/assets/brand/splito-mark.svg" },
+      { "from": "apps/splito/splito-mark.generated.ts", "to": "splito/packages/shared/src/splito-mark.generated.ts" },
+      { "from": "apps/splito/splito-mark.generated.ts", "to": "dashboard/src/shell/splito-mark.generated.ts" },
+      { "from": "apps/splito/ios/icon.png", "make": { "png": 180 }, "out": "apps/splito/web/apple-touch-icon.png", "to": "website/public/splito/apple-touch-icon.png" },
+      { "from": "apps/splito/ios/icon.png", "make": { "png": 168 }, "out": "apps/splito/web/icon-168.png", "to": "website/public/splito/icon.png" },
+      { "from": "apps/splito/ios/icon.png", "make": { "png": 32 }, "out": "apps/splito/web/favicon-32.png", "to": "website/public/splito/favicon-32.png" },
+      { "from": "apps/splito/ios/icon.png", "make": { "ico": [16, 32, 48] }, "out": "apps/splito/web/favicon.ico", "to": "website/public/splito/favicon.ico" },
+      { "from": "apps/splito/icon.svg", "make": { "webp": 256 }, "out": "apps/splito/studio-tile.webp", "to": "studio/splito/icon.webp" },
+      { "from": "readme/cards/splito-light.png", "to": "org-profile/profile/cards/splito-light.png" },
+      { "from": "readme/cards/splito-dark.png", "to": "org-profile/profile/cards/splito-dark.png" }
+    ]
+  }
+}

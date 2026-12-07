@@ -3,10 +3,12 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "node scripts/build.mjs && node scripts/tokens/build.mjs",
+    "build": "node scripts/build.mjs && node scripts/readme-cards.mjs && node scripts/icons/cli.mjs make && node scripts/tokens/build.mjs && node scripts/icons/cli.mjs check",
     "build:tokens": "node scripts/tokens/build.mjs",
     "check:tokens": "node scripts/tokens/build.mjs --check && node --test scripts/tokens/",
-    "test": "node --test scripts/tokens/",
+    "icons:sync": "node scripts/icons/cli.mjs sync",
+    "icons:check": "node scripts/icons/cli.mjs check",
+    "test": "node --test scripts/tokens/ scripts/icons/",
     "render:splito": "node scripts/render-splito-store-art.mjs",
     "render:splito-header": "node scripts/render-splito-store-art.mjs --header",
     "render:readme": "node scripts/readme-cards.mjs"

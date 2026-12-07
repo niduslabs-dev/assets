@@ -367,6 +367,10 @@ write('web/apple-touch-icon.png', png(icon(180, { ground: ink, colors: dark, sha
 write('web/icon-192.png', png(icon(192, { ground: ink, colors: dark, share: 0.56 }), 192));
 write('web/icon-512.png', png(icon(512, { ground: ink, colors: dark, share: 0.56 }), 512));
 write('web/icon-maskable-512.png', png(icon(512, { ground: ink, colors: dark, share: 0.44 }), 512));
+// The PNG favicons (for the dashboard) are the favicon tile, as the .ico's frames.
+for (const size of [16, 32]) write(`web/favicon-${size}.png`, png(tile(size, { small: true }), size));
+// Android's themed icon (the manifest's monochrome purpose): the white mark on nothing, sized as the app icons.
+write('web/icon-monochrome-512.png', png(icon(512, { ground: 'none', colors: monoWhite, share: 0.56 }), 512));
 
 // Social cards.
 write('social/og-image.png', png(socialCard(1200, 630), 1200));
