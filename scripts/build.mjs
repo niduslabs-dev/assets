@@ -12,7 +12,7 @@ import { fileURLToPath } from 'node:url';
 import { Resvg } from '@resvg/resvg-js';
 import opentype from 'opentype.js';
 
-import { keysIcon, keysSmallIcon } from './keys-icon.mjs';
+import { keysIcon, keysMark, keysSmallIcon, keysSmallMark, keysWebIcon } from './keys-icon.mjs';
 import { paneIcon, paneLayers, paneMark, paneMarkSmall, paneSmallIcon } from './pane-icon.mjs';
 import { shelfFavicon, shelfFlat48, shelfIcon, shelfMark, shelfSmallIcon, shelfWebIcon } from './shelf-icon.mjs';
 import { loadBrandTokens } from './tokens/brand.mjs';
@@ -615,16 +615,25 @@ if (process.platform === 'darwin') {
   console.log('apps/pane/Pane.icns');
 }
 
-// Keys: the macOS app icon (the Seal with a keyhole), drawn in scripts/keys-icon.mjs from the web
-// icon's art (scripts/keys-seal.svg). The full cut is used from 64 px up; 32 and 16 px have their own cuts.
-const keysArt = readFileSync(join(root, 'scripts/keys-seal.svg'), 'utf8');
-const keysAt = (side) => (side <= 16 ? keysSmallIcon(16) : side <= 32 ? keysSmallIcon(32) : keysIcon(keysArt));
-write('apps/keys/icon.svg', keysIcon(keysArt));
+// Keys: the Seal with a keyhole, drawn in scripts/keys-icon.mjs. The full cut is used from 64 px up; 32 and
+// 16 px have their own cuts. The web icons in apps/keys/web/ are copied into the keys repo by its sync script.
+const keysAt = (side) => (side <= 16 ? keysSmallIcon(16) : side <= 32 ? keysSmallIcon(32) : keysIcon());
+write('apps/keys/icon.svg', keysIcon());
 write('apps/keys/icon-32.svg', keysSmallIcon(32));
 write('apps/keys/icon-16.svg', keysSmallIcon(16));
+write('apps/keys/mark.svg', keysMark());
+write('apps/keys/mark-32.svg', keysSmallMark(32));
+write('apps/keys/mark-16.svg', keysSmallMark(16));
 for (const [name, side] of iconset) {
   write(`apps/keys/Keys.iconset/${name}`, png(keysAt(side), side));
 }
+write('apps/keys/web/favicon.svg', keysSmallIcon(32));
+write('apps/keys/web/icon.svg', keysWebIcon('tile'));
+write('apps/keys/web/icon-maskable.svg', keysWebIcon('maskable'));
+write('apps/keys/web/apple-touch-icon.png', png(keysWebIcon('touch'), 180));
+write('apps/keys/web/icon-192.png', png(keysWebIcon('tile'), 192));
+write('apps/keys/web/icon-512.png', png(keysWebIcon('tile'), 512));
+write('apps/keys/web/icon-maskable-512.png', png(keysWebIcon('maskable'), 512));
 // iconutil ships with macOS; elsewhere the committed Keys.icns stays as it is.
 if (process.platform === 'darwin') {
   execFileSync('iconutil', ['-c', 'icns', join(root, 'apps/keys/Keys.iconset'), '-o', join(root, 'apps/keys/Keys.icns')]);

@@ -76,8 +76,8 @@ The studio's logo, icons, social images, store art and design tokens.
 
 **`apps/keys/`**
 
-- Files: `icon.svg`, `icon-32.svg`, `icon-16.svg`, `Keys.iconset/` (every macOS size), `Keys.icns`.
-- Use: Keys' Mac icon (the CLI's Touch ID helper). See [App icons](#app-icons).
+- Files: `icon.svg`, `icon-32.svg`, `icon-16.svg`, `Keys.iconset/` (every macOS size), `Keys.icns`, `mark.svg`, `mark-32.svg`, `mark-16.svg` (one colour), `web/` (`favicon.svg`, `icon.svg`, `icon-maskable.svg`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`).
+- Use: Keys' Mac icon (the CLI's Touch ID helper) and keys.jatinkumar.dev's web icons. See [App icons](#app-icons).
 
 **`apps/artifacts/`**
 
@@ -122,13 +122,16 @@ The studio's logo, icons, social images, store art and design tokens.
 - `favicon.ico`: the 16 and 32 cuts, and the flat mark at 48.
 - `apple-touch-icon.png` and `icon-maskable-512.png`: the depth icon, full bleed. `icon-192.png` and `icon-512.png`: the rounded tile filling the canvas.
 
-**Keys (Mac)**
+**Keys**
 
-- Icon: the Seal with a classic keyhole: copper wax on Keys' dark ground, on Apple's 1024 grid with Pane's shadow and Drop's faint white edge.
-- Drawn in `scripts/keys-icon.mjs` from the web icon's art, `scripts/keys-seal.svg` (a copy of `keys/public/icon.svg`, lit rim removed, Apple's corner).
-- 32 px and 16 px have their own cuts (flat wax and keyhole).
-- `npm run build` packs `Keys.icns` (on a Mac); Keys copies it with `scripts/sync-icon.sh`.
-- The web icon lives in the keys repo.
+- Icon: the Seal with a classic keyhole: copper wax on Keys' dark ground, with a light finish (soft sheen, a shallow raised ring, the keyhole cut clean, a small soft shadow). Mirror-symmetric, nine even lobes.
+- Drawn in `scripts/keys-icon.mjs`.
+- Mac: Apple's 1024 grid with Pane's shadow and Drop's faint white edge.
+- 32 px and 16 px have their own pixel-grid cuts: flat copper wax with fewer, bigger lobes (7 and 6), the keyhole cut through (whole pixels at 16).
+- One colour: `mark.svg`, `mark-32.svg`, `mark-16.svg`.
+- `npm run build` packs `Keys.icns` (on a Mac).
+- Web (`web/`): `favicon.svg` is the flat 32 cut; `icon.svg`, `icon-192.png`, `icon-512.png` are the rounded tile filling the canvas; `apple-touch-icon.png` is full bleed; the maskable icons keep the seal inside the safe circle.
+- Keys copies the Mac icon and the web icons with its `scripts/sync-icon.sh`.
 
 **Artifacts**
 
