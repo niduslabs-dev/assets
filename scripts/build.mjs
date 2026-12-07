@@ -398,6 +398,7 @@ const drop = {
   mossLit: '#6E9A66',
   mossDeep: '#3B5D38',
   backLipDeep: '#2F4A2C',
+  backLipSmall: '#5E8A57',
 };
 
 /**
@@ -469,27 +470,33 @@ function dropIcon() {
 }
 
 /**
- * Drop's small cuts, drawn on their own pixel grids (tile 14 at 1,1 or 26 at 3,3): no seed,
- * the tile tipped 30° so the tilt shows, and one moss lip with a dark gap above it.
+ * Drop's small cuts, drawn on their own pixel grids (tile 14 at 1,1 or 26 at 3,3): no seed, the
+ * tile tipped 20° over a dark well, a moss back lip behind it and the moss front lip below.
+ * `tile` is x, side, corner; `glyph` the tile's x, y, side, corner and the turn's centre;
+ * `well`, `backLip` and `lip` are x, y, width, height; `edge` is the 32 cut's lit lip line.
  */
 const dropSmallCuts = {
-  16: { tile: [1, 14, 3.136], shadowY: 1.25, blur: 0.25, above: 10, glyph: [5, 3.5, 6, 1.5, 8, 6.5], lip: [3, 10, 10, 2, 1], rim: [1.5, 13, 2.7] },
-  32: { tile: [3, 26, 5.824], shadowY: 3.5, blur: 0.5, above: 19, glyph: [10, 7, 12, 3, 16, 13], lip: [7, 21, 18, 4, 2], rim: [3.5, 25, 5.4] },
+  16: { tile: [1, 14, 3.136], blur: 0.25, above: 10, glyph: [4.5, 2.5, 7, 0.75, 8, 6], well: [2, 8, 12, 2], backLip: [2, 7, 12, 1], lip: [2, 10, 12, 2] },
+  32: { tile: [3, 26, 5.824], blur: 0.5, above: 20, glyph: [9, 5, 14, 3, 16, 12], well: [5, 17, 22, 3], backLip: [5, 15, 22, 2], lip: [5, 20, 22, 4], edge: [7, 20, 18, 1] },
 };
 
 function dropSmallIcon(n) {
-  const { tile: [o, side, rx], shadowY, blur, above, glyph: [gx, gy, gs, gr, cx, cy], lip: [lx, ly, lw, lh, lr], rim: [ro, rs, rr] } = dropSmallCuts[n];
+  const { tile: [o, side, rx], blur, above, glyph: [gx, gy, gs, gr, cx, cy], well, backLip, lip, edge } = dropSmallCuts[n];
+  const box = ([x, y, w, h]) => `x="${x}" y="${y}" width="${w}" height="${h}"`;
   return (
     `<svg xmlns="http://www.w3.org/2000/svg" width="${n}" height="${n}" viewBox="0 0 ${n} ${n}">` +
     `<defs><filter id="s" x="-20%" y="-20%" width="140%" height="150%"><feGaussianBlur stdDeviation="${blur}"/></filter>` +
     `<linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${drop.groundTop}"/><stop offset="1" stop-color="${drop.groundBottom}"/></linearGradient>` +
     `<clipPath id="t"><rect x="${o}" y="${o}" width="${side}" height="${side}" rx="${rx}"/></clipPath>` +
     `<clipPath id="a"><rect width="${n}" height="${above}"/></clipPath></defs>` +
-    `<rect x="${o}" y="${shadowY}" width="${side}" height="${side}" rx="${rx}" fill="#000" opacity="0.3" filter="url(#s)"/>` +
+    `<rect x="${o}" y="${o + blur}" width="${side}" height="${side}" rx="${rx}" fill="#000" opacity="0.3" filter="url(#s)"/>` +
     `<g clip-path="url(#t)"><rect x="${o}" y="${o}" width="${side}" height="${side}" fill="url(#g)"/>` +
-    `<g clip-path="url(#a)"><rect x="${gx}" y="${gy}" width="${gs}" height="${gs}" rx="${gr}" fill="${paper}" transform="rotate(-30 ${cx} ${cy})"/></g>` +
-    `<rect x="${lx}" y="${ly}" width="${lw}" height="${lh}" rx="${lr}" fill="${mossOnDark}"/></g>` +
-    `<rect x="${ro}" y="${ro}" width="${rs}" height="${rs}" rx="${rr}" fill="none" stroke="#FFFFFF" stroke-opacity="0.15"/></svg>`
+    `<rect ${box(well)} fill="${drop.well}"/>` +
+    `<rect ${box(backLip)} fill="${drop.backLipSmall}"/>` +
+    `<g clip-path="url(#a)"><rect x="${gx}" y="${gy}" width="${gs}" height="${gs}" rx="${gr}" fill="${paper}" transform="rotate(-20 ${cx} ${cy})"/></g>` +
+    `<rect ${box(lip)} rx="${lip[3] / 2}" fill="${mossOnDark}"/>` +
+    (edge ? `<rect ${box(edge)} fill="${drop.slotLight}"/>` : '') +
+    `</g><rect x="${o + 0.5}" y="${o + 0.5}" width="${side - 1}" height="${side - 1}" rx="${+(rx - 0.4).toFixed(3)}" fill="none" stroke="#FFFFFF" stroke-opacity="0.15"/></svg>`
   );
 }
 
@@ -501,12 +508,18 @@ const dropMark =
   `<g clip-path="url(#c)"><path fill-rule="evenodd" transform="rotate(-15 128 116)" d="M108 66h40a28 28 0 0 1 28 28v40a28 28 0 0 1-28 28h-40a28 28 0 0 1-28-28V94a28 28 0 0 1 28-28zM128 98a16 16 0 1 0 0 32a16 16 0 1 0 0-32z"/></g>` +
   `<rect x="32" y="166" width="192" height="28" rx="14"/></svg>\n`;
 
-/** The one-colour small cut on the 16 grid: no hole, the tile tipped 30°, one lip. */
-const dropMarkSmall =
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">` +
-  `<defs><clipPath id="c"><rect width="16" height="9"/></clipPath></defs>` +
-  `<g clip-path="url(#c)"><rect x="5" y="4" width="6" height="6" rx="1.5" transform="rotate(-30 8 7)"/></g>` +
-  `<rect x="2" y="10" width="12" height="2" rx="1"/></svg>\n`;
+/** The one-colour small cuts, on the 16 and 32 grids: no hole, the tile tipped 20°, the back lip, the front lip. */
+function dropMarkSmall(n) {
+  const { glyph: [gx, gy, gs, gr, cx, cy], backLip: [bx, by, bw], lip: [lx, ly, lw, lh] } = dropSmallCuts[n];
+  const [clipH, backH] = n === 16 ? [9, 1] : [18, 2];
+  return (
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${n} ${n}"><title>Drop</title>` +
+    `<defs><clipPath id="c"><rect width="${n}" height="${clipH}"/></clipPath></defs>` +
+    `<rect x="${bx}" y="${by}" width="${bw}" height="${backH}"/>` +
+    `<g clip-path="url(#c)"><rect x="${gx}" y="${gy}" width="${gs}" height="${gs}" rx="${gr}" transform="rotate(-20 ${cx} ${cy})"/></g>` +
+    `<rect x="${lx}" y="${ly}" width="${lw}" height="${lh}" rx="${lh / 2}"/></svg>\n`
+  );
+}
 
 /** Every slot of a macOS .iconset. */
 const iconset = [
@@ -528,7 +541,8 @@ write('apps/drop/icon.svg', dropIcon());
 write('apps/drop/icon-small.svg', dropSmallIcon(32));
 write('apps/drop/icon-small-16.svg', dropSmallIcon(16));
 write('apps/drop/mark.svg', dropMark);
-write('apps/drop/mark-small.svg', dropMarkSmall);
+write('apps/drop/mark-small.svg', dropMarkSmall(16));
+write('apps/drop/mark-small-32.svg', dropMarkSmall(32));
 for (const [name, side] of iconset) {
   write(`apps/drop/Drop.iconset/${name}`, png(dropAt(side), side));
 }

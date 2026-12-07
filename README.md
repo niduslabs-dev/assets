@@ -61,7 +61,7 @@ The studio's logo, icons, social images, store art and design tokens.
 
 **`apps/drop/`**
 
-- Files: `icon.svg`, `icon-small.svg` (32 cut), `icon-small-16.svg`, `Drop.iconset/` (every macOS size), `Drop.icns`, `mark.svg` and `mark-small.svg` (one colour).
+- Files: `icon.svg`, `icon-small.svg` (32 cut), `icon-small-16.svg`, `Drop.iconset/` (every macOS size), `Drop.icns`, `mark.svg`, `mark-small.svg` (16) and `mark-small-32.svg` (one colour).
 - Use: Drop's app icon. See [App icons](#app-icons).
 
 **`apps/pane/`**
@@ -100,8 +100,8 @@ The studio's logo, icons, social images, store art and design tokens.
 
 - Icon: "The Slot": an app tile with a moss seed, tipped 15°, sinks into a glowing moss slot on an ink ground, on Apple's 1024 grid.
 - Drawn in `scripts/build.mjs` (`dropArt`).
-- 32 px and 16 px have their own pixel-grid cuts (`icon-small.svg`, `icon-small-16.svg`): no seed, the tile tipped 30°, one lip.
-- One colour: `mark.svg` (the seed is a hole), `mark-small.svg` for 32 px and below.
+- 32 px and 16 px have their own pixel-grid cuts (`icon-small.svg`, `icon-small-16.svg`): no seed, the tile tipped 20° over a dark well, a back lip and the front lip.
+- One colour: `mark.svg` (the seed is a hole), `mark-small.svg` (16 grid) and `mark-small-32.svg` (32 grid) for 32 px and below.
 - `npm run build` packs `Drop.icns` (on a Mac).
 
 **Pane**
