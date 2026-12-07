@@ -63,6 +63,7 @@
 </head>
 <body>
 <div id="root"></div>
+<script src="splito-mark.generated.js"></script>
 <script>
 const q = new URLSearchParams(location.search);
 const f = q.get("f") || "1";
@@ -70,7 +71,16 @@ const play = q.get("p") === "play";
 const S = "captures/";
 /** Captures from one state: the reseeded local stack, 2026-11-22, with the Fisherman's Wharf bill added and Vikram settled. */
 const shot = (ios, and) => S + (play ? and : ios);
-const markSvg = (a, b) => `<svg class="mark" viewBox="0 0 100 100"><path d="M46 12 A34 34 0 0 0 46 80 Z" fill="${a}"/><path d="M54 20 A34 34 0 0 1 54 88 Z" fill="${b}"/></svg>`;
+/** The mark's drawn bounds fill this share of its 32 px box, centred. */
+const MARK_FILL = 0.76;
+/** SPLITO_MARK's view box, grown evenly so the mark fills MARK_FILL of a square box. */
+const markViewBox = (() => {
+  const [x, y, w, h] = SPLITO_MARK.viewBox.split(" ").map(Number);
+  const side = Math.max(w, h) / MARK_FILL;
+  return [x + w / 2 - side / 2, y + h / 2 - side / 2, side, side].join(" ");
+})();
+/** The Splito mark from splito-mark.generated.js (written by `npm run build`), its left half in `a`, its right in `b`. */
+const markSvg = (a, b) => `<svg class="mark" viewBox="${markViewBox}"><path d="${SPLITO_MARK.lead}" fill="${a}"/><path d="${SPLITO_MARK.trail}" fill="${b}"/></svg>`;
 const device = (src, extra = "") => `<div class="device" style="${extra}"><img src="${src}" alt=""></div>`;
 
 /** Frame 5: the settled card, lifted out of the capture at 1.5x its in-device size, over its own place. */

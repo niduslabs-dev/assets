@@ -25,6 +25,7 @@ import {
   splitoMark,
   splitoPlayIcon,
   splitoMarkModule,
+  splitoMarkScript,
   splitoMarkTwoTone,
   splitoSplash,
 } from './splito-icon.mjs';
@@ -413,6 +414,7 @@ write('apps/splito/splash/splash-icon.png', opaquePng(splitoSplashes.light, spli
 write('apps/splito/splash/splash-icon-dark.png', opaquePng(splitoSplashes.dark, splitoSplashes.size));
 write('apps/splito/splito-mark.svg', splitoMarkTwoTone(splitoColors));
 write('apps/splito/splito-mark.generated.ts', splitoMarkModule());
+write('apps/splito/store-art/splito-mark.generated.js', splitoMarkScript());
 
 // Drop: the macOS app icon ("The Slot"), drawn on Apple's 1024 grid.
 
