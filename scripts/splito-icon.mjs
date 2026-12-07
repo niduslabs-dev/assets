@@ -1,16 +1,16 @@
 /**
  * Splito's app icon, "Split coin": two half discs, flat sides facing, slid apart and offset
  * vertically, white on the left and lilac on the right, on Splito's purple ground. Dark mode
- * puts the halves in the caller's dark colours (night lilac and lilac) on the caller's dark ground
- * (Splito's dark page background), flat under the studio's subtle sheen.
+ * puts the halves in the caller's dark colours (night lilac and lilac) and leaves the ground to
+ * iOS; the dark previews draw iOS's own dark ground (the caller's three stops) behind them.
  *
  * One geometry (the mark on a 256 grid) feeds every file: the flat one-colour mark, the depth
  * icon on Apple's 1024 grid (light and dark; every small size is this icon scaled down), the flat layers
  * and the Icon Composer `.icon` for iOS, the iOS PNG fallbacks, Android's adaptive layers and
- * themed-icon layer, and the Play Store 512.
+ * themed-icon layer, the Play Store 512, and the splash images.
  *
  * Callers pass the colours from tokens.json; nothing here reads files:
- * `{ purple, lilac, white, dark: { ground, left, right } }`.
+ * `{ purple, lilac, white, dark: { ground: [top, middle, bottom], left, right } }`.
  */
 
 /**
@@ -69,6 +69,19 @@ const LEFT = halfDisc(128 - MARK.gap / 2, 128 - MARK.dy, MARK.R, MARK.fillet, -1
 const RIGHT = halfDisc(128 + MARK.gap / 2, 128 + MARK.dy, MARK.R, MARK.fillet, 1);
 const MARK_H = 2 * (MARK.dy + MARK.R);
 
+/**
+ * The mark's drawn bounds on its 256 grid, centred on 128: the round sides set the width, and
+ * the top of the left half's corner fillet (and the bottom of the right one's) sets the height.
+ */
+const BOUNDS = (() => {
+  const reach = Math.sqrt((MARK.R - MARK.fillet) ** 2 - MARK.fillet ** 2) + MARK.fillet;
+  const width = 2 * MARK.R + MARK.gap;
+  const height = 2 * (MARK.dy + reach);
+  return { x: 128 - width / 2, y: 128 - height / 2, width, height };
+})();
+
+const boundsViewBox = () => [BOUNDS.x, BOUNDS.y, BOUNDS.width, BOUNDS.height].map(f).join(' ');
+
 /** The transform that centres the mark on (cx, cy) at the given height, and its scale. */
 function place(cx, cy, height) {
   const k = height / MARK_H;
@@ -87,8 +100,8 @@ const flatGround = (colour, sheen = true) => ({ stops: [colour, colour, colour],
 /** The light ground: Splito's brand purple, flat, under the sheen. */
 const lightGround = (c) => flatGround(c.purple);
 
-/** The dark ground: the caller's dark colour, flat, under the sheen. */
-const darkGround = (c) => flatGround(c.dark.ground);
+/** The dark ground for previews: iOS's own dark ground, as the caller's three stops, with no sheen of ours. */
+const darkGround = (c) => ({ stops: c.dark.ground, sheen: false });
 
 function groundDefs(id, ground) {
   const [top, mid, bottom] = ground.stops;
@@ -147,7 +160,7 @@ export const splitoIcon = (c) => svg(1024, 1024, appleTile('s', depthArt(c, 's',
 
 const darkHalves = (c) => [c.dark.left, c.dark.right];
 
-/** The depth icon in dark mode: the dark halves on the dark ground, a deeper contact shadow and a brighter rim. */
+/** The depth icon in dark mode, as iOS shows it: the dark halves on iOS's dark ground, a deeper contact shadow and a brighter rim. */
 export const splitoIconDark = (c) =>
   svg(1024, 1024, appleTile('n', depthArt(c, 'n', { ground: darkGround(c), halves: darkHalves(c), shadow: 0.5 }), 0.14));
 
@@ -160,9 +173,10 @@ const [IOS_TR] = place(512, 507, 1024 * HEIGHT_SHARE);
 const layer = (d, fill) => svg(1024, 1024, `<g transform="${IOS_TR}"><path d="${d}" fill="${fill}"/></g>`);
 
 /**
- * The flat layers on the iOS 1024 canvas, for Icon Composer: the backgrounds (light and dark,
- * for reference; the `.icon` sets its ground as a fill), and each half on transparent, with the
- * left half's dark-mode colour. The right half is lilac in both modes.
+ * The flat layers on the iOS 1024 canvas, for Icon Composer: the backgrounds (for reference: the
+ * `.icon` sets the light ground as a fill and has none in dark, where iOS draws the dark one shown
+ * here), and each half on transparent, with the left half's dark-mode colour. The right half is
+ * lilac in both modes.
  */
 export function splitoLayers(c) {
   const background = (id, ground) => svg(1024, 1024, `<defs>${groundDefs(id, ground)}</defs><rect width="1024" height="1024" fill="url(#${id}g)"/>`);
@@ -182,26 +196,24 @@ function icColour(hex) {
 }
 
 /**
- * The Icon Composer document (`icon.json`). The ground is the fill, solid: Splito's brand
- * purple in light, the dark ground in dark.
+ * The Icon Composer document (`icon.json`). The ground is the fill: Splito's brand purple,
+ * solid, in light; none in dark, so iOS draws its own dark ground.
  * The two halves are one group of flat SVG layers with Liquid Glass, the system's specular
- * highlight and a neutral shadow; in dark the left half is filled with its dark colour. Tinted and
- * clear appearances are derived by the system from these layers.
+ * highlight and a neutral shadow. In dark each half is filled with its dark colour, so iOS
+ * doesn't darken them. Tinted and clear appearances are derived by the system from these layers.
  */
 export function splitoIconComposer(c) {
+  const darkFill = (hex) => [{ appearance: 'dark', value: { solid: icColour(hex) } }];
   const doc = {
-    'fill-specializations': [
-      { value: { solid: icColour(c.purple) } },
-      { appearance: 'dark', value: { solid: icColour(c.dark.ground) } },
-    ],
+    'fill-specializations': [{ value: { solid: icColour(c.purple) } }, { appearance: 'dark', value: 'none' }],
     groups: [
       {
         layers: [
-          { glass: true, 'image-name': 'right.svg', name: 'right' },
+          { glass: true, 'image-name': 'right.svg', 'fill-specializations': darkFill(c.dark.right), name: 'right' },
           {
             glass: true,
             'image-name': 'left.svg',
-            'fill-specializations': [{ appearance: 'dark', value: { solid: icColour(c.dark.left) } }],
+            'fill-specializations': darkFill(c.dark.left),
             name: 'left',
           },
         ],
@@ -250,3 +262,49 @@ export function splitoAndroid(c) {
 
 /** The Play Store icon: the depth art, full square with no tile or tile shadow (Play masks it). */
 export const splitoPlayIcon = (c) => svg(512, 512, depthArt(c, 'p', { ground: lightGround(c), size: 512 }));
+
+/**
+ * The splash image's square canvas in px, and the height of the mark's drawn bounds on it,
+ * centred (61 to 451, as the earlier splash). The app's launch cover draws `SplitoMark` at
+ * this share of the image (`splashMarkShare`), so the two line up exactly.
+ */
+const SPLASH = { size: 512, markHeight: 390 };
+
+/**
+ * The splash images: the flat mark on a solid ground, light (purple and lilac on the light
+ * ground) and dark (the dark halves on the dark splash ground). Callers pass both grounds:
+ * `{ light, dark }`.
+ */
+export function splitoSplash(c, grounds) {
+  const [tr] = place(SPLASH.size / 2, SPLASH.size / 2, (SPLASH.markHeight * MARK_H) / BOUNDS.height);
+  const art = (ground, a, b) => svg(SPLASH.size, SPLASH.size, `<rect width="${SPLASH.size}" height="${SPLASH.size}" fill="${ground}"/>` + halves(tr, a, b));
+  return {
+    light: art(grounds.light, c.purple, c.lilac),
+    dark: art(grounds.dark, c.dark.left, c.dark.right),
+    size: SPLASH.size,
+  };
+}
+
+/** The two-tone mark cropped to its drawn bounds, in the caller's brand colours (the app's `splito-mark.svg`). */
+export const splitoMarkTwoTone = (c) =>
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${boundsViewBox()}"><path d="${LEFT}" fill="${c.purple}"/><path d="${RIGHT}" fill="${c.lilac}"/></svg>\n`;
+
+/**
+ * The mark's geometry as a TypeScript module for Splito's code (`@splito/shared`): the view box
+ * cropped to its drawn bounds, and each half's path. Drawn into a square box with the default
+ * aspect ratio, it fills the box's height and is centred, as on the splash image.
+ */
+export function splitoMarkModule() {
+  return (
+    `// Generated by scripts/splito-icon.mjs in the assets repo (npm run build). Do not edit.\n` +
+    `// Copy apps/splito/splito-mark.generated.ts into Splito's packages/shared/src/.\n\n` +
+    `/** The Splito mark: two half discs, flat sides facing, slid apart. Its view box is the mark's drawn bounds. */\n` +
+    `export const splitoMarkGeometry = {\n` +
+    `  viewBox: "${boundsViewBox()}",\n` +
+    `  /** The leading (left) half. */\n` +
+    `  lead: "${LEFT}",\n` +
+    `  /** The trailing (right) half. */\n` +
+    `  trail: "${RIGHT}",\n` +
+    `} as const;\n`
+  );
+}

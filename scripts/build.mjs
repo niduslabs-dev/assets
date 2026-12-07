@@ -24,11 +24,12 @@ import {
   splitoLayers,
   splitoMark,
   splitoPlayIcon,
+  splitoMarkModule,
+  splitoMarkTwoTone,
+  splitoSplash,
 } from './splito-icon.mjs';
 import { shelfIcon, shelfMark, shelfWebIcon } from './shelf-icon.mjs';
 import { loadBrandTokens } from './tokens/brand.mjs';
-import { rgba } from './tokens/model.mjs';
-import { generate, paletteInputs } from './tokens/palette.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const tokens = loadBrandTokens(join(root, 'tokens.json'));
@@ -376,20 +377,21 @@ write('stores/google-play-icon-512.png', opaquePng(icon(512, { ground: ink, colo
 
 // Splito: the app icon ("Split coin"), drawn in scripts/splito-icon.mjs: the depth icon (every size,
 // 16 px included, is it scaled down), the one-colour mark, the Icon Composer `.icon` and its layers,
-// the iOS PNG fallbacks, Android's adaptive layers and the Play icon. The screenshots and the feature
-// graphic come from apps/splito/store-art (npm run render:splito).
+// the iOS PNG fallbacks, Android's adaptive layers, the Play icon and the splash images. The screenshots
+// and the feature graphic come from apps/splito/store-art (npm run render:splito).
 const splitoTokens = tokens.apps.splito.color;
-/** Splito's dark page background (`background` in its dark palette), the icon's dark-mode ground. */
-const splitoDarkBackground = (() => {
-  const input = paletteInputs(tokensRaw).splito;
-  const { r, g, b, a } = generate(input).roles[input.roleKeys.background].dark;
-  return rgba({ colorSpace: 'srgb', components: [r, g, b], alpha: a }).hex;
-})();
+/**
+ * iOS's own dark icon ground (top, middle, bottom), sampled from Icon Composer's dark rendering.
+ * The `.icon` has no dark fill, so iOS draws this; the dark previews draw it behind the halves.
+ */
+const IOS_DARK_ICON_GROUND = ['#1F1F1F', '#161617', '#0F0F0F'];
+/** The splash grounds, as in the app's expo-splash-screen config (light white, dark near-black). */
+const SPLITO_SPLASH_GROUND = { light: '#FFFFFF', dark: '#0B0C0E' };
 const splitoColors = {
   purple: splitoTokens.brandPurple,
   lilac: splitoTokens.brandLilac,
   white: splitoTokens.onPrimary,
-  dark: { ground: splitoDarkBackground, left: splitoTokens.brandNightLilac, right: splitoTokens.brandLilac },
+  dark: { ground: IOS_DARK_ICON_GROUND, left: splitoTokens.brandNightLilac, right: splitoTokens.brandLilac },
 };
 write('apps/splito/icon.svg', splitoIcon(splitoColors));
 write('apps/splito/icon-dark.svg', splitoIconDark(splitoColors));
@@ -406,6 +408,11 @@ write('apps/splito/android/foreground.png', png(splitoAdaptive.foreground, 1024)
 write('apps/splito/android/background.png', opaquePng(splitoAdaptive.background, 1024));
 write('apps/splito/android/monochrome.png', png(splitoAdaptive.monochrome, 1024));
 write('apps/splito/google-play-icon-512.png', opaquePng(splitoPlayIcon(splitoColors), 512));
+const splitoSplashes = splitoSplash(splitoColors, SPLITO_SPLASH_GROUND);
+write('apps/splito/splash/splash-icon.png', opaquePng(splitoSplashes.light, splitoSplashes.size));
+write('apps/splito/splash/splash-icon-dark.png', opaquePng(splitoSplashes.dark, splitoSplashes.size));
+write('apps/splito/splito-mark.svg', splitoMarkTwoTone(splitoColors));
+write('apps/splito/splito-mark.generated.ts', splitoMarkModule());
 
 // Drop: the macOS app icon ("The Slot"), drawn on Apple's 1024 grid.
 

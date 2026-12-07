@@ -7,9 +7,7 @@
     },
     {
       "appearance": "dark",
-      "value": {
-        "solid": "srgb:0.05098,0.05098,0.05490,1.00000"
-      }
+      "value": "none"
     }
   ],
   "groups": [
@@ -18,6 +16,14 @@
         {
           "glass": true,
           "image-name": "right.svg",
+          "fill-specializations": [
+            {
+              "appearance": "dark",
+              "value": {
+                "solid": "srgb:0.78824,0.76471,1.00000,1.00000"
+              }
+            }
+          ],
           "name": "right"
         },
         {
