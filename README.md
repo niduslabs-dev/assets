@@ -53,6 +53,11 @@ The studio's logo, icons, social images, store art and design tokens.
 - Use: Splito's store listing.
 - All 24-bit RGB, no alpha. See [Splito's store art](#splitos-store-art).
 
+**`apps/splito/` (app icon)**
+
+- Files: `icon.svg` and `icon-dark.svg` (1024, Apple's grid), `mark.svg` (one colour), `layers/` (flat layers), `Splito.icon/` (Icon Composer), `ios/` (1024 PNG fallbacks: light, dark, tinted), `android/` (adaptive foreground, background, monochrome), `google-play-icon-512.png`.
+- Use: Splito's app icon; the app copies `Splito.icon/` and `android/`. See [App icons](#app-icons).
+
 **`apps/splito/store-art/`**
 
 - Files: `art.html`, `captures/` (real iOS and Android captures), `fonts/` (Manrope, JetBrains Mono; OFL), `splito-wordmark.svg`.
@@ -140,10 +145,16 @@ The studio's logo, icons, social images, store art and design tokens.
 - `favicon-32.png` is the fallback for browsers without SVG favicons: the mark on the solid ink favicon tile (as `web/favicon.*`), so it reads on light and dark tab bars.
 - `apple-touch-icon.png` (180), `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`: the mark on a full ink square (as `web/icon-*`); the maskable one keeps the mark inside the safe zone.
 
-**Splito (Play icon)**
+**Splito**
 
-- Icon: redrawn from the app's shapes.
-- Made by `npm run build`.
+- Icon: "Split coin": two half discs, flat sides facing, slid apart and offset, white and lilac on Splito's flat brand purple (`brandPurple`, as the icon before it).
+- Dark mode: lilac halves (`brandNightLilac`, `brandLilac`) on Splito's dark page background (`background`, dark).
+- Drawn in `scripts/splito-icon.mjs`; the colours and the dark ground are set in `build.mjs`.
+- Every size, 16 px included, is the full icon scaled down: no separate small drawings.
+- `Splito.icon/`: the Icon Composer file for iOS. The ground is its fill (flat brand purple; dark: the dark background), the halves are flat SVG layers with Liquid Glass. Tinted and clear come from the system.
+- Check it with Icon Composer's `ictool` (`…/Icon Composer.app/Contents/Executables/ictool Splito.icon --export-image --rendition Dark …`) or `xcrun actool`.
+- `ios/`: PNG fallbacks for an asset catalog; the app uses the `.icon`. The dark PNG has no ground, as Apple's dark icon spec asks.
+- `android/`: the adaptive layers on the 108 dp canvas, the mark inside the 66 dp safe circle; `monochrome.png` is the themed icon.
 
 ## Colours
 

@@ -14,8 +14,21 @@ import opentype from 'opentype.js';
 
 import { keysIcon, keysMark, keysSmallIcon, keysSmallMark, keysWebIcon } from './keys-icon.mjs';
 import { paneIcon, paneLayers, paneMark, paneMarkSmall, paneSmallIcon } from './pane-icon.mjs';
+import {
+  splitoAndroid,
+  splitoIcon,
+  splitoIconComposer,
+  splitoIconComposerAssets,
+  splitoIconDark,
+  splitoIosPngs,
+  splitoLayers,
+  splitoMark,
+  splitoPlayIcon,
+} from './splito-icon.mjs';
 import { shelfFavicon, shelfFlat48, shelfIcon, shelfMark, shelfSmallIcon, shelfWebIcon } from './shelf-icon.mjs';
 import { loadBrandTokens } from './tokens/brand.mjs';
+import { rgba } from './tokens/model.mjs';
+import { generate, paletteInputs } from './tokens/palette.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const tokens = loadBrandTokens(join(root, 'tokens.json'));
@@ -361,29 +374,38 @@ write('social/github-social-preview.png', png(socialCard(1280, 640), 1280));
 write('stores/google-play-header.png', opaquePng(banner(4096, 2304), 4096));
 write('stores/google-play-icon-512.png', opaquePng(icon(512, { ground: ink, colors: dark, share: 0.5 }), 512));
 
-// Splito: the Play icon, drawn from the app icon's own shapes. The screenshots and the
-// feature graphic come from apps/splito/store-art (npm run render:splito).
-const splito = tokens.apps.splito;
-
-/**
- * Splito's mark in the icon's 1024 box: two half-discs, white on the left and
- * lilac on the right, offset down and apart. Its bounds run 270–754 both ways.
- */
-const splitoMark =
-  `<path d="M486 270 A216 216 0 0 0 486 702 Z" fill="${splito.color.onPrimary}"/>` +
-  `<path d="M538 322 A216 216 0 0 1 538 754 Z" fill="${splito.color.brandLilac}"/>`;
-
-/** The Play icon: the app icon's full square; Play rounds the corners itself. */
-function splitoIcon(side) {
-  return svgDoc(
-    side,
-    side,
-    `<g transform="scale(${side / 1024})">${splitoMark}</g>`,
-    splito.color.primary,
-  );
-}
-
-write('apps/splito/google-play-icon-512.png', opaquePng(splitoIcon(512), 512));
+// Splito: the app icon ("Split coin"), drawn in scripts/splito-icon.mjs: the depth icon (every size,
+// 16 px included, is it scaled down), the one-colour mark, the Icon Composer `.icon` and its layers,
+// the iOS PNG fallbacks, Android's adaptive layers and the Play icon. The screenshots and the feature
+// graphic come from apps/splito/store-art (npm run render:splito).
+const splitoTokens = tokens.apps.splito.color;
+/** Splito's dark page background (`background` in its dark palette), the icon's dark-mode ground. */
+const splitoDarkBackground = (() => {
+  const input = paletteInputs(tokensRaw).splito;
+  const { r, g, b, a } = generate(input).roles[input.roleKeys.background].dark;
+  return rgba({ colorSpace: 'srgb', components: [r, g, b], alpha: a }).hex;
+})();
+const splitoColors = {
+  purple: splitoTokens.brandPurple,
+  lilac: splitoTokens.brandLilac,
+  white: splitoTokens.onPrimary,
+  dark: { ground: splitoDarkBackground, left: splitoTokens.brandNightLilac, right: splitoTokens.brandLilac },
+};
+write('apps/splito/icon.svg', splitoIcon(splitoColors));
+write('apps/splito/icon-dark.svg', splitoIconDark(splitoColors));
+write('apps/splito/mark.svg', splitoMark(ink));
+for (const [name, svg] of Object.entries(splitoLayers(splitoColors))) write(`apps/splito/layers/${name}.svg`, svg);
+write('apps/splito/Splito.icon/icon.json', splitoIconComposer(splitoColors));
+for (const [name, svg] of Object.entries(splitoIconComposerAssets(splitoColors))) write(`apps/splito/Splito.icon/Assets/${name}`, svg);
+const splitoIos = splitoIosPngs(splitoColors);
+write('apps/splito/ios/icon.png', opaquePng(splitoIos.light, 1024));
+write('apps/splito/ios/icon-dark.png', png(splitoIos.dark, 1024));
+write('apps/splito/ios/icon-tinted.png', opaquePng(splitoIos.tinted, 1024));
+const splitoAdaptive = splitoAndroid(splitoColors);
+write('apps/splito/android/foreground.png', png(splitoAdaptive.foreground, 1024));
+write('apps/splito/android/background.png', opaquePng(splitoAdaptive.background, 1024));
+write('apps/splito/android/monochrome.png', png(splitoAdaptive.monochrome, 1024));
+write('apps/splito/google-play-icon-512.png', opaquePng(splitoPlayIcon(splitoColors), 512));
 
 // Drop: the macOS app icon ("The Slot"), drawn on Apple's 1024 grid.
 
