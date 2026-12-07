@@ -66,12 +66,12 @@ The studio's logo, icons, social images, store art and design tokens.
 
 **`apps/drop/`**
 
-- Files: `icon.svg`, `icon-small.svg` (32 cut), `icon-small-16.svg`, `Drop.iconset/` (every macOS size), `Drop.icns`, `mark.svg`, `mark-small.svg` (16) and `mark-small-32.svg` (one colour).
+- Files: `icon.svg`, `Drop.iconset/` (every macOS size), `Drop.icns`, `mark.svg` (one colour).
 - Use: Drop's app icon. See [App icons](#app-icons).
 
 **`apps/pane/`**
 
-- Files: `icon.svg`, `icon-32.svg`, `icon-16.svg`, `png/` (1024, 512, 256, 128), `Pane.iconset/`, `Pane.icns`, `AppIcon.appiconset/`, `favicon.svg`, `favicon-32.png`, `mark.svg`, `mark-32.svg`, `mark-16.svg` (one colour), `layers/` (flat layers for Icon Composer).
+- Files: `icon.svg`, `png/` (1024, 512, 256, 128), `Pane.iconset/`, `Pane.icns`, `AppIcon.appiconset/`, `favicon.svg`, `favicon-32.png`, `mark.svg` (one colour), `layers/` (flat layers for Icon Composer).
 - Use: Pane's app icon. See [App icons](#app-icons).
 
 **`apps/shelf/`**
@@ -81,7 +81,7 @@ The studio's logo, icons, social images, store art and design tokens.
 
 **`apps/keys/`**
 
-- Files: `icon.svg`, `icon-32.svg`, `icon-16.svg`, `Keys.iconset/` (every macOS size), `Keys.icns`, `mark.svg`, `mark-32.svg`, `mark-16.svg` (one colour), `web/` (`favicon.svg`, `icon.svg`, `icon-maskable.svg`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`).
+- Files: `icon.svg`, `Keys.iconset/` (every macOS size), `Keys.icns`, `mark.svg` (one colour), `web/` (`favicon.svg`, `icon.svg`, `icon-maskable.svg`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`).
 - Use: Keys' Mac icon (the CLI's Touch ID helper) and keys.jatinkumar.dev's web icons. See [App icons](#app-icons).
 
 **`apps/artifacts/`**
@@ -105,26 +105,26 @@ The studio's logo, icons, social images, store art and design tokens.
 
 - Icon: "The Slot": an app tile with a moss seed, tipped 15°, sinks into a glowing moss slot on an ink ground, on Apple's 1024 grid.
 - Drawn in `scripts/build.mjs` (`dropArt`).
-- 32 px and 16 px have their own pixel-grid cuts (`icon-small.svg`, `icon-small-16.svg`): no seed, the tile tipped 20° over a dark well, a back lip and the front lip.
-- One colour: `mark.svg` (the seed is a hole), `mark-small.svg` (16 grid) and `mark-small-32.svg` (32 grid) for 32 px and below.
+- Every size, 16 px included, is the full icon scaled down: no separate small drawings.
+- One colour: `mark.svg` (the seed is a hole).
 - `npm run build` packs `Drop.icns` (on a Mac).
 
 **Pane**
 
 - Icon: "Behind glass": a dark phone with a moss screen, and an upright pane of glass over its lower right; under the glass the phone shows shifted up and right. On a paper tile on Apple's 1024 grid.
 - Drawn in `scripts/pane-icon.mjs`.
-- 32 px and 16 px have their own pixel-grid cuts (no camera, no sheen).
-- One colour: `mark.svg`, `mark-32.svg`, `mark-16.svg` (16 is whole pixels).
+- Every size, 16 px included, is the full icon scaled down: no separate small drawings.
+- One colour: `mark.svg`.
 - `layers/`: phone, glass, phone seen through, for an Icon Composer `.icon` (not made yet).
 - `npm run build` packs `Pane.icns` (on a Mac).
-- The favicon is the 32 px art on a tile that fills the canvas.
+- The favicon is the full icon's tile filling the canvas, scaled down.
 
 **Shelf**
 
 - Icon: "the Tick": two books lean into a tick above a shelf, the long one in Shelf's ochre (`app.shelf.color.accent`), on an ink tile.
 - Drawn in `scripts/shelf-icon.mjs`.
-- `favicon.svg`: the flat 32 cut, with a faint rim when the OS is dark.
-- `favicon.ico`: the 16 and 32 cuts, and the flat mark at 48.
+- Every size is the full icon scaled down: no separate small drawings.
+- `favicon.svg` and `favicon.ico` (16, 32, 48): the rounded tile filling the canvas, as `icon-192.png`.
 - `apple-touch-icon.png` and `icon-maskable-512.png`: the depth icon, full bleed. `icon-192.png` and `icon-512.png`: the rounded tile filling the canvas.
 
 **Keys**
@@ -132,10 +132,10 @@ The studio's logo, icons, social images, store art and design tokens.
 - Icon: the Seal with a classic keyhole: copper wax on Keys' dark ground, with a light finish (soft sheen, a shallow raised ring, the keyhole cut clean, a small soft shadow). Mirror-symmetric, nine even lobes.
 - Drawn in `scripts/keys-icon.mjs`.
 - Mac: Apple's 1024 grid with Pane's shadow and Drop's faint white edge.
-- 32 px and 16 px have their own pixel-grid cuts: flat copper wax with fewer, bigger lobes (7 and 6), the keyhole cut through (whole pixels at 16).
-- One colour: `mark.svg`, `mark-32.svg`, `mark-16.svg`.
+- Every size, 16 px included, is the full icon scaled down: no separate small drawings.
+- One colour: `mark.svg`.
 - `npm run build` packs `Keys.icns` (on a Mac).
-- Web (`web/`): `favicon.svg` is the flat 32 cut; `icon.svg`, `icon-192.png`, `icon-512.png` are the rounded tile filling the canvas; `apple-touch-icon.png` is full bleed; the maskable icons keep the seal inside the safe circle.
+- Web (`web/`): `favicon.svg` and `icon.svg`, `icon-192.png`, `icon-512.png` are the rounded tile filling the canvas; `apple-touch-icon.png` is full bleed; the maskable icons keep the seal inside the safe circle.
 - Keys copies the Mac icon and the web icons with its `scripts/sync-icon.sh`.
 
 **Artifacts**

@@ -6,8 +6,8 @@
  * outline, so the pair never reads as the copy symbol.
  *
  * One geometry (in the 100-unit tile) feeds every file: the depth icon on Apple's 1024 grid
- * (64 px and up), the 32 and 16 px cuts drawn on their own pixel grids, the web favicon, the
- * one-colour marks, and the flat layers for Icon Composer.
+ * (every size, 16 px included, is it scaled down), the web favicon (the same art filling the
+ * canvas), the one-colour mark, and the flat layers for Icon Composer.
  *
  * Callers pass the studio colours from tokens.json; nothing here reads files.
  */
@@ -169,68 +169,19 @@ export function paneMark() {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><title>Pane: behind glass</title><path fill="#000" fill-rule="evenodd" d="${d}"/></svg>\n`;
 }
 
-/** The 32 and 16 px one-colour cuts. The 16 is hand-placed whole pixels. */
-export function paneMarkSmall(n) {
-  if (n === 32) {
-    const d = monoPaths([7, 4, 11, 23, 3.5], [13, 14, 15, 4], 1, 1.5, [3, -2]);
-    return `<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32"><path fill-rule="evenodd" d="${d}"/></svg>\n`;
-  }
-  // Phone cols 2-8, glass ring cols 7-14 rows 6-13, one pixel of gap, and the phone's corner
-  // seen two pixels right inside the ring.
-  const px = [];
-  for (let r = 1; r < 5; r++) for (let c = 2; c < 9; c++) if (!(r === 1 && (c === 2 || c === 8))) px.push([c, r]);
-  for (let r = 5; r < 13; r++) for (let c = 2; c < 6; c++) px.push([c, r]);
-  for (let c = 3; c < 6; c++) px.push([c, 13]);
-  for (let c = 7; c < 15; c++) for (const r of [6, 13]) if (c !== 7 && c !== 14) px.push([c, r]);
-  for (let r = 7; r < 13; r++) for (const c of [7, 14]) px.push([c, r]);
-  for (let r = 8; r < 12; r++) for (const c of [9, 10]) if (!(c === 10 && r === 11)) px.push([c, r]);
-  const d = px.map(([c, r]) => `M${c} ${r}h1v1h-1Z`).join('');
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" shape-rendering="crispEdges"><path d="${d}"/></svg>\n`;
-}
-
 /**
- * The hand-tuned cuts, in whole pixels of their own canvas: `tile` is the tile's inset and
- * side, `phone` x, y, w, h, r, `glass` x, y, side, r, `shift` how far the phone shows moved
- * under the glass. The web favicon's tile fills the canvas and its art is a little larger.
+ * The web favicon: the full icon's tile filling the canvas (no Apple-grid margin or drop
+ * shadow), for browsers to scale down. Every size uses it; there is no separate small drawing.
  */
-export const paneSmallCuts = {
-  32: { canvas: 32, tile: [3, 26], phone: [7, 5, 11, 22, 3], glass: [13, 14, 14, 3.5], shift: [2, -2] },
-  16: { canvas: 16, tile: [1, 14], phone: [3, 2, 6, 11, 2], glass: [6, 6, 7, 2], shift: [1, -1] },
-  favicon: { canvas: 32, tile: [0, 32], phone: [6, 3, 12, 24, 3.5], glass: [13, 13, 16, 4], shift: [2, -2] },
-};
-
-/** A small cut. `cut` is a key of `paneSmallCuts`. */
-export function paneSmallIcon({ ink, moss }, cut) {
-  const { canvas: n, tile, phone: P, glass: G, shift } = paneSmallCuts[cut];
-  const [ins, side] = tile;
-  const [px, py, pw, ph, pr] = P;
-  const [gx, gy, gs, gr] = G;
-  const [dx, dy] = shift;
-  const { frame, mintBottom, edge, tint } = paneGlass;
-  const framed = ins > 0;
-  const tr = side * paneGrid.corner;
-  const b = 1;
-  let out =
-    `<svg xmlns="http://www.w3.org/2000/svg" width="${n}" height="${n}" viewBox="0 0 ${n} ${n}" role="img" aria-label="Pane">` +
-    `<defs><linearGradient id="tg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FDFDFE"/><stop offset="1" stop-color="#E4E4E7"/></linearGradient>` +
-    `<clipPath id="gc">${rect(gx, gy, gs, gs, gr)}</clipPath>` +
-    `<filter id="ts" x="-20%" y="-20%" width="140%" height="150%"><feGaussianBlur stdDeviation="${n / 64}"/></filter></defs>`;
-  if (framed) out += rect(ins, ins + n / 64, side, side, tr, 'fill="#000" opacity="0.30" filter="url(#ts)"');
-  out += rect(ins, ins, side, side, tr, 'fill="url(#tg)"');
-  if (framed) out += rect(ins + 0.5, ins + 0.5, side - 1, side - 1, tr - 0.5, `fill="none" stroke="${ink}" stroke-opacity="0.15"`);
-  out += rect(px, py, pw, ph, pr, `fill="${ink}"`);
-  out += rect(px + b, py + b, pw - 2 * b, ph - 2 * b, Math.max(pr - b, 0.5), `fill="${moss}"`);
-  // The glass: its thickness first, then the face (ground repainted, the phone shifted and
-  // pale, a light tint, a white top-left edge). No closed dark outline.
-  out += rect(gx + 1, gy + 1, gs, gs, gr, `fill="${edge}"`);
-  out +=
-    `<g clip-path="url(#gc)">${rect(ins, ins, side, side, tr, 'fill="url(#tg)"')}` +
-    rect(px + dx, py + dy, pw, ph, pr, `fill="${frame}"`) +
-    rect(px + dx + b, py + dy + b, pw - 2 * b, ph - 2 * b, Math.max(pr - b, 0.5), `fill="${mintBottom}"`) +
-    rect(gx, gy, gs, gs, gr, `fill="${tint}" fill-opacity="0.35"`) +
-    `<path d="M${gx} ${gy + gs - gr}V${gy + gr}A${gr} ${gr} 0 0 1 ${gx + gr} ${gy}H${gx + gs - gr}" fill="none" stroke="#FFFFFF" stroke-width="2"/></g>`;
-  out += rect(gx + 0.5, gy + 0.5, gs - 1, gs - 1, gr - 0.5, `fill="none" stroke="${ink}" stroke-opacity="0.18"`);
-  return out + '</svg>\n';
+export function paneWebIcon(colors, { id = 'w', size = 32 } = {}) {
+  const { corner } = paneGrid;
+  const [defs, body] = depthArt(colors, id);
+  return (
+    `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 100 100" role="img" aria-label="Pane">` +
+    `<defs>${defs}<clipPath id="${id}sq"><rect width="100" height="100" rx="${f(100 * corner)}"/></clipPath></defs>` +
+    `<g clip-path="url(#${id}sq)">${body}</g>` +
+    `<rect x="0.4" y="0.4" width="99.2" height="99.2" rx="${f(100 * corner - 0.2)}" fill="none" stroke="${colors.ink}" stroke-opacity="0.12" stroke-width="0.8"/></svg>\n`
+  );
 }
 
 /**

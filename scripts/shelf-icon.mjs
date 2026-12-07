@@ -1,8 +1,8 @@
 /**
  * Shelf's icon, "the Tick": two books lean into a tick above a shelf line, the short one
  * 45° left in paper, the long one 30° right in Shelf's ochre. One geometry feeds every file:
- * the flat one-colour mark, the 16 and 32 px pixel-grid cuts, the flat favicon, and the depth
- * icon on the studio recipe (ink ground, sheen, rim, soft shadows).
+ * the flat one-colour mark and the depth icon on the studio recipe (ink ground, sheen, rim, soft
+ * shadows). Every size, the favicon and the .ico's frames included, is the depth icon scaled down.
  *
  * Callers pass the colours from tokens.json (`ink`, `paper`, and `accent` / `accentOnDark`,
  * Shelf's ochre light and dark); nothing here reads files.
@@ -141,53 +141,6 @@ const svg = (size, body) =>
 /** The one-colour mark on a 256 canvas, black, for themed and tinted icons, monochrome web and print. */
 export function shelfMark() {
   return svg(256, `<title>Shelf</title><g transform="${placed(256, 0.8, 0.01).tr}">${flatGlyph('#000', '#000')}</g>`) + '\n';
-}
-
-/** The 16 px cut: whole-pixel shelf, a clear row above it, books about 2 px thick. */
-function glyph16(ink, acc) {
-  const s = new Book([5.6, 10.0], -45, 2.2, 4.6, 0.6);
-  const l = new Book([9.9, 10.0], 30, 2.2, 7.6, 0.6);
-  return `<path fill="${ink}" d="${s.path()}"/><path fill="${acc}" d="${l.path()}"/><rect fill="${ink}" x="3" y="11" width="10" height="1" rx="0.5"/>`;
-}
-
-function glyph32(ink, acc) {
-  const s = new Book([10.9, 20.0], -45, 4.0, 9.6, 1.2);
-  const l = new Book([19.4, 20.0], 30, 4.0, 15.6, 1.2);
-  return `<path fill="${ink}" d="${s.path()}"/><path fill="${acc}" d="${l.path()}"/><rect fill="${ink}" x="7" y="22" width="18" height="2" rx="1"/>`;
-}
-
-/** The small cuts, drawn on their own pixel grids: tile 14 at 1,1 (16) or 26 at 3,3 (32). */
-export function shelfSmallIcon({ ink, paper, accentOnDark }, canvas) {
-  const [tile, rx, glyph] = canvas === 16 ? [14, 3.136, glyph16] : [26, 5.824, glyph32];
-  const o = (canvas - tile) / 2;
-  const sh = canvas === 16 ? 0.25 : 0.5;
-  const body =
-    `<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${groundTop}"/><stop offset="1" stop-color="${ink}"/></linearGradient>` +
-    `<filter id="s" x="-20%" y="-20%" width="140%" height="150%"><feGaussianBlur stdDeviation="${sh}"/></filter></defs>` +
-    `<rect x="${f(o)}" y="${f(o + sh)}" width="${tile}" height="${tile}" rx="${rx}" fill="#000" opacity="0.3" filter="url(#s)"/>` +
-    `<rect x="${f(o)}" y="${f(o)}" width="${tile}" height="${tile}" rx="${rx}" fill="url(#g)"/>` +
-    glyph(paper, accentOnDark) +
-    `<rect x="${f(o + 0.5)}" y="${f(o + 0.5)}" width="${tile - 1}" height="${tile - 1}" rx="${f(rx - 0.5)}" fill="none" stroke="#FFFFFF" stroke-opacity="0.15"/>`;
-  return svg(canvas, body);
-}
-
-/** favicon.svg: the flat 32 cut with no blur, and a faint rim only when the OS is dark. */
-export function shelfFavicon({ ink, paper, accentOnDark }) {
-  return svg(
-    32,
-    '<style>.r{stroke:#FFFFFF;stroke-opacity:0}@media (prefers-color-scheme:dark){.r{stroke-opacity:.22}}</style>' +
-      `<rect x="1" y="1" width="30" height="30" rx="6.72" fill="${ink}"/>` +
-      glyph32(paper, accentOnDark) +
-      '<rect class="r" x="1.5" y="1.5" width="29" height="29" rx="6.2" fill="none"/>',
-  );
-}
-
-/** The .ico's 48 frame: the full mark, flat, on the tile. */
-export function shelfFlat48({ ink, paper, accentOnDark }) {
-  return svg(
-    48,
-    `<rect x="1" y="1" width="46" height="46" rx="10.3" fill="${ink}"/><g transform="translate(1 1) scale(${(46 / 48).toFixed(5)})"><g transform="${placed(48, 0.62, 0.01).tr}">${flatGlyph(paper, accentOnDark)}</g></g>`,
-  );
 }
 
 const edge = (b, side, t0, t1) => {

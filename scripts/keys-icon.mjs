@@ -3,11 +3,9 @@
  * (V2: broad soft sheen, a shallow raised ring, the keyhole cut clean, a small soft shadow).
  *
  * - `keysIcon()`: the macOS icon on the studio's Mac recipe (Apple's 1024 grid, Pane's drop shadow, Drop's faint
- *   white edge). Used from 64 px up.
- * - `keysSmallIcon(32)`, `keysSmallIcon(16)`: their own pixel-grid cuts, flat copper wax with fewer, bigger lobes
- *   and the keyhole cut through to the ground (whole pixels at 16).
- * - `keysMark()`, `keysSmallMark(cut)`: one colour (black, the keyhole a hole).
- * - `keysWebIcon(kind)`: the web icons in a 100 box: 'tile' (the rounded tile filling the canvas), 'touch' (full
+ *   white edge). Every size, 16 px included, is it scaled down.
+ * - `keysMark()`: one colour (black, the keyhole a hole).
+ * - `keysWebIcon(kind)`: the web icons (the favicon too) in a 100 box: 'tile' (the rounded tile filling the canvas), 'touch' (full
  *   bleed, iOS rounds it), 'maskable' (full bleed, the seal inside the 80% safe circle).
  *
  * The seal is mirror-symmetric: nine even lobes. Colours are the icon's own shading, not tokens.
@@ -20,14 +18,12 @@ export const keysGrid = { canvas: 1024, inset: 100, art: 824, corner: 0.224 };
 const shadow = { dy: 16, blur: 16, opacity: 0.3 };
 
 /** Drop's edge on a dark tile, in the 100-unit tile: a white hairline. */
-const edge = { opacity: 0.14, opacity16: 0.16, width: 1.2 };
+const edge = { opacity: 0.14, width: 1.2 };
 
-/** Keys' ground, the flat wax of the small cuts, and the V2 finish's shading stops. */
+/** Keys' ground and the V2 finish's shading stops. */
 const colour = {
   groundTop: '#1a1612',
   ground: '#0f0d0b',
-  waxLight: '#c96c37',
-  waxDark: '#7d3b14',
   wax: ['#e8915a', '#c06b36', '#9a4f24'],
   ring: ['#ffd8be', '#cc7641', '#84401a'],
   floor: ['#c9743f', '#a6592a'],
@@ -203,50 +199,4 @@ export function keysMark() {
   const { cx, cy, r, lobes, hole } = mark;
   const d = seal(cx, cy, r, lobes) + keyhole(cx, hole.hy, hole.r, hole.w0, hole.w1, hole.yb);
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><path fill="#000" fill-rule="evenodd" d="${d}"/></svg>\n`;
-}
-
-/**
- * The small cuts on their own pixel grid: tile inset and side, the seal (centre, radius, fewer and deeper lobes),
- * the keyhole, and the shadow blur. 32 has a round head and a tapered slot; 16 is whole pixels.
- */
-const small = {
-  32: {
-    inset: 3,
-    side: 26,
-    seal: [16, 16, 9.7, { lobes: 7, depth: 0.085, per: 10 }],
-    hole: 'M13 14A3 3 0 1 1 19 14A3 3 0 0 1 17 16.83L18.5 21H13.5L15 16.83A3 3 0 0 1 13 14Z',
-    blur: 0.5,
-    edge: edge.opacity,
-  },
-  16: {
-    inset: 1,
-    side: 14,
-    seal: [8, 8, 5.3, { lobes: 6, depth: 0.13, per: 12 }],
-    hole: 'M7 4h2v1h1v2h-1v2h1v2h-4v-2h1v-2h-1v-2h1z',
-    blur: 0.25,
-    edge: edge.opacity16,
-  },
-};
-
-/** The 32 or 16 px cut. */
-export function keysSmallIcon(cut) {
-  const { inset, side, seal: s, hole, blur, edge: rim } = small[cut];
-  const r = side * keysGrid.corner;
-  return (
-    `<svg xmlns="http://www.w3.org/2000/svg" width="${cut}" height="${cut}" viewBox="0 0 ${cut} ${cut}">` +
-    `<defs><filter id="ts" x="-20%" y="-20%" width="140%" height="150%"><feGaussianBlur stdDeviation="${blur}"/></filter>` +
-    `<linearGradient id="tg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${colour.groundTop}"/><stop offset="1" stop-color="${colour.ground}"/></linearGradient>` +
-    `<linearGradient id="wx" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${colour.waxLight}"/><stop offset="1" stop-color="${colour.waxDark}"/></linearGradient></defs>` +
-    `<rect x="${inset}" y="${inset + blur}" width="${side}" height="${side}" rx="${f(r)}" fill="#000" opacity="${shadow.opacity}" filter="url(#ts)"/>` +
-    `<rect x="${inset}" y="${inset}" width="${side}" height="${side}" rx="${f(r)}" fill="url(#tg)"/>` +
-    `<path d="${seal(...s)}" fill="url(#wx)"/><path d="${hole}" fill="${colour.ground}"/>` +
-    `<rect x="${inset + 0.5}" y="${inset + 0.5}" width="${side - 1}" height="${side - 1}" rx="${f(r - 0.5)}" fill="none" stroke="#fff" stroke-opacity="${rim}"/>` +
-    `</svg>\n`
-  );
-}
-
-/** The 32 or 16 px cut in one colour, black, the keyhole a hole. */
-export function keysSmallMark(cut) {
-  const { seal: s, hole } = small[cut];
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${cut}" height="${cut}" viewBox="0 0 ${cut} ${cut}"><path fill="#000" fill-rule="evenodd" d="${seal(...s)}${hole}"/></svg>\n`;
 }
