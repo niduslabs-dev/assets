@@ -1,13 +1,13 @@
 /**
- * Pane's macOS app icon, "Phone behind glass": an Android phone with a moss screen, and a
- * clear tilted pane of glass over its corner. Under the glass the phone is drawn a second
- * time, paler and shifted, which is how the sheet refracts without blend modes. The Nidus
- * seed sits on the glass.
+ * Pane's macOS app icon, "Behind glass": a dark phone with a moss screen, and an upright
+ * square pane of glass over its lower right. Under the glass the phone shows again, paler
+ * and shifted up and right, which is how the slab refracts without blend modes. The phone is
+ * a real phone (about 1 to 2.2, one camera hole) and the glass a clear slab, never an
+ * outline, so the pair never reads as the copy symbol.
  *
- * Three cuts. `full` is drawn in a 100-unit tile on Apple's 1024 grid and is used from
- * 64 px up. `cut32` and `cut16` are drawn straight on their own pixel grids, every edge on
- * a whole pixel: the pane stands straight, the camera, buttons and gesture bar go, and the
- * 16 px cut drops the seed, which is noise at that size.
+ * One geometry (in the 100-unit tile) feeds every file: the depth icon on Apple's 1024 grid
+ * (64 px and up), the 32 and 16 px cuts drawn on their own pixel grids, the web favicon, the
+ * one-colour marks, and the flat layers for Icon Composer.
  *
  * Callers pass the studio colours from tokens.json; nothing here reads files.
  */
@@ -15,158 +15,238 @@
 /** Apple's macOS icon grid: artwork 824 square at 100,100 in a 1024 canvas. */
 export const paneGrid = { canvas: 1024, inset: 100, art: 824, corner: 0.224 };
 
-/**
- * Where the phone and pane sit in the 100-unit tile. They are drawn at their round 3
- * positions, then scaled about the pair's own box and moved so the box centre lands on
- * `centre`: right of the tile's centre because the dark phone carries the left side.
- */
-export const paneLayout = {
-  phone: { x: 24, y: 13, w: 36, h: 70, r: 9, bezel: 2.4 },
-  sheet: { x: 39, y: 35, side: 48, r: 11, tilt: 8 },
-  seed: { x: 70, y: 68, r: 4.6 },
-  scale: 1.15,
-  centre: { x: 51.5, y: 50 },
-};
-
-/** The glass's own colours: the phone seen through the sheet. Pane's, not studio tokens. */
+/** The phone seen through the glass, and the ground's shading. Pane's drawing colours, not studio tokens. */
 export const paneGlass = {
-  frame: '#6F7F7A',
-  mintTop: '#C4E6D4',
-  mintBottom: '#93CDB0',
-  camera: '#33443C',
+  frame: '#5F756C',
+  mintTop: '#BCE5CD',
+  mintBottom: '#84C5A2',
+  camera: '#3E5249',
+  edge: '#8DA99B',
+  tint: '#E8F6EF',
+  shade: '#0E2A1E',
 };
 
-const hex = (n) => Math.round(n).toString(16).padStart(2, '0').toUpperCase();
+/** Where the phone and glass sit in the 100-unit tile. */
+export const paneLayout = {
+  phone: { x: 19, y: 12, w: 33, h: 72, r: 8.5, bezel: 2.3 },
+  glass: { x: 38, y: 46, s: 43, r: 10 },
+  /** How far the phone shows shifted under the glass. */
+  shift: [4.6, -3.0],
+  camera: { dy: 5.4, r: 1.45 },
+};
 
-/** `a` moved `t` of the way to `b`, both #RRGGBB. */
-export function mix(a, b, t) {
-  const p = (c, i) => parseInt(c.slice(1 + i * 2, 3 + i * 2), 16);
-  return '#' + [0, 1, 2].map((i) => hex(p(a, i) + (p(b, i) - p(a, i)) * t)).join('');
+/** A number in SVG: rounded to three decimals, no trailing zeros. */
+const f = (v) => String(Number(v.toFixed(3)));
+
+const rect = (x, y, w, h, r, rest = '') => `<rect x="${f(x)}" y="${f(y)}" width="${f(w)}" height="${f(h)}" rx="${f(r)}" ${rest}/>`;
+
+const rr = (x, y, w, h, r) =>
+  `M${f(x + r)} ${f(y)}H${f(x + w - r)}A${f(r)} ${f(r)} 0 0 1 ${f(x + w)} ${f(y + r)}V${f(y + h - r)}` +
+  `A${f(r)} ${f(r)} 0 0 1 ${f(x + w - r)} ${f(y + h)}H${f(x + r)}A${f(r)} ${f(r)} 0 0 1 ${f(x)} ${f(y + h - r)}` +
+  `V${f(y + r)}A${f(r)} ${f(r)} 0 0 1 ${f(x + r)} ${f(y)}Z`;
+
+function phone(id, frameFill, screenFill, cam, { dx = 0, dy = 0, gloss = true } = {}) {
+  const p = paneLayout.phone;
+  const x = p.x + dx;
+  const y = p.y + dy;
+  const b = p.bezel;
+  let s = rect(x, y, p.w, p.h, p.r, `fill="${frameFill}"`);
+  s += rect(x + b, y + b, p.w - 2 * b, p.h - 2 * b, p.r - b + 0.3, `fill="${screenFill}"`);
+  if (gloss) s += rect(x + b, y + b, p.w - 2 * b, (p.h - 2 * b) * 0.42, p.r - b + 0.3, `fill="url(#${id}sg)"`);
+  s += `<circle cx="${f(x + p.w / 2)}" cy="${f(y + paneLayout.camera.dy)}" r="${paneLayout.camera.r}" fill="${cam}"/>`;
+  return s;
 }
 
-const rect = (x, y, w, h, r, rest) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" ${rest}/>`;
+const glassRect = (rest, dx = 0, dy = 0, grow = 0) => {
+  const g = paneLayout.glass;
+  return rect(g.x + dx - grow, g.y + dy - grow, g.s + 2 * grow, g.s + 2 * grow, g.r + grow, rest);
+};
 
-/** The tight box of the phone (with its side buttons) and the tilted sheet, before scaling. */
-export function pairBox() {
-  const { phone, sheet } = paneLayout;
-  const a = (sheet.tilt * Math.PI) / 180;
-  const half = (sheet.side / 2 - sheet.r) * (Math.cos(a) + Math.sin(a)) + sheet.r;
-  const c = { x: sheet.x + sheet.side / 2, y: sheet.y + sheet.side / 2 };
-  const x0 = Math.min(phone.x, c.x - half);
-  const y0 = Math.min(phone.y, c.y - half);
-  const x1 = Math.max(phone.x + phone.w + 1, c.x + half);
-  const y1 = Math.max(phone.y + phone.h, c.y + half);
-  return { x: x0, y: y0, w: x1 - x0, h: y1 - y0 };
-}
-
-/** The pair's box in the tile after `paneLayout.scale` and centring. */
-export function placedBox() {
-  const b = pairBox();
-  const { scale, centre } = paneLayout;
-  return { x: centre.x - (b.w * scale) / 2, y: centre.y - (b.h * scale) / 2, w: b.w * scale, h: b.h * scale };
-}
-
-function phone(id, tag, c, { buttons }) {
-  const { x, y, w, h, r, bezel } = paneLayout.phone;
-  const side = buttons
-    ? rect(x + w - 0.3, y + 15, 1.3, 7, 0.6, `fill="${c.frame}"`) + rect(x + w - 0.3, y + 25, 1.3, 12, 0.6, `fill="${c.frame}"`)
-    : '';
-  return (
-    `<linearGradient id="${id}${tag}" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stop-color="${c.top}"/><stop offset="1" stop-color="${c.bottom}"/></linearGradient>` +
-    side +
-    rect(x, y, w, h, r, `fill="${c.frame}"`) +
-    rect(x + bezel, y + bezel, w - bezel * 2, h - bezel * 2, r - bezel + 0.2, `fill="url(#${id}${tag})"`) +
-    `<circle cx="${x + w / 2}" cy="${y + 6.6}" r="1.7" fill="${c.camera}"/>` +
-    rect(x + w / 2 - 5.5, y + h - 6.2, 11, 1.5, 0.75, `fill="#FFFFFF" fill-opacity="${c.bar}"`)
-  );
-}
-
-/** The full cut's artwork in the 100-unit tile, unclipped. `id` prefixes every def. */
-function fullArt({ ink, paper, moss }, id) {
-  const { phone: p, sheet: s, seed, scale, centre } = paneLayout;
-  const box = pairBox();
-  const turn = `transform="rotate(${s.tilt} ${s.x + s.side / 2} ${s.y + s.side / 2})"`;
-  const pane = (rest, dx = 0, dy = 0, grow = 0) =>
-    rect(s.x + dx - grow, s.y + dy - grow, s.side + grow * 2, s.side + grow * 2, s.r + grow, rest);
-  const base = { frame: ink, top: mix(moss, '#FFFFFF', 0.14), bottom: mix(moss, '#000000', 0.18), camera: mix(ink, '#000000', 0.5), bar: 0.6 };
-  const lit = { frame: paneGlass.frame, top: paneGlass.mintTop, bottom: paneGlass.mintBottom, camera: paneGlass.camera, bar: 0.95 };
-  const tile =
-    `<linearGradient id="${id}tg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${mix(paper, '#FFFFFF', 0.75)}"/><stop offset="0.6" stop-color="${mix(paper, ink, 0.025)}"/><stop offset="1" stop-color="${mix(paper, ink, 0.09)}"/></linearGradient>` +
-    `<radialGradient id="${id}th" cx="0.28" cy="0.10" r="0.8"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.9"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient>` +
-    `<rect width="100" height="100" fill="url(#${id}tg)"/><rect width="100" height="100" fill="url(#${id}th)"/>`;
+function depthArt({ ink, moss }, id) {
+  const g = paneLayout.glass;
+  const ph = paneLayout.phone;
+  const { frame, mintTop, mintBottom, camera, shade } = paneGlass;
   const defs =
-    `<filter id="${id}sb" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.2"/></filter>` +
-    `<filter id="${id}pb" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.4"/></filter>` +
-    `<clipPath id="${id}pc"><rect x="${s.x}" y="${s.y}" width="${s.side}" height="${s.side}" rx="${s.r}" ${turn}/></clipPath>` +
-    `<linearGradient id="${id}pg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.55"/><stop offset="0.42" stop-color="#FFFFFF" stop-opacity="0"/><stop offset="1" stop-color="#000000" stop-opacity="0.07"/></linearGradient>` +
-    `<linearGradient id="${id}pe" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.6" stop-color="#FFFFFF" stop-opacity="0.55"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0.25"/></linearGradient>`;
-  const pair =
-    rect(p.x + 0.6, p.y + 2.6, p.w, p.h, p.r, `fill="#000" opacity="0.28" filter="url(#${id}sb)"`) +
-    phone(id, 'a', base, { buttons: true }) +
-    `<g ${turn}>${pane(`fill="#000" opacity="0.24" filter="url(#${id}pb)"`, 1.2, 2.6)}${pane('fill="#FFFFFF" fill-opacity="0.34"')}</g>` +
-    `<g clip-path="url(#${id}pc)"><g transform="translate(1.3 -1.1)">${phone(id, 'b', lit, { buttons: false })}</g></g>` +
-    `<g ${turn}>` +
-    pane(`fill="url(#${id}pg)"`) +
-    pane('fill="none" stroke="#000" stroke-opacity="0.09" stroke-width="1"', 0, 0, -0.9) +
-    pane(`fill="none" stroke="url(#${id}pe)" stroke-width="1"`) +
-    `<path d="M${s.x + s.r * 0.55} ${s.y + 3.2}H${s.x + s.side * 0.58}" stroke="#FFFFFF" stroke-opacity="0.8" stroke-width="1.3" stroke-linecap="round"/>` +
-    `<path d="M${s.x + 3.2} ${s.y + s.r * 0.75}V${s.y + s.side * 0.36}" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="1.1" stroke-linecap="round"/>` +
-    `<circle cx="${seed.x}" cy="${seed.y + 0.7}" r="${seed.r}" fill="#000" opacity="0.18"/>` +
-    `<circle cx="${seed.x}" cy="${seed.y}" r="${seed.r}" fill="${moss}"/>` +
-    `<circle cx="${seed.x - seed.r * 0.3}" cy="${seed.y - seed.r * 0.35}" r="${seed.r * 0.32}" fill="#FFFFFF" opacity="0.35"/>` +
-    `</g>`;
-  const move = `translate(${centre.x} ${centre.y}) scale(${scale}) translate(${-(box.x + box.w / 2)} ${-(box.y + box.h / 2)})`;
-  return `${tile}${defs}<g transform="${move}">${pair}</g>`;
+    `<linearGradient id="${id}tg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FCFCFD"/><stop offset="0.6" stop-color="#EEEEF1"/><stop offset="1" stop-color="#E0E0E2"/></linearGradient>` +
+    `<radialGradient id="${id}th" cx="0.28" cy="0.10" r="0.8"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.9"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient>` +
+    `<linearGradient id="${id}fr" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#34333D"/><stop offset="1" stop-color="${ink}"/></linearGradient>` +
+    `<linearGradient id="${id}sc" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stop-color="#6A9264"/><stop offset="1" stop-color="#40653C"/></linearGradient>` +
+    `<linearGradient id="${id}sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.22"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient>` +
+    `<linearGradient id="${id}mt" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stop-color="${mintTop}"/><stop offset="1" stop-color="${mintBottom}"/></linearGradient>` +
+    `<linearGradient id="${id}pg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.6"/><stop offset="0.45" stop-color="#FFFFFF" stop-opacity="0.04"/><stop offset="1" stop-color="${shade}" stop-opacity="0.08"/></linearGradient>` +
+    `<linearGradient id="${id}pe" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.55" stop-color="#FFFFFF" stop-opacity="0.5"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0.2"/></linearGradient>` +
+    `<linearGradient id="${id}ed" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E9F4EE"/><stop offset="1" stop-color="#9FB9AC"/></linearGradient>` +
+    `<radialGradient id="${id}ca" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#BFEBD3" stop-opacity="0.85"/><stop offset="1" stop-color="#BFEBD3" stop-opacity="0"/></radialGradient>` +
+    `<filter id="${id}b22" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.2"/></filter>` +
+    `<filter id="${id}b24" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.4"/></filter>` +
+    `<filter id="${id}b04" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="0.5"/></filter>` +
+    `<clipPath id="${id}gc">${glassRect('')}</clipPath>`;
+  const ground = `<rect width="100" height="100" fill="url(#${id}tg)"/><rect width="100" height="100" fill="url(#${id}th)"/>`;
+  const phoneShadow = rect(ph.x + 0.6, ph.y + 2.6, ph.w, ph.h, ph.r, `fill="#000" opacity="0.28" filter="url(#${id}b22)"`);
+  const thePhone = phone(id, `url(#${id}fr)`, `url(#${id}sc)`, '#0B0A0E');
+  // The glass's soft shadow, then a caustic (light the glass gathers) on the ground below it.
+  const glassShadow = glassRect(`fill="${shade}" opacity="0.20" filter="url(#${id}b24)"`, 1.4, 2.8);
+  const caustic = `<ellipse cx="${f(g.x + g.s * 0.62)}" cy="${f(g.y + g.s + 1.6)}" rx="${f(g.s * 0.34)}" ry="2.2" fill="url(#${id}ca)" filter="url(#${id}b04)"/>`;
+  // The slab's thickness: its lower-right edge, seen past the front face.
+  const edge = glassRect(`fill="url(#${id}ed)"`, 0.9, 1.3);
+  // Inside the face: the ground again, then the phone shifted and paler.
+  const [dx, dy] = paneLayout.shift;
+  const inside =
+    `<g clip-path="url(#${id}gc)">` +
+    ground +
+    rect(ph.x + dx + 0.5, ph.y + dy + 2.0, ph.w, ph.h, ph.r, `fill="${shade}" opacity="0.14" filter="url(#${id}b22)"`) +
+    phone(id, frame, `url(#${id}mt)`, camera, { dx, dy, gloss: false }) +
+    glassRect('fill="#DDF3E8" fill-opacity="0.30"') +
+    '</g>';
+  const face =
+    glassRect(`fill="url(#${id}pg)"`) +
+    glassRect(`fill="none" stroke="${shade}" stroke-opacity="0.10" stroke-width="0.8"`, 0, 0, -0.8) +
+    glassRect(`fill="none" stroke="url(#${id}pe)" stroke-width="1"`) +
+    `<path d="M${f(g.x + g.r * 0.6)} ${f(g.y + 2.9)}H${f(g.x + g.s * 0.6)}" stroke="#FFFFFF" stroke-opacity="0.85" stroke-width="1.3" stroke-linecap="round"/>` +
+    `<path d="M${f(g.x + 2.9)} ${f(g.y + g.r * 0.8)}V${f(g.y + g.s * 0.38)}" stroke="#FFFFFF" stroke-opacity="0.6" stroke-width="1.1" stroke-linecap="round"/>`;
+  return [defs, ground + phoneShadow + thePhone + glassShadow + caustic + edge + inside + face];
 }
 
-/** The full cut on Apple's grid at `size` px (drawn in the 1024 canvas). */
-export function paneIcon(colors, { size = paneGrid.canvas, id = 'p' } = {}) {
+/** The depth icon on Apple's grid, in a 1024 canvas. */
+export function paneIcon(colors, { id = 'p' } = {}) {
   const { canvas, inset, art, corner } = paneGrid;
+  const [defs, body] = depthArt(colors, id);
   return (
-    `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 ${canvas} ${canvas}" role="img" aria-label="Pane">` +
+    `<svg xmlns="http://www.w3.org/2000/svg" width="${canvas}" height="${canvas}" viewBox="0 0 ${canvas} ${canvas}" role="img" aria-label="Pane">` +
     `<filter id="${id}shadow" x="-20%" y="-20%" width="140%" height="150%"><feGaussianBlur stdDeviation="16"/></filter>` +
-    `<rect x="${inset}" y="${inset + 16}" width="${art}" height="${art}" rx="${art * corner}" fill="#000" opacity="0.30" filter="url(#${id}shadow)"/>` +
-    `<g transform="translate(${inset} ${inset}) scale(${art / 100})"><clipPath id="${id}sq"><rect width="100" height="100" rx="${100 * corner}"/></clipPath>` +
-    `<g clip-path="url(#${id}sq)">${fullArt(colors, id)}</g>` +
-    `<rect x="0.4" y="0.4" width="99.2" height="99.2" rx="${100 * corner - 0.2}" fill="none" stroke="${colors.ink}" stroke-opacity="0.12" stroke-width="0.8"/></g></svg>\n`
+    `<rect x="${inset}" y="${inset + 16}" width="${art}" height="${art}" rx="${f(art * corner)}" fill="#000" opacity="0.30" filter="url(#${id}shadow)"/>` +
+    `<g transform="translate(${inset} ${inset}) scale(${art / 100})"><defs>${defs}<clipPath id="${id}sq"><rect width="100" height="100" rx="${f(100 * corner)}"/></clipPath></defs>` +
+    `<g clip-path="url(#${id}sq)">${body}</g>` +
+    `<rect x="0.4" y="0.4" width="99.2" height="99.2" rx="${f(100 * corner - 0.2)}" fill="none" stroke="${colors.ink}" stroke-opacity="0.12" stroke-width="0.8"/></g></svg>\n`
   );
+}
+
+/**
+ * One colour as plain paths, no clips: the phone with the glass's corner bitten out, the
+ * glass ring, and the phone's corner seen shifted inside the ring.
+ * `p` is x, y, w, h, r; `g` is x, y, side, r.
+ */
+function monoPaths(p, g, gap, t, shift, cam) {
+  const [px, py, pw, ph, pr] = p;
+  const [gx, gy, gs, gr] = g;
+  const [dx, dy] = shift;
+  const ox = gx - gap;
+  const oy = gy - gap;
+  const R = gr + gap;
+  const right = px + pw;
+  const bottom = py + ph;
+  let outside =
+    `M${f(px + pr)} ${f(py)}H${f(right - pr)}A${f(pr)} ${f(pr)} 0 0 1 ${f(right)} ${f(py + pr)}V${f(oy)}` +
+    `H${f(ox + R)}A${f(R)} ${f(R)} 0 0 0 ${f(ox)} ${f(oy + R)}V${f(bottom)}` +
+    `H${f(px + pr)}A${f(pr)} ${f(pr)} 0 0 1 ${f(px)} ${f(bottom - pr)}V${f(py + pr)}A${f(pr)} ${f(pr)} 0 0 1 ${f(px + pr)} ${f(py)}Z`;
+  if (cam) {
+    const [cx, cy, cr] = cam;
+    outside += `M${f(cx - cr)} ${f(cy)}A${f(cr)} ${f(cr)} 0 1 0 ${f(cx + cr)} ${f(cy)}A${f(cr)} ${f(cr)} 0 1 0 ${f(cx - cr)} ${f(cy)}Z`;
+  }
+  const ring = rr(gx, gy, gs, gs, gr) + rr(gx + t, gy + t, gs - 2 * t, gs - 2 * t, Math.max(gr - t, 0.5));
+  const ii = t + gap;
+  const ix = gx + ii;
+  const iy = gy + ii;
+  const ir = Math.max(gr - ii, 0.5);
+  const r_ = right + dx;
+  const b_ = bottom + dy;
+  const seen =
+    `M${f(ix + ir)} ${f(iy)}H${f(r_)}V${f(b_ - pr)}A${f(pr)} ${f(pr)} 0 0 1 ${f(r_ - pr)} ${f(b_)}H${f(ix)}` +
+    `V${f(iy + ir)}A${f(ir)} ${f(ir)} 0 0 1 ${f(ix + ir)} ${f(iy)}Z`;
+  return outside + ring + seen;
+}
+
+/** The one-colour mark on a 256 canvas, black, from the depth icon's geometry. */
+export function paneMark() {
+  const { phone: P, glass: G, shift, camera } = paneLayout;
+  const k = 2.56;
+  const ox = -4.6;
+  const oy = -1.3;
+  const p = [P.x * k + ox, P.y * k + oy, P.w * k, P.h * k, P.r * k];
+  const g = [G.x * k + ox, G.y * k + oy, G.s * k, G.r * k];
+  const cam = [p[0] + p[2] / 2, p[1] + (camera.dy + 0.6) * k, (camera.r + 0.7) * k];
+  const d = monoPaths(p, g, 8, 11, [shift[0] * k, shift[1] * k], cam);
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><title>Pane: behind glass</title><path fill="#000" fill-rule="evenodd" d="${d}"/></svg>\n`;
+}
+
+/** The 32 and 16 px one-colour cuts. The 16 is hand-placed whole pixels. */
+export function paneMarkSmall(n) {
+  if (n === 32) {
+    const d = monoPaths([7, 4, 11, 23, 3.5], [13, 14, 15, 4], 1, 1.5, [3, -2]);
+    return `<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32"><path fill-rule="evenodd" d="${d}"/></svg>\n`;
+  }
+  // Phone cols 2-8, glass ring cols 7-14 rows 6-13, one pixel of gap, and the phone's corner
+  // seen two pixels right inside the ring.
+  const px = [];
+  for (let r = 1; r < 5; r++) for (let c = 2; c < 9; c++) if (!(r === 1 && (c === 2 || c === 8))) px.push([c, r]);
+  for (let r = 5; r < 13; r++) for (let c = 2; c < 6; c++) px.push([c, r]);
+  for (let c = 3; c < 6; c++) px.push([c, 13]);
+  for (let c = 7; c < 15; c++) for (const r of [6, 13]) if (c !== 7 && c !== 14) px.push([c, r]);
+  for (let r = 7; r < 13; r++) for (const c of [7, 14]) px.push([c, r]);
+  for (let r = 8; r < 12; r++) for (const c of [9, 10]) if (!(c === 10 && r === 11)) px.push([c, r]);
+  const d = px.map(([c, r]) => `M${c} ${r}h1v1h-1Z`).join('');
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" shape-rendering="crispEdges"><path d="${d}"/></svg>\n`;
 }
 
 /**
  * The hand-tuned cuts, in whole pixels of their own canvas: `tile` is the tile's inset and
- * side, `phone` and `sheet` are x, y, width, height and corner, `seed` is centre and radius
- * (absent at 16). The web favicon is the 32 cut's art on a tile that fills the canvas.
+ * side, `phone` x, y, w, h, r, `glass` x, y, side, r, `shift` how far the phone shows moved
+ * under the glass. The web favicon's tile fills the canvas and its art is a little larger.
  */
 export const paneSmallCuts = {
-  32: { canvas: 32, tile: [3, 26], phone: [7, 5, 11, 21, 3], sheet: [13, 13, 14, 14, 3.5], seed: [22.5, 22.5, 1.7] },
-  16: { canvas: 16, tile: [1, 14], phone: [3, 2, 6, 11, 1.75], sheet: [6, 6, 8, 8, 2] },
-  favicon: { canvas: 32, tile: [0, 32], phone: [5, 3, 13, 26, 3.5], sheet: [12, 13, 17, 17, 4], seed: [23.5, 24.5, 2] },
+  32: { canvas: 32, tile: [3, 26], phone: [7, 5, 11, 22, 3], glass: [13, 14, 14, 3.5], shift: [2, -2] },
+  16: { canvas: 16, tile: [1, 14], phone: [3, 2, 6, 11, 2], glass: [6, 6, 7, 2], shift: [1, -1] },
+  favicon: { canvas: 32, tile: [0, 32], phone: [6, 3, 12, 24, 3.5], glass: [13, 13, 16, 4], shift: [2, -2] },
 };
 
-/** A small cut at `size` px. `cut` is a key of `paneSmallCuts`. */
-export function paneSmallIcon({ ink, paper, moss }, cut, { size, id = 'p' } = {}) {
-  const { canvas, tile, phone: p, sheet: s, seed } = paneSmallCuts[cut];
-  const [inset, side] = tile;
-  const framed = inset > 0;
-  const body = (c, screen) => rect(p[0], p[1], p[2], p[3], p[4], `fill="${c}"`) + rect(p[0] + 1, p[1] + 1, p[2] - 2, p[3] - 2, Math.max(p[4] - 1, 0.5), `fill="${screen}"`);
-  const sheet = (rest, grow = 0) => rect(s[0] - grow, s[1] - grow, s[2] + grow * 2, s[3] + grow * 2, s[4] + grow, rest);
-  const shadow = framed
-    ? `<filter id="${id}ts" x="-20%" y="-20%" width="140%" height="150%"><feGaussianBlur stdDeviation="${canvas / 64}"/></filter>` +
-      rect(inset, inset + canvas / 64, side, side, side * paneGrid.corner, `fill="#000" opacity="0.30" filter="url(#${id}ts)"`)
-    : '';
-  return (
-    `<svg xmlns="http://www.w3.org/2000/svg" width="${size ?? canvas}" height="${size ?? canvas}" viewBox="0 0 ${canvas} ${canvas}" role="img" aria-label="Pane">` +
-    `<linearGradient id="${id}tg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${mix(paper, '#FFFFFF', 0.75)}"/><stop offset="1" stop-color="${mix(paper, ink, 0.06)}"/></linearGradient>` +
-    `<clipPath id="${id}pc">${sheet('')}</clipPath>` +
-    shadow +
-    rect(inset, inset, side, side, side * paneGrid.corner, `fill="url(#${id}tg)"`) +
-    (framed ? rect(inset + 0.5, inset + 0.5, side - 1, side - 1, side * paneGrid.corner - 0.5, `fill="none" stroke="${ink}" stroke-opacity="0.16"`) : '') +
-    body(ink, moss) +
-    sheet(`fill="${ink}" fill-opacity="0.30"`, 0) +
-    sheet('fill="#FFFFFF"', -1) +
-    `<g clip-path="url(#${id}pc)">${body(paneGlass.frame, paneGlass.mintTop)}</g>` +
-    sheet(`fill="none" stroke="${ink}" stroke-opacity="0.42"`, -0.5) +
-    (seed ? `<circle cx="${seed[0]}" cy="${seed[1]}" r="${seed[2]}" fill="${moss}"/>` : '') +
-    `</svg>\n`
-  );
+/** A small cut. `cut` is a key of `paneSmallCuts`. */
+export function paneSmallIcon({ ink, moss }, cut) {
+  const { canvas: n, tile, phone: P, glass: G, shift } = paneSmallCuts[cut];
+  const [ins, side] = tile;
+  const [px, py, pw, ph, pr] = P;
+  const [gx, gy, gs, gr] = G;
+  const [dx, dy] = shift;
+  const { frame, mintBottom, edge, tint } = paneGlass;
+  const framed = ins > 0;
+  const tr = side * paneGrid.corner;
+  const b = 1;
+  let out =
+    `<svg xmlns="http://www.w3.org/2000/svg" width="${n}" height="${n}" viewBox="0 0 ${n} ${n}" role="img" aria-label="Pane">` +
+    `<defs><linearGradient id="tg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FDFDFE"/><stop offset="1" stop-color="#E4E4E7"/></linearGradient>` +
+    `<clipPath id="gc">${rect(gx, gy, gs, gs, gr)}</clipPath>` +
+    `<filter id="ts" x="-20%" y="-20%" width="140%" height="150%"><feGaussianBlur stdDeviation="${n / 64}"/></filter></defs>`;
+  if (framed) out += rect(ins, ins + n / 64, side, side, tr, 'fill="#000" opacity="0.30" filter="url(#ts)"');
+  out += rect(ins, ins, side, side, tr, 'fill="url(#tg)"');
+  if (framed) out += rect(ins + 0.5, ins + 0.5, side - 1, side - 1, tr - 0.5, `fill="none" stroke="${ink}" stroke-opacity="0.15"`);
+  out += rect(px, py, pw, ph, pr, `fill="${ink}"`);
+  out += rect(px + b, py + b, pw - 2 * b, ph - 2 * b, Math.max(pr - b, 0.5), `fill="${moss}"`);
+  // The glass: its thickness first, then the face (ground repainted, the phone shifted and
+  // pale, a light tint, a white top-left edge). No closed dark outline.
+  out += rect(gx + 1, gy + 1, gs, gs, gr, `fill="${edge}"`);
+  out +=
+    `<g clip-path="url(#gc)">${rect(ins, ins, side, side, tr, 'fill="url(#tg)"')}` +
+    rect(px + dx, py + dy, pw, ph, pr, `fill="${frame}"`) +
+    rect(px + dx + b, py + dy + b, pw - 2 * b, ph - 2 * b, Math.max(pr - b, 0.5), `fill="${mintBottom}"`) +
+    rect(gx, gy, gs, gs, gr, `fill="${tint}" fill-opacity="0.35"`) +
+    `<path d="M${gx} ${gy + gs - gr}V${gy + gr}A${gr} ${gr} 0 0 1 ${gx + gr} ${gy}H${gx + gs - gr}" fill="none" stroke="#FFFFFF" stroke-width="2"/></g>`;
+  out += rect(gx + 0.5, gy + 0.5, gs - 1, gs - 1, gr - 0.5, `fill="none" stroke="${ink}" stroke-opacity="0.18"`);
+  return out + '</svg>\n';
+}
+
+/**
+ * The flat layers for an Icon Composer `.icon`, back to front, in a 1024 canvas with no
+ * ground, blur or shadow: `1-phone`, `2-glass`, `3-seen` (the phone seen through the glass).
+ */
+export function paneLayers({ ink, moss }) {
+  const { frame, mintBottom, camera } = paneGlass;
+  const [dx, dy] = paneLayout.shift;
+  const wrap = (body) =>
+    `<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024"><g transform="scale(10.24)">${body}</g></svg>\n`;
+  return {
+    '1-phone': wrap(phone('l', ink, moss, '#0B0A0E', { gloss: false })),
+    '2-glass': wrap(glassRect('fill="#FFFFFF" fill-opacity="0.5"')),
+    '3-seen': wrap(
+      `<defs><clipPath id="gc">${glassRect('')}</clipPath></defs><g clip-path="url(#gc)">${phone('l', frame, mintBottom, camera, { dx, dy, gloss: false })}</g>`,
+    ),
+  };
 }

@@ -61,13 +61,18 @@ The studio's logo, icons, social images, store art and design tokens.
 
 **`apps/drop/`**
 
-- Files: `icon.svg`, `icon-small.svg`, `Drop.iconset/` (every macOS size), `Drop.icns`.
+- Files: `icon.svg`, `icon-small.svg` (32 cut), `icon-small-16.svg`, `Drop.iconset/` (every macOS size), `Drop.icns`, `mark.svg` and `mark-small.svg` (one colour).
 - Use: Drop's app icon. See [App icons](#app-icons).
 
 **`apps/pane/`**
 
-- Files: `icon.svg`, `icon-32.svg`, `icon-16.svg`, `png/` (1024, 512, 256, 128), `Pane.iconset/`, `Pane.icns`, `AppIcon.appiconset/`, `favicon.svg`, `favicon-32.png`.
+- Files: `icon.svg`, `icon-32.svg`, `icon-16.svg`, `png/` (1024, 512, 256, 128), `Pane.iconset/`, `Pane.icns`, `AppIcon.appiconset/`, `favicon.svg`, `favicon-32.png`, `mark.svg`, `mark-32.svg`, `mark-16.svg` (one colour), `layers/` (flat layers for Icon Composer).
 - Use: Pane's app icon. See [App icons](#app-icons).
+
+**`apps/shelf/`**
+
+- Files: `icon.svg` (1024, Apple's grid), `mark.svg` (one colour), `favicon.svg`, `favicon.ico` (16, 32, 48), `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`.
+- Use: shelf.niduslabs.dev's favicon and web app icons. See [App icons](#app-icons).
 
 **`apps/keys/`**
 
@@ -93,17 +98,29 @@ The studio's logo, icons, social images, store art and design tokens.
 
 **Drop**
 
-- Icon: "The Slot": an app tile carrying the Nidus mark drops into a glowing moss slot, on Apple's 1024 grid.
-- Small cut (`icon-small.svg`) at 32 px and below.
-- Pack `Drop.icns` after `npm run build`: `iconutil -c icns apps/drop/Drop.iconset -o apps/drop/Drop.icns`.
+- Icon: "The Slot": an app tile with a moss seed, tipped 15°, sinks into a glowing moss slot on an ink ground, on Apple's 1024 grid.
+- Drawn in `scripts/build.mjs` (`dropArt`).
+- 32 px and 16 px have their own pixel-grid cuts (`icon-small.svg`, `icon-small-16.svg`): no seed, the tile tipped 30°, one lip.
+- One colour: `mark.svg` (the seed is a hole), `mark-small.svg` for 32 px and below.
+- `npm run build` packs `Drop.icns` (on a Mac).
 
 **Pane**
 
-- Icon: "Phone behind glass": a phone with a moss screen behind a clear tilted pane of glass, the Nidus seed on the glass, on a paper tile on Apple's 1024 grid.
+- Icon: "Behind glass": a dark phone with a moss screen, and an upright pane of glass over its lower right; under the glass the phone shows shifted up and right. On a paper tile on Apple's 1024 grid.
 - Drawn in `scripts/pane-icon.mjs`.
-- 32 px and 16 px have their own pixel-grid cuts (16 drops the seed).
+- 32 px and 16 px have their own pixel-grid cuts (no camera, no sheen).
+- One colour: `mark.svg`, `mark-32.svg`, `mark-16.svg` (16 is whole pixels).
+- `layers/`: phone, glass, phone seen through, for an Icon Composer `.icon` (not made yet).
 - `npm run build` packs `Pane.icns` (on a Mac).
-- The favicon is the 32 px cut on a tile that fills the canvas.
+- The favicon is the 32 px art on a tile that fills the canvas.
+
+**Shelf**
+
+- Icon: "the Tick": two books lean into a tick above a shelf, the long one in Shelf's ochre (`app.shelf.color.accent`), on an ink tile.
+- Drawn in `scripts/shelf-icon.mjs`.
+- `favicon.svg`: the flat 32 cut, with a faint rim when the OS is dark.
+- `favicon.ico`: the 16 and 32 cuts, and the flat mark at 48.
+- `apple-touch-icon.png` and `icon-maskable-512.png`: the depth icon, full bleed. `icon-192.png` and `icon-512.png`: the rounded tile filling the canvas.
 
 **Keys (Mac)**
 

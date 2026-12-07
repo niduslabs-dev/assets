@@ -13,11 +13,13 @@ import { Resvg } from '@resvg/resvg-js';
 import opentype from 'opentype.js';
 
 import { keysIcon, keysSmallIcon } from './keys-icon.mjs';
-import { paneIcon, paneSmallIcon } from './pane-icon.mjs';
+import { paneIcon, paneLayers, paneMark, paneMarkSmall, paneSmallIcon } from './pane-icon.mjs';
+import { shelfFavicon, shelfFlat48, shelfIcon, shelfMark, shelfSmallIcon, shelfWebIcon } from './shelf-icon.mjs';
 import { loadBrandTokens } from './tokens/brand.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const tokens = loadBrandTokens(join(root, 'tokens.json'));
+const tokensRaw = JSON.parse(readFileSync(join(root, 'tokens.json'), 'utf8'));
 const { ink, paper, moss, mossOnDark, muted, mutedOnDark } = tokens.color;
 const byline = tokens.byline;
 
@@ -385,53 +387,68 @@ write('apps/splito/google-play-icon-512.png', opaquePng(splitoIcon(512), 512));
 
 // Drop: the macOS app icon ("The Slot"), drawn on Apple's 1024 grid.
 
+/** Drop's own shading stops: the slot's light and the moss lips' darker sides. Shading, not tokens. */
+const drop = {
+  groundTop: '#2B2A33',
+  groundBottom: '#0D0C11',
+  slotLight: '#C3EBB8',
+  well: '#050507',
+  wellMoss: '#1E3A1C',
+  faceBottom: '#E6E5EB',
+  mossLit: '#6E9A66',
+  mossDeep: '#3B5D38',
+  backLipDeep: '#2F4A2C',
+};
+
 /**
- * Drop's artwork in a 100-unit box: an app tile carrying the Nidus mark drops into a
- * glowing moss slot on an ink ground. `small` is the cut for 32 px and below: no
- * streaks or outlined mark, a bigger tile and a thicker slot, so it still reads.
+ * Drop's depth artwork in a 100-unit box: an app tile with a moss seed, tipped 15°, sinks into
+ * a glowing moss slot on an ink ground and darkens as it goes in. The glyph is drawn on the flat
+ * mark's 256 grid, 88 units wide, centred and nudged up 1.
  */
-function dropArt(small) {
-  const slotLight = '#C3EBB8';
+function dropArt() {
+  const turn = 'rotate(-15 128 116)';
   const defs =
     `<defs>` +
-    `<linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2B2A33"/><stop offset="0.55" stop-color="${ink}"/><stop offset="1" stop-color="#0D0C11"/></linearGradient>` +
-    `<linearGradient id="face" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E6E5EB"/></linearGradient>` +
-    `<radialGradient id="glow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="${slotLight}"/><stop offset="0.45" stop-color="${mossOnDark}" stop-opacity="0.85"/><stop offset="1" stop-color="${moss}" stop-opacity="0"/></radialGradient>` +
-    `<linearGradient id="slot" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#050507"/><stop offset="1" stop-color="#1E3A1C"/></linearGradient>` +
-    `<linearGradient id="lip" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${mossOnDark}"/><stop offset="1" stop-color="#3B5D38"/></linearGradient>` +
-    `<linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.16"/><stop offset="0.5" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient>` +
+    `<filter id="objShadow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.5"/></filter>` +
+    `<filter id="lipShadow" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="6"/></filter>` +
+    `<linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${drop.groundTop}"/><stop offset="0.55" stop-color="${ink}"/><stop offset="1" stop-color="${drop.groundBottom}"/></linearGradient>` +
+    `<linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.14"/><stop offset="0.5" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient>` +
+    `<radialGradient id="glow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="${drop.slotLight}" stop-opacity="0.6"/><stop offset="0.45" stop-color="${mossOnDark}" stop-opacity="0.3"/><stop offset="1" stop-color="${moss}" stop-opacity="0"/></radialGradient>` +
+    `<linearGradient id="well" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${drop.well}"/><stop offset="1" stop-color="${drop.wellMoss}"/></linearGradient>` +
+    `<linearGradient id="face" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="${drop.faceBottom}"/></linearGradient>` +
+    `<linearGradient id="sink" x1="0" y1="120" x2="0" y2="158" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="${drop.well}" stop-opacity="0"/><stop offset="0.65" stop-color="${drop.well}" stop-opacity="0.45"/><stop offset="1" stop-color="${drop.well}" stop-opacity="0.95"/></linearGradient>` +
+    `<linearGradient id="backLip" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${drop.mossLit}"/><stop offset="1" stop-color="${drop.backLipDeep}"/></linearGradient>` +
+    `<linearGradient id="frontLip" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${mossOnDark}"/><stop offset="1" stop-color="${drop.mossDeep}"/></linearGradient>` +
+    `<radialGradient id="seed" cx="0.38" cy="0.32" r="0.75"><stop offset="0" stop-color="${drop.mossLit}"/><stop offset="0.6" stop-color="${moss}"/><stop offset="1" stop-color="${drop.mossDeep}"/></radialGradient>` +
     `<clipPath id="sq"><rect width="100" height="100" rx="22.4"/></clipPath>` +
-    `<clipPath id="above"><rect width="100" height="66.5"/></clipPath>` +
+    `<clipPath id="above"><rect width="256" height="158"/></clipPath>` +
+    `<clipPath id="tileShape"><rect x="80" y="66" width="96" height="96" rx="28" transform="${turn}"/></clipPath>` +
     `</defs>`;
-  if (small) {
-    return (
-      defs +
-      `<g clip-path="url(#sq)"><rect width="100" height="100" fill="${ink}"/>` +
-      `<g clip-path="url(#above)"><g transform="rotate(-6 50 46)"><rect x="28" y="22" width="44" height="44" rx="11" fill="${paper}"/><circle cx="50" cy="47" r="7" fill="${moss}"/></g></g>` +
-      `<ellipse cx="50" cy="70" rx="44" ry="15" fill="${mossOnDark}" opacity="0.55"/>` +
-      `<rect x="12" y="64" width="76" height="11" rx="5.5" fill="#050507"/><rect x="12" y="64" width="76" height="3.4" rx="1.7" fill="${slotLight}"/></g>`
-    );
-  }
-  const streaks = [
-    [36, 10, 24, 2.2, 0.35],
-    [50, 6, 20, 2.6, 0.6],
-    [64, 12, 26, 2.2, 0.35],
-  ]
-    .map(([x, y1, y2, w, o]) => `<path d="M${x} ${y1}V${y2}" stroke="${mossOnDark}" stroke-width="${w}" stroke-linecap="round" opacity="${o}"/>`)
-    .join('');
+  const glyph =
+    `<g transform="translate(6 5) scale(0.34375)">` +
+    `<ellipse cx="128" cy="150" rx="120" ry="60" fill="url(#glow)"/>` +
+    `<rect x="40" y="142" width="176" height="36" rx="12" fill="url(#well)"/>` +
+    `<rect x="38" y="138" width="180" height="12" rx="6" fill="url(#backLip)"/>` +
+    `<rect x="44" y="138.4" width="168" height="2.4" rx="1.2" fill="${drop.slotLight}" opacity="0.5"/>` +
+    `<g clip-path="url(#above)">` +
+    `<rect x="80" y="66" width="96" height="96" rx="28" fill="#000" opacity="0.3" filter="url(#objShadow)" transform="translate(3.5 7) ${turn}"/>` +
+    `<g clip-path="url(#tileShape)">` +
+    `<rect x="40" y="40" width="176" height="140" fill="url(#face)" transform="${turn}"/>` +
+    `<rect x="40" y="40" width="176" height="66" fill="#FFFFFF" opacity="0.45" transform="${turn}"/>` +
+    `<circle cx="128" cy="114" r="16" fill="url(#seed)" transform="${turn}"/>` +
+    `<rect x="40" y="120" width="176" height="38" fill="url(#sink)"/>` +
+    `</g>` +
+    `<g transform="${turn}" fill="none" stroke="#FFFFFF" stroke-linecap="round">` +
+    `<path d="M117 106a14 14 0 0 1 8-6" stroke-width="2.4" opacity="0.5"/>` +
+    `<path d="M90 82a26 26 0 0 1 16-12" stroke-width="3" opacity="0.8"/>` +
+    `</g></g>` +
+    `<rect x="40" y="182" width="180" height="16" rx="8" fill="#000" opacity="0.55" filter="url(#lipShadow)"/>` +
+    `<rect x="32" y="166" width="192" height="28" rx="14" fill="url(#frontLip)"/>` +
+    `<rect x="44" y="167" width="168" height="4" rx="2" fill="${drop.slotLight}" opacity="0.9"/>` +
+    `</g>`;
   return (
     defs +
-    `<g clip-path="url(#sq)"><rect width="100" height="100" fill="url(#g)"/><rect width="100" height="100" fill="url(#sheen)"/>${streaks}` +
-    `<g clip-path="url(#above)"><g transform="rotate(-6 50 48)">` +
-    `<rect x="34.7" y="33.4" width="33" height="33" rx="8.5" fill="#000" opacity="0.25"/>` +
-    `<rect x="33.5" y="31" width="33" height="33" rx="8.5" fill="url(#face)"/>` +
-    `<rect x="39.5" y="37" width="21" height="21" rx="7" fill="none" stroke="${ink}" stroke-width="3"/>` +
-    `<circle cx="50" cy="51.5" r="3.6" fill="${moss}"/>` +
-    `<rect x="33.5" y="31" width="33" height="14" rx="8.5" fill="#FFFFFF" opacity="0.45"/></g></g>` +
-    `<ellipse cx="50" cy="70" rx="42" ry="16" fill="url(#glow)" opacity="0.95"/>` +
-    `<rect x="17" y="64" width="66" height="9" rx="4.5" fill="url(#slot)"/>` +
-    `<rect x="17" y="64" width="66" height="2.4" rx="1.2" fill="${slotLight}" opacity="0.9"/>` +
-    `<path d="M17 71.5h66v3a4 4 0 0 1-4 4h-58a4 4 0 0 1-4-4z" fill="url(#lip)"/></g>` +
+    `<g clip-path="url(#sq)"><rect width="100" height="100" fill="url(#g)"/><rect width="100" height="100" fill="url(#sheen)"/>${glyph}</g>` +
     `<rect x="0.6" y="0.6" width="98.8" height="98.8" rx="22" fill="none" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1.2"/>`
   );
 }
@@ -439,21 +456,59 @@ function dropArt(small) {
 /** Apple's macOS icon grid: artwork 824 square at 100,100 in a 1024 canvas, with a soft shadow. */
 const appleGrid = { canvas: 1024, inset: 100, art: 824 };
 
-function dropIcon(small) {
+function dropIcon() {
   const { canvas, inset, art } = appleGrid;
   const scale = art / 100;
   const shadow =
-    `<filter id="shadow" x="-20%" y="-20%" width="140%" height="150%"><feGaussianBlur stdDeviation="14"/></filter>` +
-    `<rect x="${inset}" y="${inset + 12}" width="${art}" height="${art}" rx="${art * 0.224}" fill="#000" opacity="0.32" filter="url(#shadow)"/>`;
+    `<filter id="tileShadow" x="-20%" y="-20%" width="140%" height="150%"><feGaussianBlur stdDeviation="14"/></filter>` +
+    `<rect x="${inset}" y="${inset + 12}" width="${art}" height="${art}" rx="${art * 0.224}" fill="#000" opacity="0.32" filter="url(#tileShadow)"/>`;
   return (
     `<svg xmlns="http://www.w3.org/2000/svg" width="${canvas}" height="${canvas}" viewBox="0 0 ${canvas} ${canvas}">` +
-    `${shadow}<g transform="translate(${inset} ${inset}) scale(${scale})">${dropArt(small)}</g></svg>`
+    `${shadow}<g transform="translate(${inset} ${inset}) scale(${scale})">${dropArt()}</g></svg>`
   );
 }
 
-write('apps/drop/icon.svg', dropIcon(false));
-write('apps/drop/icon-small.svg', dropIcon(true));
-/** Every slot of a macOS .iconset, with the small cut where the icon is 32 px or less. */
+/**
+ * Drop's small cuts, drawn on their own pixel grids (tile 14 at 1,1 or 26 at 3,3): no seed,
+ * the tile tipped 30° so the tilt shows, and one moss lip with a dark gap above it.
+ */
+const dropSmallCuts = {
+  16: { tile: [1, 14, 3.136], shadowY: 1.25, blur: 0.25, above: 10, glyph: [5, 3.5, 6, 1.5, 8, 6.5], lip: [3, 10, 10, 2, 1], rim: [1.5, 13, 2.7] },
+  32: { tile: [3, 26, 5.824], shadowY: 3.5, blur: 0.5, above: 19, glyph: [10, 7, 12, 3, 16, 13], lip: [7, 21, 18, 4, 2], rim: [3.5, 25, 5.4] },
+};
+
+function dropSmallIcon(n) {
+  const { tile: [o, side, rx], shadowY, blur, above, glyph: [gx, gy, gs, gr, cx, cy], lip: [lx, ly, lw, lh, lr], rim: [ro, rs, rr] } = dropSmallCuts[n];
+  return (
+    `<svg xmlns="http://www.w3.org/2000/svg" width="${n}" height="${n}" viewBox="0 0 ${n} ${n}">` +
+    `<defs><filter id="s" x="-20%" y="-20%" width="140%" height="150%"><feGaussianBlur stdDeviation="${blur}"/></filter>` +
+    `<linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${drop.groundTop}"/><stop offset="1" stop-color="${drop.groundBottom}"/></linearGradient>` +
+    `<clipPath id="t"><rect x="${o}" y="${o}" width="${side}" height="${side}" rx="${rx}"/></clipPath>` +
+    `<clipPath id="a"><rect width="${n}" height="${above}"/></clipPath></defs>` +
+    `<rect x="${o}" y="${shadowY}" width="${side}" height="${side}" rx="${rx}" fill="#000" opacity="0.3" filter="url(#s)"/>` +
+    `<g clip-path="url(#t)"><rect x="${o}" y="${o}" width="${side}" height="${side}" fill="url(#g)"/>` +
+    `<g clip-path="url(#a)"><rect x="${gx}" y="${gy}" width="${gs}" height="${gs}" rx="${gr}" fill="${paper}" transform="rotate(-30 ${cx} ${cy})"/></g>` +
+    `<rect x="${lx}" y="${ly}" width="${lw}" height="${lh}" rx="${lr}" fill="${mossOnDark}"/></g>` +
+    `<rect x="${ro}" y="${ro}" width="${rs}" height="${rs}" rx="${rr}" fill="none" stroke="#FFFFFF" stroke-opacity="0.15"/></svg>`
+  );
+}
+
+/** Drop's one-colour mark on the 256 grid: the tile with its seed as a hole, the back lip's ends, the front lip. */
+const dropMark =
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><title>Drop</title>` +
+  `<defs><clipPath id="c"><rect width="256" height="158"/></clipPath></defs>` +
+  `<path d="M44 138h32v12H44a6 6 0 0 1 0-12zM186 138h26a6 6 0 0 1 0 12h-26z"/>` +
+  `<g clip-path="url(#c)"><path fill-rule="evenodd" transform="rotate(-15 128 116)" d="M108 66h40a28 28 0 0 1 28 28v40a28 28 0 0 1-28 28h-40a28 28 0 0 1-28-28V94a28 28 0 0 1 28-28zM128 98a16 16 0 1 0 0 32a16 16 0 1 0 0-32z"/></g>` +
+  `<rect x="32" y="166" width="192" height="28" rx="14"/></svg>\n`;
+
+/** The one-colour small cut on the 16 grid: no hole, the tile tipped 30°, one lip. */
+const dropMarkSmall =
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">` +
+  `<defs><clipPath id="c"><rect width="16" height="9"/></clipPath></defs>` +
+  `<g clip-path="url(#c)"><rect x="5" y="4" width="6" height="6" rx="1.5" transform="rotate(-30 8 7)"/></g>` +
+  `<rect x="2" y="10" width="12" height="2" rx="1"/></svg>\n`;
+
+/** Every slot of a macOS .iconset. */
 const iconset = [
   ['icon_16x16.png', 16],
   ['icon_16x16@2x.png', 32],
@@ -466,48 +521,60 @@ const iconset = [
   ['icon_512x512.png', 512],
   ['icon_512x512@2x.png', 1024],
 ];
+
+/** The drawing for a slot: the 16 cut at 16 px, the 32 cut at 32 px, the depth icon from 64 up. */
+const dropAt = (side) => (side <= 32 ? dropSmallIcon(side <= 16 ? 16 : 32) : dropIcon());
+write('apps/drop/icon.svg', dropIcon());
+write('apps/drop/icon-small.svg', dropSmallIcon(32));
+write('apps/drop/icon-small-16.svg', dropSmallIcon(16));
+write('apps/drop/mark.svg', dropMark);
+write('apps/drop/mark-small.svg', dropMarkSmall);
 for (const [name, side] of iconset) {
-  write(`apps/drop/Drop.iconset/${name}`, png(dropIcon(side <= 32), side));
+  write(`apps/drop/Drop.iconset/${name}`, png(dropAt(side), side));
+}
+// iconutil ships with macOS; elsewhere the committed Drop.icns stays as it is.
+if (process.platform === 'darwin') {
+  execFileSync('iconutil', ['-c', 'icns', join(root, 'apps/drop/Drop.iconset'), '-o', join(root, 'apps/drop/Drop.icns')]);
+  console.log('apps/drop/Drop.icns');
 }
 
-// Shelf (shelf.niduslabs.dev): an ink tile holding three books on a shelf, the third (moss)
-// standing on the same line and leaning against the second.
-/** Shelf's books and shelf, drawn in a 28-unit box (the same art as the site's header logo). */
-const shelfArt =
-  `<rect x="7" y="8" width="3.5" height="10" rx="1" fill="${paper}"/>` +
-  `<rect x="12.25" y="6" width="3.5" height="12" rx="1" fill="${paper}"/>` +
-  `<rect x="18" y="9.5" width="3.5" height="8.5" rx="1" fill="${mossOnDark}" transform="rotate(-14 18 18)"/>` +
-  `<rect x="6" y="19.5" width="16" height="2" rx="1" fill="${paper}"/>`;
-
-/**
- * Shelf's icon at `side` px. `radius` rounds the tile (0 where the platform masks it);
- * `scale` shrinks the art toward the centre to keep it inside a maskable icon's safe zone.
- */
-function shelfIcon(side, { radius = 8, scale = 1 } = {}) {
-  const inset = (28 * (1 - scale)) / 2;
-  return (
-    `<svg xmlns="http://www.w3.org/2000/svg" width="${side}" height="${side}" viewBox="0 0 28 28">` +
-    `<rect width="28" height="28" rx="${radius}" fill="${ink}"/>` +
-    `<g transform="translate(${inset} ${inset}) scale(${scale})">${shelfArt}</g></svg>`
-  );
-}
-
-write('apps/shelf/favicon.svg', shelfIcon(32));
+// Shelf (shelf.niduslabs.dev): the Tick, drawn in scripts/shelf-icon.mjs. Shelf is a website,
+// so it gets web files only: a flat favicon, the .ico, and the depth icon for the home screen.
+const shelfAccent = tokensRaw.app.shelf.color.accent;
+const shelfColors = {
+  ink,
+  paper,
+  accent: shelfAccent.$value.hex,
+  accentOnDark: shelfAccent.$extensions['dev.niduslabs.modes'].dark.hex,
+};
+write('apps/shelf/icon.svg', shelfIcon(shelfColors));
+write('apps/shelf/mark.svg', shelfMark());
+write('apps/shelf/favicon.svg', shelfFavicon(shelfColors));
 write(
   'apps/shelf/favicon.ico',
-  ico([16, 32, 48].map((size) => ({ size, data: png(shelfIcon(size), size) }))),
+  ico([
+    { size: 16, data: png(shelfSmallIcon(shelfColors, 16), 16) },
+    { size: 32, data: png(shelfSmallIcon(shelfColors, 32), 32) },
+    { size: 48, data: png(shelfFlat48(shelfColors), 48) },
+  ]),
 );
-write('apps/shelf/apple-touch-icon.png', png(shelfIcon(180, { radius: 0 }), 180));
-write('apps/shelf/icon-192.png', png(shelfIcon(192), 192));
-write('apps/shelf/icon-512.png', png(shelfIcon(512), 512));
-write('apps/shelf/icon-maskable-512.png', png(shelfIcon(512, { radius: 0, scale: 0.8 }), 512));
+write('apps/shelf/apple-touch-icon.png', png(shelfWebIcon(shelfColors, 'touch'), 180));
+write('apps/shelf/icon-192.png', png(shelfWebIcon(shelfColors, 'any'), 192));
+write('apps/shelf/icon-512.png', png(shelfWebIcon(shelfColors, 'any'), 512));
+write('apps/shelf/icon-maskable-512.png', png(shelfWebIcon(shelfColors, 'maskable'), 512));
 
-// Pane: the macOS app icon ("Phone behind glass"), drawn in scripts/pane-icon.mjs. The full
-// cut is used from 64 px up; 32 and 16 px have their own pixel-grid cuts.
+// Pane: the macOS app icon ("Behind glass"), drawn in scripts/pane-icon.mjs. The depth icon is
+// used from 64 px up; 32 and 16 px have their own pixel-grid cuts.
 const paneAt = (side) => (side <= 16 ? paneSmallIcon(tokens.color, 16) : side <= 32 ? paneSmallIcon(tokens.color, 32) : paneIcon(tokens.color));
 write('apps/pane/icon.svg', paneIcon(tokens.color));
 write('apps/pane/icon-32.svg', paneSmallIcon(tokens.color, 32));
 write('apps/pane/icon-16.svg', paneSmallIcon(tokens.color, 16));
+write('apps/pane/mark.svg', paneMark());
+write('apps/pane/mark-32.svg', paneMarkSmall(32));
+write('apps/pane/mark-16.svg', paneMarkSmall(16));
+for (const [name, svg] of Object.entries(paneLayers(tokens.color))) {
+  write(`apps/pane/layers/${name}.svg`, svg);
+}
 for (const side of [1024, 512, 256, 128]) {
   write(`apps/pane/png/icon-${side}.png`, png(paneAt(side), side));
 }
@@ -525,7 +592,7 @@ const appIconContents = {
   info: { author: 'xcode', version: 1 },
 };
 write('apps/pane/AppIcon.appiconset/Contents.json', JSON.stringify(appIconContents, null, 2) + '\n');
-// The website's favicon: the 32 px cut on a tile that fills the canvas.
+// The website's favicon: the 32 px art on a tile that fills the canvas.
 write('apps/pane/favicon.svg', paneSmallIcon(tokens.color, 'favicon'));
 write('apps/pane/favicon-32.png', png(paneSmallIcon(tokens.color, 'favicon'), 32));
 // iconutil ships with macOS; elsewhere the committed Pane.icns stays as it is.
