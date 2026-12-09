@@ -282,6 +282,10 @@
       {
         "from": "readme/cards/shelf-dark.png",
         "to": "org-profile/profile/cards/shelf-dark.png"
+      },
+      {
+        "from": "apps/shelf/web/og.png",
+        "to": "shelf/site/og.png"
       }
     ],
     "keys": [

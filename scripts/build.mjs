@@ -194,15 +194,18 @@ const APP_CARD = {
   name: { size: 124, baseline: 336, tracking: -0.02 },
   line: { size: 38, baselines: [404, 454], tracking: -0.005 },
   foot: { baseline: 560, mark: 44, size: 28, gap: 14 },
+  /** Corner radius of a full-bleed tile icon, as a share of its side (the studio's app tile). */
+  tileCornerShare: 0.224,
 };
 
 /** A link card: the app's icon, name and one line on paper, the studio lockup and address along the foot. */
-function appCard({ iconFile, eyebrow, name, lines, url }) {
+function appCard({ iconFile, iconTile = false, eyebrow, name, lines, url }) {
   const c = APP_CARD;
   const image = readFileSync(join(root, iconFile)).toString('base64');
-  const imageSide = c.icon / macIconBody;
+  const imageSide = iconTile ? c.icon : c.icon / macIconBody;
   const imageX = c.pad - (imageSide - c.icon) / 2;
   const imageY = (c.height - imageSide) / 2;
+  const tileRadius = c.icon * APP_CARD.tileCornerShare;
   const path = (face, text, x, baseline, size, letterSpacing, fill) =>
     `<path d="${textPath(face, text, x, baseline, size, letterSpacing).d}" fill="${fill}"/>`;
   const markScale = c.foot.mark / markBox.size;
@@ -212,7 +215,9 @@ function appCard({ iconFile, eyebrow, name, lines, url }) {
   return svgDoc(
     c.width,
     c.height,
-    `<image href="data:image/png;base64,${image}" x="${imageX}" y="${imageY}" width="${imageSide}" height="${imageSide}"/>` +
+    (iconTile
+      ? `<clipPath id="tile"><rect x="${imageX}" y="${imageY}" width="${imageSide}" height="${imageSide}" rx="${tileRadius}"/></clipPath><image href="data:image/png;base64,${image}" x="${imageX}" y="${imageY}" width="${imageSide}" height="${imageSide}" clip-path="url(#tile)"/>`
+      : `<image href="data:image/png;base64,${image}" x="${imageX}" y="${imageY}" width="${imageSide}" height="${imageSide}"/>`) +
       path(extraBold, eyebrow.toUpperCase(), c.textX, c.eyebrow.baseline, c.eyebrow.size, c.eyebrow.tracking, moss) +
       path(extraBold, name, c.textX, c.name.baseline, c.name.size, c.name.tracking, ink) +
       lines.map((l, i) => path(medium, l, c.textX, c.line.baselines[i], c.line.size, c.line.tracking, muted)).join('') +
@@ -432,6 +437,20 @@ write(
       name: 'Drop',
       lines: ['Install Mac apps from a disk', 'image in one click.'],
       url: 'niduslabs.dev/drop',
+    }),
+    APP_CARD.width,
+  ),
+);
+write(
+  'apps/shelf/web/og.png',
+  opaquePng(
+    appCard({
+      iconFile: 'apps/shelf/icon-512.png',
+      iconTile: true,
+      eyebrow: 'Free and open source',
+      name: 'Shelf',
+      lines: ['Chromium extensions for Helium,', 'installed in one click.'],
+      url: 'shelf.niduslabs.dev',
     }),
     APP_CARD.width,
   ),
