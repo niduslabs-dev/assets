@@ -180,6 +180,49 @@ function banner(width, height) {
   );
 }
 
+/** Mac app icons carry Apple's padding: the tile is 824 of the 1024 grid. */
+const macIconBody = 824 / 1024;
+
+/** The link card for a Mac app (1200 x 630): layout in px, text from the app's page. */
+const APP_CARD = {
+  width: 1200,
+  height: 630,
+  pad: 96,
+  icon: 300,
+  textX: 480,
+  eyebrow: { size: 26, baseline: 214, tracking: 0.04 },
+  name: { size: 124, baseline: 336, tracking: -0.02 },
+  line: { size: 38, baselines: [404, 454], tracking: -0.005 },
+  foot: { baseline: 560, mark: 44, size: 28, gap: 14 },
+};
+
+/** A link card: the app's icon, name and one line on paper, the studio lockup and address along the foot. */
+function appCard({ iconFile, eyebrow, name, lines, url }) {
+  const c = APP_CARD;
+  const image = readFileSync(join(root, iconFile)).toString('base64');
+  const imageSide = c.icon / macIconBody;
+  const imageX = c.pad - (imageSide - c.icon) / 2;
+  const imageY = (c.height - imageSide) / 2;
+  const path = (face, text, x, baseline, size, letterSpacing, fill) =>
+    `<path d="${textPath(face, text, x, baseline, size, letterSpacing).d}" fill="${fill}"/>`;
+  const markScale = c.foot.mark / markBox.size;
+  const markTop = c.foot.baseline - c.foot.mark / 2 - capHeight(c.foot.size) / 2;
+  const word = wordmark(c.pad + c.foot.mark + c.foot.gap, c.foot.baseline, c.foot.size, { word: ink, labs: muted });
+  const urlWidth = textPath(medium, url, 0, 0, c.foot.size, 0).width;
+  return svgDoc(
+    c.width,
+    c.height,
+    `<image href="data:image/png;base64,${image}" x="${imageX}" y="${imageY}" width="${imageSide}" height="${imageSide}"/>` +
+      path(extraBold, eyebrow.toUpperCase(), c.textX, c.eyebrow.baseline, c.eyebrow.size, c.eyebrow.tracking, moss) +
+      path(extraBold, name, c.textX, c.name.baseline, c.name.size, c.name.tracking, ink) +
+      lines.map((l, i) => path(medium, l, c.textX, c.line.baselines[i], c.line.size, c.line.tracking, muted)).join('') +
+      `<g transform="translate(${c.pad} ${markTop}) scale(${markScale}) translate(${-markBox.x} ${-markBox.x})">${markShapes({ tile: ink, seed: moss })}</g>` +
+      word.svg +
+      path(medium, url, c.width - c.pad - urlWidth, c.foot.baseline, c.foot.size, 0, muted),
+    paper,
+  );
+}
+
 /** A 24-bit PNG (no alpha channel), for stores that refuse transparency. */
 function opaquePng(svg, width) {
   const image = new Resvg(svg, { fitTo: { mode: 'width', value: width } }).render();
@@ -376,6 +419,36 @@ write('web/icon-monochrome-512.png', png(icon(512, { ground: 'none', colors: mon
 // Social cards.
 write('social/og-image.png', png(socialCard(1200, 630), 1200));
 write('social/github-social-preview.png', png(socialCard(1280, 640), 1280));
+// X's profile header (3:1): the centred lockup keeps clear of the avatar, the back and search buttons and the side crops.
+write('social/x-header.png', opaquePng(banner(1500, 500), 1500));
+
+// Link cards for the Mac apps' pages (niduslabs.dev/drop, /pane): og:image and twitter:image.
+write(
+  'apps/drop/web/og.png',
+  opaquePng(
+    appCard({
+      iconFile: 'apps/drop/Drop.iconset/icon_256x256@2x.png',
+      eyebrow: 'Free and open source',
+      name: 'Drop',
+      lines: ['Install Mac apps from a disk', 'image in one click.'],
+      url: 'niduslabs.dev/drop',
+    }),
+    APP_CARD.width,
+  ),
+);
+write(
+  'apps/pane/web/og.png',
+  opaquePng(
+    appCard({
+      iconFile: 'apps/pane/png/icon-512.png',
+      eyebrow: 'Free and open source',
+      name: 'Pane',
+      lines: ['The Android emulator in a', 'clean Mac window.'],
+      url: 'niduslabs.dev/pane',
+    }),
+    APP_CARD.width,
+  ),
+);
 
 // Store pages.
 write('stores/google-play-header.png', opaquePng(banner(4096, 2304), 4096));
