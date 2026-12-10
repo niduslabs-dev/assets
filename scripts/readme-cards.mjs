@@ -99,8 +99,7 @@ const cards = [
   {
     id: 'splito',
     icon: { kind: 'tile', file: 'apps/splito/google-play-icon-512.png' },
-    eyebrow: 'Coming soon',
-    badge: true,
+    eyebrow: 'Mobile',
     title: 'Splito',
     body: 'Split expenses. Stay friends. Settle up over UPI, on iPhone and Android.',
     link: 'niduslabs.dev/splito',
