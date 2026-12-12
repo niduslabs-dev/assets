@@ -1081,6 +1081,11 @@
       "value": 1500,
       "description": "a confirmation (Copied) stays this long, then the control returns"
     },
+    "motion.duration.revealed": {
+      "type": "duration",
+      "value": 30000,
+      "description": "a revealed secret (a value, a one-time code) hides again after this"
+    },
     "motion.easing.easeOut": {
       "type": "cubicBezier",
       "value": [

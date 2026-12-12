@@ -620,7 +620,8 @@ export const tokens = {
       "minDwell": 600,
       "typeahead": 1000,
       "afterDone": 6000,
-      "confirm": 1500
+      "confirm": 1500,
+      "revealed": 30000
     },
     "easing": {
       "easeOut": [

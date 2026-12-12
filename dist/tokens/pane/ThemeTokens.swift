@@ -252,6 +252,8 @@ enum ThemeTokens {
             static let afterDone: TimeInterval = 6
             /// a confirmation (Copied) stays this long, then the control returns
             static let confirm: TimeInterval = 1.5
+            /// a revealed secret (a value, a one-time code) hides again after this
+            static let revealed: TimeInterval = 30
         }
         enum Easing {
             static let easeOut = Animation.timingCurve(0, 0, 0.58, 1, duration: 1)

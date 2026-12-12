@@ -127,6 +127,7 @@
   --motion-duration-typeahead: 1000ms;
   --motion-duration-after-done: 6000ms;
   --motion-duration-confirm: 1500ms;
+  --motion-duration-revealed: 30000ms;
   --motion-easing-ease-out: cubic-bezier(0, 0, 0.58, 1);
   --motion-easing-ease-in-out: cubic-bezier(0.42, 0, 0.58, 1);
   --motion-distance-swap-blur: 6px;
