@@ -379,6 +379,17 @@ export const tokens = {
       "size": 15,
       "weight": 600
     },
+    "sectionTitleRegular": {
+      "family": [
+        "-apple-system",
+        "BlinkMacSystemFont",
+        "SF Pro Text",
+        "system-ui",
+        "sans-serif"
+      ],
+      "size": 15,
+      "weight": 400
+    },
     "body": {
       "family": [
         "-apple-system",
@@ -423,6 +434,17 @@ export const tokens = {
       "size": 12,
       "weight": 400
     },
+    "calloutMedium": {
+      "family": [
+        "-apple-system",
+        "BlinkMacSystemFont",
+        "SF Pro Text",
+        "system-ui",
+        "sans-serif"
+      ],
+      "size": 12,
+      "weight": 500
+    },
     "caption": {
       "family": [
         "-apple-system",
@@ -430,6 +452,16 @@ export const tokens = {
         "SF Pro Text",
         "system-ui",
         "sans-serif"
+      ],
+      "size": 11,
+      "weight": 400
+    },
+    "captionMono": {
+      "family": [
+        "ui-monospace",
+        "SF Mono",
+        "Menlo",
+        "monospace"
       ],
       "size": 11,
       "weight": 400
@@ -613,6 +645,17 @@ export const tokens = {
       "pageBlur": 8,
       "staggerBlur": 10,
       "exitBlur": 12
+    },
+    "roll": {
+      "rise": 6,
+      "scale": 0.8,
+      "blur": 1.5,
+      "blurDuration": 150,
+      "fadeDuration": 220,
+      "springDuration": 350,
+      "springBounce": 0.4,
+      "staggerMax": 70,
+      "staggerSpan": 150
     }
   },
   "size": {
@@ -748,7 +791,16 @@ export const tokens = {
     "menuPanel": {
       "width": 232,
       "tallRowHeight": 44,
-      "headerHeight": 22
+      "headerHeight": 22,
+      "switcherWidth": 262,
+      "submenuWidth": 150,
+      "switcherSubmenuWidth": 242,
+      "lineSpacing": 1
+    },
+    "infoPopover": {
+      "width": 296,
+      "paddingX": 14,
+      "lineSpacing": 5.4
     }
   },
   "app": {
@@ -849,6 +901,51 @@ export const tokens = {
           "dark": "rgba(244, 244, 246, 0.3)",
           "lightContrast": "rgba(244, 244, 246, 0.3)",
           "darkContrast": "rgba(244, 244, 246, 0.3)"
+        },
+        "frameInnerEdge": {
+          "light": "rgba(255, 255, 255, 0.08)",
+          "dark": "rgba(255, 255, 255, 0.06)",
+          "lightContrast": "rgba(255, 255, 255, 0.08)",
+          "darkContrast": "rgba(255, 255, 255, 0.06)"
+        },
+        "captureFlash": {
+          "light": "#FFFFFF",
+          "dark": "#FFFFFF",
+          "lightContrast": "#FFFFFF",
+          "darkContrast": "#FFFFFF"
+        }
+      },
+      "opacity": {
+        "captureFlash": 0.5
+      },
+      "shadow": {
+        "notice": {
+          "color": "rgba(0, 0, 0, 0.3)",
+          "offsetX": 0,
+          "offsetY": 3,
+          "blur": 16,
+          "spread": 0
+        },
+        "modePill": {
+          "color": "rgba(0, 0, 0, 0.1)",
+          "offsetX": 0,
+          "offsetY": 1,
+          "blur": 3,
+          "spread": 0
+        },
+        "toolCard": {
+          "color": "rgba(0, 0, 0, 0.3)",
+          "offsetX": 0,
+          "offsetY": 8,
+          "blur": 20,
+          "spread": 0
+        },
+        "loupe": {
+          "color": "rgba(0, 0, 0, 0.35)",
+          "offsetX": 0,
+          "offsetY": 8,
+          "blur": 20,
+          "spread": 0
         }
       },
       "motion": {
@@ -867,7 +964,30 @@ export const tokens = {
         "titleRow": {
           "height": 52,
           "titleLeading": 28,
-          "more": 36
+          "more": 36,
+          "fallbackLeading": 108,
+          "trailingPadding": 56
+        },
+        "window": {
+          "cascadeStep": 28
+        },
+        "screen": {
+          "actionGap": 20,
+          "startPaddingX": 20
+        },
+        "errorCard": {
+          "glyph": 40
+        },
+        "titleButton": {
+          "paddingX": 9,
+          "chevron": 8
+        },
+        "notice": {
+          "height": 28
+        },
+        "statusDot": 8,
+        "infoPopover": {
+          "leading": 150
         },
         "frame": {
           "bezel": 10,
@@ -877,12 +997,49 @@ export const tokens = {
           "buttonDepthNear": 7,
           "buttonDepthPressed": 1,
           "buttonProximity": 24,
-          "buttonHitDepth": 14
+          "buttonHitDepth": 14,
+          "edgeWidth": 1,
+          "innerEdgeInset": 3,
+          "innerEdgeWidth": 0.5,
+          "buttonEdgeWidth": 0.75,
+          "buttonRadius": 2,
+          "buttonHitOutset": 4,
+          "power": {
+            "offset": 150,
+            "length": 56
+          },
+          "volumeUp": {
+            "offset": 232,
+            "length": 46
+          },
+          "volumeDown": {
+            "offset": 278,
+            "length": 46
+          }
         },
         "chip": {
           "height": 20,
           "paddingX": 7,
           "outline": 1.5
+        },
+        "tools": {
+          "halo": 1,
+          "guideDash": 4,
+          "guideGap": 3,
+          "cardWidth": 250,
+          "cardPaddingY": 10,
+          "cardRowGap": 5,
+          "cardColumnGap": 10,
+          "cardKeyWidth": 52,
+          "cardLineHeight": 14,
+          "cardGap": 14,
+          "capLength": 12,
+          "loupeCell": 12,
+          "loupePaperRing": 1.5,
+          "loupeInkRing": 1.5,
+          "loupeOffset": 14,
+          "swatch": 10,
+          "swatchRadius": 3
         }
       }
     }
