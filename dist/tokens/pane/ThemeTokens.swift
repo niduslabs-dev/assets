@@ -105,7 +105,7 @@ enum ThemeTokens {
             static let system = "-apple-system"
             /// Numbers that change, and big figures.
             static let rounded = "ui-rounded"
-            /// File paths.
+            /// File paths, and values shown as is (type.mono).
             static let mono = "ui-monospace"
         }
         enum Wordmark {
@@ -146,6 +146,7 @@ enum ThemeTokens {
         static let caption = ThemeType(size: 11, weight: .regular, family: .system)
         static let groupLabel = ThemeType(size: 11, weight: .medium, family: .system)
         static let micro = ThemeType(size: 10, weight: .semibold, family: .system)
+        static let mono = ThemeType(size: 13, weight: .regular, family: .mono)
         static let reading = ThemeType(size: 17, weight: .regular, family: .system)
     }
     enum LineHeight {

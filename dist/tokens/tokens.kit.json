@@ -378,7 +378,7 @@
         "Menlo",
         "monospace"
       ],
-      "description": "File paths."
+      "description": "File paths, and values shown as is (type.mono)."
     },
     "font.wordmark.nidus": {
       "type": "fontWeight",
@@ -711,6 +711,25 @@
     "type.micro.weight": {
       "type": "fontWeight",
       "value": 600
+    },
+    "type.mono.family": {
+      "type": "fontFamily",
+      "value": [
+        "ui-monospace",
+        "SF Mono",
+        "Menlo",
+        "monospace"
+      ],
+      "description": "File paths, and values shown as is (type.mono)."
+    },
+    "type.mono.size": {
+      "type": "dimension",
+      "value": 13,
+      "description": "values shown as is: keys, env lines, recovery keys, codes (tabular digits). Blocks (PEM, JSON) use callout's size; inline values take their line's size"
+    },
+    "type.mono.weight": {
+      "type": "fontWeight",
+      "value": 400
     },
     "type.reading.family": {
       "type": "fontFamily",

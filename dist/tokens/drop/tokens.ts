@@ -456,6 +456,16 @@ export const tokens = {
       "size": 10,
       "weight": 600
     },
+    "mono": {
+      "family": [
+        "ui-monospace",
+        "SF Mono",
+        "Menlo",
+        "monospace"
+      ],
+      "size": 13,
+      "weight": 400
+    },
     "reading": {
       "family": [
         "-apple-system",
