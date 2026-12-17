@@ -537,41 +537,90 @@ const jakartaExtraBold = font('PlusJakartaSans_800ExtraBold.ttf');
 const jakartaMedium = font('PlusJakartaSans_500Medium.ttf');
 
 /**
- * Splito's link-preview image (niduslabs.dev/splito): the flat mark on the brand purple, two faint
- * white circles, and the name, headline and line in Plus Jakarta Sans, Splito's own type.
- * Sizes are pixels on the 1200 x 630 card; text positions are baselines.
+ * Splito's link card, as its page opens: the headline beside the bill, whose end is cut into a strip per friend.
+ * A longer strip is a bigger share, in whole rupees, which still add up to the total. The people, the amounts and their tones are the page's own example
+ * (website, public/splito/); the faces are the app's (apps/splito/card-art/). Sizes are pixels on the card.
  */
 const SPLITO_OG = {
   width: 1200,
   height: 630,
-  mark: { cx: 260, cy: 315, height: 226 },
-  circles: [
-    { cx: 1120, cy: 80, r: 300, opacity: 0.07 },
-    { cx: 90, cy: 670, r: 250, opacity: 0.05 },
+  ground: '#6B5CF0', // the store art's purple
+  paper: '#FFFDF6',
+  print: '#2A2620',
+  faint: '#6D665A',
+  perforation: '#CFC6B2',
+  pad: 60,
+  brand: { mark: 44, size: 34, baseline: 92, gap: 14 },
+  headline: { lines: ['Split', 'expenses.', 'Stay friends.'], size: 98, tracking: -0.055, baselines: [262, 354, 446] },
+  foot: { text: 'Free, with no ads.', size: 28, baseline: 562 },
+  bill: { x: 664, width: 490, tilt: 1.6, inset: 28, title: 78, rule: 104, total: 166, cut: 200, gap: 4 },
+  strip: { face: 60, faceTop: 22, name: 21, amount: 26 },
+  people: [
+    { face: 'you', name: 'You', amount: '₹1,279', length: 322, tile: '#FFDFC6', spot: '#FFAD80' },
+    { face: 'krrish', name: 'Krrish', amount: '₹1,096', length: 290, tile: '#CDF2DF', spot: '#80D9B8' },
+    { face: 'rudy', name: 'Rudy', amount: '₹1,096', length: 290, tile: '#E3E6EA', spot: '#BAC1CA' },
+    { face: 'sohail', name: 'Sohail', amount: '₹603', length: 206, tile: '#C6E6F6', spot: '#8EC4EE' },
+    { face: 'ananya', name: 'Ananya', amount: '₹786', length: 238, tile: '#F2D2EE', spot: '#E0A2DB' },
   ],
-  textX: 480,
-  name: { text: 'Splito', size: 64, tracking: -0.01, baseline: 256 },
-  headline: { lines: ['Split expenses.', 'Stay friends.'], size: 76, baselines: [348, 433] },
-  line: { text: 'Split what you share. Settle over UPI.', size: 30, baseline: 494 },
 };
 
 function splitoOg() {
-  const { width, height, mark, circles, textX, name, headline, line } = SPLITO_OG;
+  const { width, height, ground, paper: sheet, print, faint, perforation, pad, brand, headline, foot, bill, strip, people } = SPLITO_OG;
   const white = splitoTokens.onPrimary;
-  const lilac = splitoTokens.brandLilac;
-  const text = (face, t, baseline, size, fill, letterSpacing = 0) =>
-    `<path d="${textPath(face, t, textX, baseline, size, letterSpacing).d}" fill="${fill}"/>`;
+  const path = (face, text, x, baseline, size, fill, tracking = -0.03) =>
+    `<path d="${textPath(face, text, x, baseline, size, tracking).d}" fill="${fill}"/>`;
+  const end = (face, text, right, baseline, size, fill, tracking = -0.03) =>
+    path(face, text, right - textPath(face, text, 0, 0, size, tracking).width, baseline, size, fill, tracking);
+  const middle = (face, text, centre, baseline, size, fill, tracking = -0.03) =>
+    path(face, text, centre - textPath(face, text, 0, 0, size, tracking).width / 2, baseline, size, fill, tracking);
+  const left = bill.x + bill.inset;
+  const right = bill.x + bill.width - bill.inset;
+  const dashes = (y, from, to) =>
+    `<path d="M${from} ${y}H${to}" stroke="${perforation}" stroke-width="3" stroke-dasharray="8 6"/>`;
+  const slot = (bill.width - bill.gap * (people.length - 1)) / people.length;
+  const shapes = people.map((person, i) => {
+    const x = bill.x + i * (slot + bill.gap);
+    const bottom = bill.cut + person.length;
+    const torn = [0, 8, 2, 10, 1, 7, 3].map((dip, k, all) => `L${x + slot - (slot * k) / (all.length - 1)} ${bottom - dip}`).join('');
+    const centre = x + slot / 2;
+    const faceY = bill.cut + strip.faceTop + strip.face / 2;
+    const r = strip.face / 2;
+    const art = readFileSync(join(root, `apps/splito/card-art/${person.face}.svg`)).toString('base64');
+    return {
+      paper: `<path d="M${x} ${bill.cut}H${x + slot}${torn}Z"/>`,
+      print:
+        `<clipPath id="${person.face}"><circle cx="${centre}" cy="${faceY}" r="${r}"/></clipPath><g clip-path="url(#${person.face})">` +
+        `<circle cx="${centre}" cy="${faceY}" r="${r}" fill="${person.tile}"/><circle cx="${centre - r * 0.32}" cy="${faceY - r * 0.36}" r="${r * 0.62}" fill="${person.spot}"/>` +
+        `<image href="data:image/svg+xml;base64,${art}" x="${centre - r}" y="${faceY - r * 0.88}" width="${strip.face}" height="${strip.face}"/></g>` +
+        middle(jakartaMedium, person.name, centre, bottom - 56, strip.name, faint) +
+        middle(jakartaExtraBold, person.amount, centre, bottom - 28, strip.amount, print, -0.05),
+    };
+  });
   return svgDoc(
     width,
     height,
-    circles.map((c) => `<circle cx="${c.cx}" cy="${c.cy}" r="${c.r}" fill="${white}" fill-opacity="${c.opacity}"/>`).join('') +
-      splitoMarkAt(mark.cx, mark.cy, mark.height, white, lilac) +
-      text(jakartaExtraBold, name.text, name.baseline, name.size, lilac, name.tracking) +
-      headline.lines.map((l, i) => text(jakartaExtraBold, l, headline.baselines[i], headline.size, white)).join('') +
-      text(jakartaMedium, line.text, line.baseline, line.size, white),
-    splitoTokens.brandPurple,
+    `<defs><filter id="soft" x="-20%" y="-20%" width="140%" height="150%"><feGaussianBlur stdDeviation="16"/></filter></defs>` +
+      splitoMarkAt(pad + brand.mark / 2, brand.baseline - 12, brand.mark, white, splitoTokens.brandLilac) +
+      path(jakartaExtraBold, 'Splito', pad + brand.mark + brand.gap, brand.baseline, brand.size, white) +
+      headline.lines.map((line, i) => path(jakartaExtraBold, line, pad - 4, headline.baselines[i], headline.size, white, headline.tracking)).join('') +
+      path(jakartaMedium, foot.text, pad, foot.baseline, foot.size, white, -0.01) +
+      `<g transform="rotate(${bill.tilt} ${bill.x + bill.width / 2} 0)">` +
+      `<g fill="#120A46" fill-opacity="0.38" filter="url(#soft)" transform="translate(0 14)"><rect x="${bill.x}" y="-60" width="${bill.width}" height="${bill.cut + 60}"/>${shapes.map((s) => s.paper).join('')}</g>` +
+      `<g fill="${sheet}"><rect x="${bill.x}" y="-60" width="${bill.width}" height="${bill.cut + 60}"/>${shapes.map((s) => s.paper).join('')}</g>` +
+      path(jakartaExtraBold, 'Fisherman’s Wharf', left, bill.title, 33, print, -0.04) +
+      dashes(bill.rule, left, right) +
+      path(jakartaExtraBold, 'Total', left, bill.total, 38, print, -0.04) +
+      end(jakartaExtraBold, '₹4,860', right, bill.total, 38, print, -0.04) +
+      dashes(bill.cut, bill.x, bill.x + bill.width) +
+      shapes.map((s) => s.print).join('') +
+      `</g>`,
+    ground,
   );
 }
+
+/** A full-bleed square icon with its corners rounded like a home-screen tile. */
+const roundedIcon = (svg, side) =>
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${side} ${side}"><clipPath id="corners"><rect width="${side}" height="${side}" rx="${side * APP_CARD.tileCornerShare}"/></clipPath><g clip-path="url(#corners)">${svg.replace(/^<\?xml[^>]*>\s*/, '')}</g></svg>\n`;
 
 const splitoColors = {
   purple: splitoTokens.brandPurple,
@@ -598,6 +647,11 @@ const splitoSplashes = splitoSplash(splitoColors, SPLITO_SPLASH_GROUND);
 write('apps/splito/splash/splash-icon.png', opaquePng(splitoSplashes.light, splitoSplashes.size));
 write('apps/splito/splash/splash-icon-dark.png', opaquePng(splitoSplashes.dark, splitoSplashes.size));
 write('apps/splito/web/og.png', opaquePng(splitoOg(), SPLITO_OG.width));
+// The website's favicon: the full icon with the corners a browser tab doesn't round itself.
+const splitoFavicon = roundedIcon(splitoIos.light, 1024);
+write('apps/splito/web/favicon.svg', splitoFavicon);
+write('apps/splito/web/favicon-32.png', png(splitoFavicon, 32));
+write('apps/splito/web/favicon.ico', ico([16, 32, 48].map((size) => ({ size, data: png(splitoFavicon, size) }))));
 write('apps/splito/splito-mark.svg', splitoMarkTwoTone(splitoColors));
 write('apps/splito/splito-mark.generated.ts', splitoMarkModule());
 write('apps/splito/store-art/splito-mark.generated.js', splitoMarkScript());

@@ -415,24 +415,16 @@
         "to": "website/public/splito/icon.png"
       },
       {
-        "from": "apps/splito/ios/icon.png",
-        "make": {
-          "png": 32
-        },
-        "out": "apps/splito/web/favicon-32.png",
+        "from": "apps/splito/web/favicon-32.png",
         "to": "website/public/splito/favicon-32.png"
       },
       {
-        "from": "apps/splito/ios/icon.png",
-        "make": {
-          "ico": [
-            16,
-            32,
-            48
-          ]
-        },
-        "out": "apps/splito/web/favicon.ico",
+        "from": "apps/splito/web/favicon.ico",
         "to": "website/public/splito/favicon.ico"
+      },
+      {
+        "from": "apps/splito/web/favicon.svg",
+        "to": "website/public/splito/favicon.svg"
       },
       {
         "from": "apps/splito/web/og.png",
