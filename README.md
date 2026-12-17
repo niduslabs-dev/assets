@@ -82,7 +82,7 @@ The studio's logo, icons, social images, store art and design tokens.
 **`apps/device/`**
 
 - Files: `icon.svg`, `png/` (1024, 512, 256, 128), `Device.iconset/`, `Device.icns`, `favicon.svg`, `favicon-32.png`, `mark.svg` (one colour), `web/` (`apple-touch-icon.png`, `og.png`).
-- Use: Device's README icon and GitHub social preview (docs and web only, no store assets). See [App icons](#app-icons).
+- Use: Device’s product page, README icon and GitHub social preview. See [App icons](#app-icons).
 
 **`apps/shelf/`**
 

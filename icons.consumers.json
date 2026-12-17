@@ -457,6 +457,18 @@
     ],
     "device": [
       {
+        "from": "apps/device/favicon-32.png",
+        "to": "website/public/device/favicon-32.png"
+      },
+      {
+        "from": "apps/device/web/apple-touch-icon.png",
+        "to": "website/public/device/apple-touch-icon.png"
+      },
+      {
+        "from": "apps/device/web/og.png",
+        "to": "website/public/device/og.png"
+      },
+      {
         "from": "apps/device/png/icon-256.png",
         "to": "device/docs/icon.png"
       },
