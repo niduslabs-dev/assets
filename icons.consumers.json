@@ -454,6 +454,30 @@
         "from": "readme/cards/splito-dark.png",
         "to": "org-profile/profile/cards/splito-dark.png"
       }
+    ],
+    "device": [
+      {
+        "from": "apps/device/png/icon-256.png",
+        "to": "device/docs/icon.png"
+      },
+      {
+        "from": "apps/device/web/og.png",
+        "to": "device/docs/social-preview.png"
+      },
+      {
+        "from": "apps/device/icon.svg",
+        "make": {
+          "webp": 256,
+          "crop": [
+            100,
+            100,
+            824,
+            824
+          ]
+        },
+        "out": "apps/device/studio-tile.webp",
+        "to": "studio/device/icon.webp"
+      }
     ]
   }
 }

@@ -79,6 +79,11 @@ The studio's logo, icons, social images, store art and design tokens.
 - Files: `icon.svg`, `png/` (1024, 512, 256, 128), `Pane.iconset/`, `Pane.icns`, `AppIcon.appiconset/`, `favicon.svg`, `favicon-32.png`, `mark.svg` (one colour), `layers/` (flat layers for Icon Composer).
 - Use: Pane's app icon. See [App icons](#app-icons).
 
+**`apps/device/`**
+
+- Files: `icon.svg`, `png/` (1024, 512, 256, 128), `Device.iconset/`, `Device.icns`, `favicon.svg`, `favicon-32.png`, `mark.svg` (one colour), `web/` (`apple-touch-icon.png`, `og.png`).
+- Use: Device's README icon and GitHub social preview (docs and web only, no store assets). See [App icons](#app-icons).
+
 **`apps/shelf/`**
 
 - Files: `icon.svg` (1024, Apple's grid), `mark.svg` (one colour), `favicon.svg`, `favicon.ico` (16, 32, 48), `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`.
@@ -131,6 +136,15 @@ The studio's logo, icons, social images, store art and design tokens.
 - Every size is the full icon scaled down: no separate small drawings.
 - `favicon.svg` and `favicon.ico` (16, 32, 48): the rounded tile filling the canvas, as `icon-192.png`.
 - `apple-touch-icon.png` and `icon-maskable-512.png`: the depth icon, full bleed. `icon-192.png` and `icon-512.png`: the rounded tile filling the canvas.
+
+**Device**
+
+- Icon: "the Badge": a light device (rounded square) on Apple's ink tile, with one moss badge seated in a notch at its corner: the single agent that holds the device. Moss, never red, with the notch hugging it, so it reads as a seat and not an unread count.
+- Drawn in `scripts/device-icon.mjs`.
+- Every size, 16 px included, is the full icon scaled down: no separate small drawings.
+- One colour: `mark.svg`.
+- `web/og.png`: the link card (`appCard` in `scripts/build.mjs`), also Device's GitHub social preview.
+- `npm run build` packs `Device.icns` (on a Mac).
 
 **Keys**
 

@@ -13,6 +13,7 @@ import { Resvg } from '@resvg/resvg-js';
 import opentype from 'opentype.js';
 
 import { keysIcon, keysMark, keysWebIcon } from './keys-icon.mjs';
+import { deviceIcon, deviceMark, deviceWebIcon } from './device-icon.mjs';
 import { paneIcon, paneLayers, paneMark, paneWebIcon } from './pane-icon.mjs';
 import {
   splitoAndroid,
@@ -726,6 +727,42 @@ if (process.platform === 'darwin') {
   execFileSync('iconutil', ['-c', 'icns', join(root, 'apps/pane/Pane.iconset'), '-o', join(root, 'apps/pane/Pane.icns')]);
   console.log('apps/pane/Pane.icns');
 }
+
+// Device: the CLI's icon ("the Badge"), drawn in scripts/device-icon.mjs. Every size, 16 px included, is the
+// full icon scaled down: never a separate small drawing. For docs and web only: no store assets.
+const deviceSvg = deviceIcon({ ink, mossOnDark });
+write('apps/device/icon.svg', deviceSvg);
+write('apps/device/mark.svg', deviceMark());
+for (const side of [1024, 512, 256, 128]) {
+  write(`apps/device/png/icon-${side}.png`, png(deviceSvg, side));
+}
+for (const [name, side] of iconset) {
+  write(`apps/device/Device.iconset/${name}`, png(deviceSvg, side));
+}
+const deviceFavicon = deviceWebIcon({ ink, mossOnDark });
+write('apps/device/favicon.svg', deviceFavicon);
+write('apps/device/favicon-32.png', png(deviceFavicon, 32));
+write('apps/device/web/apple-touch-icon.png', png(deviceSvg, 180));
+// iconutil ships with macOS; elsewhere the committed Device.icns stays as it is.
+if (process.platform === 'darwin') {
+  execFileSync('iconutil', ['-c', 'icns', join(root, 'apps/device/Device.iconset'), '-o', join(root, 'apps/device/Device.icns')]);
+  console.log('apps/device/Device.icns');
+}
+
+// Device's link card, after its icon PNGs are written (it reads icon-512.png).
+write(
+  'apps/device/web/og.png',
+  opaquePng(
+    appCard({
+      iconFile: 'apps/device/png/icon-512.png',
+      eyebrow: 'Free and open source',
+      name: 'Device',
+      lines: ['A CLI for agents driving', 'simulators and emulators.'],
+      url: 'github.com/niduslabs-dev/device',
+    }),
+    APP_CARD.width,
+  ),
+);
 
 // Keys: the Seal with a keyhole, drawn in scripts/keys-icon.mjs. Every size, 16 px included, is the full
 // icon scaled down; the favicon is the web tile icon. The web icons in apps/keys/web/ are copied into the
