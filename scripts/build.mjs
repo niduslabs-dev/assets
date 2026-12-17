@@ -13,7 +13,7 @@ import { Resvg } from '@resvg/resvg-js';
 import opentype from 'opentype.js';
 
 import { keysIcon, keysMark, keysWebIcon } from './keys-icon.mjs';
-import { deviceIcon, deviceMark, deviceWebIcon } from './device-icon.mjs';
+import { deviceColors, deviceIcon, deviceMark, deviceWebIcon } from './device-icon.mjs';
 import { paneIcon, paneLayers, paneMark, paneWebIcon } from './pane-icon.mjs';
 import {
   splitoAndroid,
@@ -200,7 +200,7 @@ const APP_CARD = {
 };
 
 /** A link card: the app's icon, name and one line on paper, the studio lockup and address along the foot. */
-function appCard({ iconFile, iconTile = false, eyebrow, name, lines, url }) {
+function appCard({ iconFile, iconTile = false, eyebrow, name, lines, url, accent = moss }) {
   const c = APP_CARD;
   const image = readFileSync(join(root, iconFile)).toString('base64');
   const imageSide = iconTile ? c.icon : c.icon / macIconBody;
@@ -219,7 +219,7 @@ function appCard({ iconFile, iconTile = false, eyebrow, name, lines, url }) {
     (iconTile
       ? `<clipPath id="tile"><rect x="${imageX}" y="${imageY}" width="${imageSide}" height="${imageSide}" rx="${tileRadius}"/></clipPath><image href="data:image/png;base64,${image}" x="${imageX}" y="${imageY}" width="${imageSide}" height="${imageSide}" clip-path="url(#tile)"/>`
       : `<image href="data:image/png;base64,${image}" x="${imageX}" y="${imageY}" width="${imageSide}" height="${imageSide}"/>`) +
-      path(extraBold, eyebrow.toUpperCase(), c.textX, c.eyebrow.baseline, c.eyebrow.size, c.eyebrow.tracking, moss) +
+      path(extraBold, eyebrow.toUpperCase(), c.textX, c.eyebrow.baseline, c.eyebrow.size, c.eyebrow.tracking, accent) +
       path(extraBold, name, c.textX, c.name.baseline, c.name.size, c.name.tracking, ink) +
       lines.map((l, i) => path(medium, l, c.textX, c.line.baselines[i], c.line.size, c.line.tracking, muted)).join('') +
       `<g transform="translate(${c.pad} ${markTop}) scale(${markScale}) translate(${-markBox.x} ${-markBox.x})">${markShapes({ tile: ink, seed: moss })}</g>` +
@@ -758,7 +758,8 @@ write(
       eyebrow: 'Free and open source',
       name: 'Device',
       lines: ['A CLI for agents driving', 'simulators and emulators.'],
-      url: 'github.com/niduslabs-dev/device',
+      url: 'niduslabs.dev/device',
+      accent: deviceColors.accent,
     }),
     APP_CARD.width,
   ),

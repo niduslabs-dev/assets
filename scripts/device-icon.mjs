@@ -23,8 +23,8 @@ export const deviceLayout = {
   badge: { r: 40 },
 };
 
-/** The Device page's dark ground, its paper and its blue on dark. */
-export const deviceColors = { ink: '#111319', paper: '#FFFEFA', badge: '#97B4F9' };
+/** The Device page's dark ground, its paper, its blue on dark (the badge) and its blue on light (the link card's accent). */
+export const deviceColors = { ink: '#111319', paper: '#FFFEFA', badge: '#97B4F9', accent: '#143DE0' };
 
 /** The depth icon's shading stops around those colours. */
 const shade = {

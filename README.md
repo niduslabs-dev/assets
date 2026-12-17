@@ -143,7 +143,7 @@ The studio's logo, icons, social images, store art and design tokens.
 - Drawn in `scripts/device-icon.mjs`, in the Device page's own ink, paper and blue, not the studio's moss.
 - Every size, 16 px included, is the full icon scaled down: no separate small drawings.
 - One colour: `mark.svg`.
-- `web/og.png`: the link card (`appCard` in `scripts/build.mjs`), also Device's GitHub social preview.
+- `web/og.png`: the link card (`appCard` in `scripts/build.mjs`, with the page's blue as its accent), also Device's GitHub social preview.
 - `npm run build` packs `Device.icns` (on a Mac).
 
 **Keys**
