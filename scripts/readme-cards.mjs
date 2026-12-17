@@ -102,7 +102,7 @@ const cards = [
     eyebrow: 'Command line',
     title: 'Device',
     body: 'Let your coding agent use an app on the iOS Simulator or Android emulator.',
-    link: 'github.com/niduslabs-dev/device',
+    link: 'niduslabs.dev/device',
   },
   {
     id: 'splito',
