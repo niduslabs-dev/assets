@@ -97,6 +97,14 @@ const cards = [
     link: 'shelf.niduslabs.dev',
   },
   {
+    id: 'device',
+    icon: { kind: 'mac', file: 'apps/device/png/icon-512.png' },
+    eyebrow: 'Command line',
+    title: 'Device',
+    body: 'Let your coding agent use an app on the iOS Simulator or Android emulator.',
+    link: 'github.com/niduslabs-dev/device',
+  },
+  {
     id: 'splito',
     icon: { kind: 'tile', file: 'apps/splito/google-play-icon-512.png' },
     eyebrow: 'Mobile',

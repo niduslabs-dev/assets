@@ -465,6 +465,14 @@
         "to": "device/docs/social-preview.png"
       },
       {
+        "from": "readme/cards/device-light.png",
+        "to": "org-profile/profile/cards/device-light.png"
+      },
+      {
+        "from": "readme/cards/device-dark.png",
+        "to": "org-profile/profile/cards/device-dark.png"
+      },
+      {
         "from": "apps/device/icon.svg",
         "make": {
           "webp": 256,
