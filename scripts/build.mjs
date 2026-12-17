@@ -730,7 +730,7 @@ if (process.platform === 'darwin') {
 
 // Device: the CLI's icon ("the Badge"), drawn in scripts/device-icon.mjs. Every size, 16 px included, is the
 // full icon scaled down: never a separate small drawing. For docs and web only: no store assets.
-const deviceSvg = deviceIcon({ ink, mossOnDark });
+const deviceSvg = deviceIcon();
 write('apps/device/icon.svg', deviceSvg);
 write('apps/device/mark.svg', deviceMark());
 for (const side of [1024, 512, 256, 128]) {
@@ -739,7 +739,7 @@ for (const side of [1024, 512, 256, 128]) {
 for (const [name, side] of iconset) {
   write(`apps/device/Device.iconset/${name}`, png(deviceSvg, side));
 }
-const deviceFavicon = deviceWebIcon({ ink, mossOnDark });
+const deviceFavicon = deviceWebIcon();
 write('apps/device/favicon.svg', deviceFavicon);
 write('apps/device/favicon-32.png', png(deviceFavicon, 32));
 write('apps/device/web/apple-touch-icon.png', png(deviceSvg, 180));

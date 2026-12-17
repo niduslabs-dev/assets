@@ -1,15 +1,16 @@
 /**
  * Device's icon, "the Badge": a device (a rounded square) with one badge seated in a notch
- * at its corner, the single agent that holds the device. The badge is moss, never red, and
+ * at its corner, the single agent that holds the device. The badge is blue, never red, and
  * the notch hugs it, so it reads as a seat and not as an unread count.
  *
  * One geometry (a 256 box, the square from 40 to 216) feeds every file: the depth icon on
  * Apple's 1024 grid (every size, 16 px included, is it scaled down), the web favicon (the
  * same art filling the canvas) and the one-colour mark. The depth icon is the studio recipe
- * on an ink ground: a light face with its own gradient and highlight, a moss badge lit from
+ * on an ink ground: a paper face with its own gradient and highlight, a blue badge lit from
  * the top left, soft shadows falling down and right.
  *
- * Callers pass the colours from tokens.json (`ink`, `mossOnDark`); nothing here reads files.
+ * The colours are the Device page's own (website/public/device/device.css), not the studio's: its ink,
+ * its paper and its blue on dark. Change them together.
  */
 
 /** Apple's macOS icon grid: artwork 824 square at 100,100 in a 1024 canvas. */
@@ -22,13 +23,16 @@ export const deviceLayout = {
   badge: { r: 40 },
 };
 
-/** The depth icon's shading stops. Shading, not tokens: Drop's and Shelf's ink ground and light face. */
+/** The Device page's dark ground, its paper and its blue on dark. */
+export const deviceColors = { ink: '#111319', paper: '#FFFEFA', badge: '#97B4F9' };
+
+/** The depth icon's shading stops around those colours. */
 const shade = {
-  groundTop: '#2B2A33',
-  groundBottom: '#0D0C11',
-  faceBottom: '#E6E5EB',
-  badgeLit: '#B7DDAB',
-  badgeDeep: '#3F6B3B',
+  groundTop: '#262833',
+  groundBottom: '#090A0E',
+  faceBottom: '#ECEADF',
+  badgeLit: '#CDDBFF',
+  badgeDeep: '#4463B8',
 };
 
 /** The corner of Apple's tile in a 100-unit box. */
@@ -52,16 +56,17 @@ function bodyPath() {
   );
 }
 
-function depthArt({ ink, mossOnDark }, id) {
+function depthArt(id) {
+  const { ink, paper, badge } = deviceColors;
   const { cx, cy, r: n } = deviceLayout.notch;
   const { r: b } = deviceLayout.badge;
   const body = bodyPath();
   const defs =
     `<linearGradient id="${id}g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${shade.groundTop}"/><stop offset="0.55" stop-color="${ink}"/><stop offset="1" stop-color="${shade.groundBottom}"/></linearGradient>` +
     `<linearGradient id="${id}s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.12"/><stop offset="0.55" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient>` +
-    `<linearGradient id="${id}f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="${shade.faceBottom}"/></linearGradient>` +
+    `<linearGradient id="${id}f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${paper}"/><stop offset="1" stop-color="${shade.faceBottom}"/></linearGradient>` +
     `<linearGradient id="${id}h" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.45"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient>` +
-    `<radialGradient id="${id}b" cx="0.36" cy="0.3" r="0.8"><stop offset="0" stop-color="${shade.badgeLit}"/><stop offset="0.45" stop-color="${mossOnDark}"/><stop offset="1" stop-color="${shade.badgeDeep}"/></radialGradient>` +
+    `<radialGradient id="${id}b" cx="0.36" cy="0.3" r="0.8"><stop offset="0" stop-color="${shade.badgeLit}"/><stop offset="0.45" stop-color="${badge}"/><stop offset="1" stop-color="${shade.badgeDeep}"/></radialGradient>` +
     `<filter id="${id}b2" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="6"/></filter>` +
     `<filter id="${id}b1" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2"/></filter>` +
     `<clipPath id="${id}c"><path d="${body}"/></clipPath>`;
@@ -79,9 +84,9 @@ function depthArt({ ink, mossOnDark }, id) {
 }
 
 /** The depth icon on Apple's grid, in a 1024 canvas. */
-export function deviceIcon(colors, { id = 'd' } = {}) {
+export function deviceIcon({ id = 'd' } = {}) {
   const { canvas, inset, art, corner: c } = deviceGrid;
-  const [defs, body] = depthArt(colors, id);
+  const [defs, body] = depthArt(id);
   return (
     `<svg xmlns="http://www.w3.org/2000/svg" width="${canvas}" height="${canvas}" viewBox="0 0 ${canvas} ${canvas}" role="img" aria-label="Device">` +
     `<filter id="${id}shadow" x="-20%" y="-20%" width="140%" height="150%"><feGaussianBlur stdDeviation="16"/></filter>` +
@@ -93,8 +98,8 @@ export function deviceIcon(colors, { id = 'd' } = {}) {
 }
 
 /** The web favicon: the full icon's tile filling the canvas, for browsers to scale down. */
-export function deviceWebIcon(colors, { id = 'w', size = 32 } = {}) {
-  const [defs, body] = depthArt(colors, id);
+export function deviceWebIcon({ id = 'w', size = 32 } = {}) {
+  const [defs, body] = depthArt(id);
   return (
     `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 100 100" role="img" aria-label="Device">` +
     `<defs>${defs}<clipPath id="${id}sq"><rect width="100" height="100" rx="${corner}"/></clipPath></defs>` +

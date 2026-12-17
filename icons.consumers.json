@@ -461,6 +461,10 @@
         "to": "website/public/device/favicon-32.png"
       },
       {
+        "from": "apps/device/favicon.svg",
+        "to": "website/public/device/icon.svg"
+      },
+      {
         "from": "apps/device/web/apple-touch-icon.png",
         "to": "website/public/device/apple-touch-icon.png"
       },
