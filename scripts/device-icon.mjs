@@ -68,7 +68,6 @@ function depthArt({ ink, mossOnDark }, id) {
   const ground = `<rect width="100" height="100" fill="url(#${id}g)"/><rect width="100" height="100" fill="url(#${id}s)"/>`;
   const art =
     `<g transform="scale(${f(100 / 256)})">` +
-    `<circle cx="${cx}" cy="${cy}" r="${n}" fill="#000" opacity="0.35"/>` +
     `<path d="${body}" fill="#000" opacity="0.5" transform="translate(3 9)" filter="url(#${id}b2)"/>` +
     `<path d="${body}" fill="url(#${id}f)"/>` +
     `<g clip-path="url(#${id}c)"><rect x="40" y="40" width="176" height="76" fill="url(#${id}h)"/></g>` +
