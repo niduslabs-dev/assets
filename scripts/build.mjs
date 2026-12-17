@@ -591,7 +591,7 @@ function splitoOg() {
       print:
         `<clipPath id="${person.face}"><circle cx="${centre}" cy="${faceY}" r="${r}"/></clipPath><g clip-path="url(#${person.face})">` +
         `<circle cx="${centre}" cy="${faceY}" r="${r}" fill="${person.tile}"/><circle cx="${centre - r * 0.32}" cy="${faceY - r * 0.36}" r="${r * 0.62}" fill="${person.spot}"/>` +
-        `<image href="data:image/svg+xml;base64,${art}" x="${centre - r}" y="${faceY - r * 0.88}" width="${strip.face}" height="${strip.face}"/></g>` +
+        `<image href="data:image/svg+xml;base64,${art}" x="${centre - r}" y="${faceY - r}" width="${strip.face}" height="${strip.face * 1.06}"/></g>` +
         middle(jakartaMedium, person.name, centre, bottom - 56, strip.name, faint) +
         middle(jakartaExtraBold, person.amount, centre, bottom - 28, strip.amount, print, -0.05),
     };
