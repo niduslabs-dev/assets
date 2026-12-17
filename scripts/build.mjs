@@ -43,6 +43,8 @@ const byline = tokens.byline;
 const font = (file) => opentype.parse(readFileSync(join(root, 'scripts/fonts', file)).buffer);
 const extraBold = font('Manrope-ExtraBold.ttf');
 const medium = font('Manrope-Medium.ttf');
+const instrumentBold = font('InstrumentSans_700Bold.ttf');
+const instrumentSemiBold = font('InstrumentSans_600SemiBold.ttf');
 
 /** Tracking for the wordmark, in em (the design's -0.02em). */
 const tracking = -0.02;
@@ -225,6 +227,57 @@ function appCard({ iconFile, iconTile = false, eyebrow, name, lines, url, accent
       `<g transform="translate(${c.pad} ${markTop}) scale(${markScale}) translate(${-markBox.x} ${-markBox.x})">${markShapes({ tile: ink, seed: moss })}</g>` +
       word.svg +
       path(medium, url, c.width - c.pad - urlWidth, c.foot.baseline, c.foot.size, 0, muted),
+    paper,
+  );
+}
+
+/**
+ * Pane's link card, as its page opens: the name measured by Pane's own tools, beside the real window
+ * (apps/pane/card-art/window-light.png). The numbers are the card's own pixels.
+ */
+const PANE_GUIDE = tokensRaw.app.pane.color.toolGuide.$value.hex;
+const PANE_CARD = {
+  pad: 64,
+  word: { size: 300, tracking: -0.06, top: 128, inset: { x: 4, y: 5 } },
+  window: { x: 806, y: 64, width: 330 },
+  lines: { size: 40, tracking: -0.03, baselines: [462, 510] },
+  chip: { size: 19, padX: 10, height: 31, radius: 6, gap: 7 },
+  guideAt: 0.62,
+  stroke: 3,
+  foot: 578,
+};
+
+function paneCard() {
+  const { pad, word, window: win, lines, chip, guideAt, stroke, foot } = PANE_CARD;
+  const cap = (instrumentBold.tables.os2.sCapHeight / instrumentBold.unitsPerEm) * word.size;
+  const lsb = instrumentBold.charToGlyph('P').getMetrics().xMin * (word.size / instrumentBold.unitsPerEm);
+  const name = textPath(instrumentBold, 'Pane', pad + word.inset.x - lsb, word.top + word.inset.y + cap, word.size, word.tracking);
+  const box = { x: pad, y: word.top, w: Math.round(name.width - lsb + word.inset.x), h: Math.round(cap + 2 * word.inset.y + word.size * 0.012) };
+  const label = (text, x, y, centred = false) => {
+    const width = textPath(instrumentBold, text, 0, 0, chip.size).width + 2 * chip.padX;
+    const left = centred ? x - width / 2 : x;
+    const baseline = y + chip.height / 2 + ((instrumentBold.tables.os2.sCapHeight / instrumentBold.unitsPerEm) * chip.size) / 2;
+    return `<rect x="${left}" y="${y}" width="${width}" height="${chip.height}" rx="${chip.radius}" fill="${ink}"/><path d="${textPath(instrumentBold, text, left + chip.padX, baseline, chip.size).d}" fill="${paper}"/>`;
+  };
+  const right = box.x + box.w;
+  const guideY = box.y + box.h * guideAt;
+  const image = readFileSync(join(root, 'apps/pane/card-art/window-light.png')).toString('base64');
+  const height = (win.width * 1898) / 894;
+  const line = (face, text, baseline, color) => `<path d="${textPath(face, text, pad, baseline, lines.size, lines.tracking).d}" fill="${color}"/>`;
+  return svgDoc(
+    APP_CARD.width,
+    APP_CARD.height,
+    `<defs><filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="22"/></filter></defs>` +
+      `<rect x="${win.x}" y="${win.y + 20}" width="${win.width}" height="${height}" rx="14" fill="${ink}" fill-opacity="0.2" filter="url(#soft)"/>` +
+      `<image href="data:image/png;base64,${image}" x="${win.x}" y="${win.y}" width="${win.width}" height="${height}"/>` +
+      `<path d="${name.d}" fill="${ink}"/>` +
+      `<rect x="${box.x}" y="${box.y}" width="${box.w}" height="${box.h}" rx="6" fill="${moss}" fill-opacity="0.16" stroke="${moss}" stroke-width="${stroke}"/>` +
+      label(`${box.w} × ${box.h} px`, box.x - stroke / 2, box.y - chip.height - chip.gap) +
+      `<path d="M${right + stroke} ${guideY}H${win.x}" stroke="${PANE_GUIDE}" stroke-width="${stroke}" stroke-dasharray="9 6"/>` +
+      label(String(Math.round(win.x - right)), (right + win.x) / 2, guideY + 11, true) +
+      line(instrumentSemiBold, 'The Android emulator in a clean', lines.baselines[0], ink) +
+      line(instrumentSemiBold, 'Mac window. Free and open source.', lines.baselines[1], ink) +
+      `<path d="${textPath(medium, 'niduslabs.dev/pane', pad, foot, 24).d}" fill="${muted}"/>`,
     paper,
   );
 }
@@ -459,13 +512,7 @@ write(
 write(
   'apps/pane/web/og.png',
   opaquePng(
-    appCard({
-      iconFile: 'apps/pane/png/icon-512.png',
-      eyebrow: 'Free and open source',
-      name: 'Pane',
-      lines: ['The Android emulator in a', 'clean Mac window.'],
-      url: 'niduslabs.dev/pane',
-    }),
+    paneCard(),
     APP_CARD.width,
   ),
 );

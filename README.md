@@ -301,7 +301,7 @@ npm run build
 | `npm run render:splito` | Splito's store art (below) |
 
 - `npm run check:tokens` fails when a committed output is stale, a palette misses the contrast gate, or the palette tests fail.
-- The build outlines text from the Manrope and Plus Jakarta Sans files in `scripts/fonts/` (SIL Open Font License; see the `OFL-*.txt` files there) and renders PNGs with resvg.
+- The build outlines text from the Manrope, Plus Jakarta Sans and (Pane's link card) Instrument Sans files in `scripts/fonts/` (SIL Open Font License; see the `OFL-*.txt` files there) and renders PNGs with resvg.
 - The token generator (`scripts/tokens/`) has no dependencies.
 
 ### Splito's store art
