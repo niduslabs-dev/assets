@@ -72,7 +72,7 @@ function depthArt({ ink, mossOnDark }, id) {
     `<path d="${body}" fill="#000" opacity="0.5" transform="translate(3 9)" filter="url(#${id}b2)"/>` +
     `<path d="${body}" fill="url(#${id}f)"/>` +
     `<g clip-path="url(#${id}c)"><rect x="40" y="40" width="176" height="76" fill="url(#${id}h)"/></g>` +
-    `<circle cx="${cx + 2}" cy="${cy + 5}" r="${b}" fill="#000" opacity="0.45" filter="url(#${id}b1)"/>` +
+    `<circle cx="${cx}" cy="${cy}" r="${b + 3}" fill="#000" opacity="0.45" filter="url(#${id}b1)"/>` +
     `<circle cx="${cx}" cy="${cy}" r="${b}" fill="url(#${id}b)"/>` +
     `<path d="M${cx - 26} ${cy - 10}A28 28 0 0 1 ${cx - 6} ${cy - 27}" fill="none" stroke="#FFFFFF" stroke-opacity="0.6" stroke-width="5" stroke-linecap="round"/>` +
     '</g>';
