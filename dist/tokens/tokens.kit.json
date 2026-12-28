@@ -2090,6 +2090,325 @@
       "value": 3,
       "description": "above an H2; around a rule"
     },
+    "app.artifacts.flip.color.room": {
+      "type": "color",
+      "light": "#D8E1E7",
+      "dark": "#20303C",
+      "lightContrast": "#D8E1E7",
+      "darkContrast": "#20303C",
+      "description": "The page's ground, the browser bar and the installed app's title bar."
+    },
+    "app.artifacts.flip.color.sheet": {
+      "type": "color",
+      "light": "#EDF2F5",
+      "dark": "#2B3D4A",
+      "lightContrast": "#EDF2F5",
+      "darkContrast": "#2B3D4A",
+      "description": "Cards, sheets and controls on the room."
+    },
+    "app.artifacts.flip.color.ink": {
+      "type": "color",
+      "light": "#15232D",
+      "dark": "#EAF1F5",
+      "lightContrast": "#15232D",
+      "darkContrast": "#EAF1F5",
+      "description": "Text and icons."
+    },
+    "app.artifacts.flip.color.quiet": {
+      "type": "color",
+      "light": "#435663",
+      "dark": "#B0C1CC",
+      "lightContrast": "#2C3D49",
+      "darkContrast": "#D3DEE5",
+      "description": "Second-level text, a control's edge, and Today's frame."
+    },
+    "app.artifacts.flip.color.line": {
+      "type": "color",
+      "light": "#A9B8C2",
+      "dark": "#526877",
+      "lightContrast": "#435663",
+      "darkContrast": "#B0C1CC",
+      "description": "Dividers between rows. Too faint to be a control's only edge."
+    },
+    "app.artifacts.flip.color.track": {
+      "type": "color",
+      "light": "#15232D",
+      "dark": "#0F1B24",
+      "lightContrast": "#15232D",
+      "darkContrast": "#0F1B24",
+      "description": "The switch's body, and a chosen filter."
+    },
+    "app.artifacts.flip.color.onTrack": {
+      "type": "color",
+      "light": "#E6EEF3",
+      "dark": "#E6EEF3",
+      "lightContrast": "#E6EEF3",
+      "darkContrast": "#E6EEF3",
+      "description": "Text on the track, and the switch's knob on Today."
+    },
+    "app.artifacts.flip.color.proposed": {
+      "type": "color",
+      "light": "#FFB51F",
+      "dark": "#FFB51F",
+      "lightContrast": "#FFB51F",
+      "darkContrast": "#FFB51F",
+      "description": "Marigold: something proposed, and nothing else. Faint on the light room, so words always say it too."
+    },
+    "app.artifacts.flip.color.onProposed": {
+      "type": "color",
+      "light": "#15232D",
+      "dark": "#15232D",
+      "lightContrast": "#15232D",
+      "darkContrast": "#15232D",
+      "description": "Text on marigold."
+    },
+    "app.artifacts.flip.color.focus": {
+      "type": "color",
+      "light": "#15232D",
+      "dark": "#EAF1F5",
+      "lightContrast": "#15232D",
+      "darkContrast": "#EAF1F5",
+      "description": "The focus ring."
+    },
+    "app.artifacts.flip.color.shade": {
+      "type": "color",
+      "light": "rgba(21, 35, 45, 0.28)",
+      "dark": "rgba(8, 14, 19, 0.5)",
+      "lightContrast": "rgba(21, 35, 45, 0.28)",
+      "darkContrast": "rgba(8, 14, 19, 0.5)",
+      "description": "Behind an open sheet."
+    },
+    "app.artifacts.flip.font.family": {
+      "type": "fontFamily",
+      "value": "Archivo",
+      "description": "Every piece of interface. Self-hosted in studio/design/fonts, widths 62 to 125."
+    },
+    "app.artifacts.flip.type.body.size": {
+      "type": "dimension",
+      "value": 16
+    },
+    "app.artifacts.flip.type.body.weight": {
+      "type": "fontWeight",
+      "value": 450
+    },
+    "app.artifacts.flip.type.body.lineHeight": {
+      "type": "number",
+      "value": 1.4
+    },
+    "app.artifacts.flip.type.title.size": {
+      "type": "dimension",
+      "value": 44,
+      "description": "A page's title on the Mac."
+    },
+    "app.artifacts.flip.type.title.sizePhone": {
+      "type": "dimension",
+      "value": 34,
+      "description": "The same on the phone."
+    },
+    "app.artifacts.flip.type.title.sizePanel": {
+      "type": "dimension",
+      "value": 40,
+      "description": "The screen's name beside its picture on the Mac."
+    },
+    "app.artifacts.flip.type.title.sizeSection": {
+      "type": "dimension",
+      "value": 21,
+      "description": "A section's or a card's title."
+    },
+    "app.artifacts.flip.type.title.weight": {
+      "type": "fontWeight",
+      "value": 720
+    },
+    "app.artifacts.flip.type.title.width": {
+      "type": "number",
+      "value": 122
+    },
+    "app.artifacts.flip.type.title.tracking": {
+      "type": "number",
+      "value": -0.025
+    },
+    "app.artifacts.flip.type.title.lineHeight": {
+      "type": "number",
+      "value": 1.08
+    },
+    "app.artifacts.flip.type.name.size": {
+      "type": "dimension",
+      "value": 17
+    },
+    "app.artifacts.flip.type.name.weight": {
+      "type": "fontWeight",
+      "value": 680
+    },
+    "app.artifacts.flip.type.name.width": {
+      "type": "number",
+      "value": 115
+    },
+    "app.artifacts.flip.type.label.size": {
+      "type": "dimension",
+      "value": 15
+    },
+    "app.artifacts.flip.type.label.weight": {
+      "type": "fontWeight",
+      "value": 600
+    },
+    "app.artifacts.flip.type.small.size": {
+      "type": "dimension",
+      "value": 14
+    },
+    "app.artifacts.flip.type.meta.size": {
+      "type": "dimension",
+      "value": 13
+    },
+    "app.artifacts.flip.type.tag.size": {
+      "type": "dimension",
+      "value": 13
+    },
+    "app.artifacts.flip.type.tag.weight": {
+      "type": "fontWeight",
+      "value": 650
+    },
+    "app.artifacts.flip.type.tag.width": {
+      "type": "number",
+      "value": 110
+    },
+    "app.artifacts.flip.type.switch.size": {
+      "type": "dimension",
+      "value": 19,
+      "description": "On the Mac."
+    },
+    "app.artifacts.flip.type.switch.sizePhone": {
+      "type": "dimension",
+      "value": 17,
+      "description": "On the phone."
+    },
+    "app.artifacts.flip.type.switch.weight": {
+      "type": "fontWeight",
+      "value": 560
+    },
+    "app.artifacts.flip.type.switch.weightOn": {
+      "type": "fontWeight",
+      "value": 720,
+      "description": "The chosen side."
+    },
+    "app.artifacts.flip.size.gutter": {
+      "type": "dimension",
+      "value": 40,
+      "description": "The page's side margins on the Mac."
+    },
+    "app.artifacts.flip.size.gutterPhone": {
+      "type": "dimension",
+      "value": 16,
+      "description": "The page's side margins on the phone."
+    },
+    "app.artifacts.flip.size.bar": {
+      "type": "dimension",
+      "value": 60,
+      "description": "The top line."
+    },
+    "app.artifacts.flip.size.barScreen": {
+      "type": "dimension",
+      "value": 56,
+      "description": "The bar over one screen on the Mac."
+    },
+    "app.artifacts.flip.size.tap": {
+      "type": "dimension",
+      "value": 48,
+      "description": "A control's height and least width."
+    },
+    "app.artifacts.flip.size.icon": {
+      "type": "dimension",
+      "value": 22
+    },
+    "app.artifacts.flip.size.mark": {
+      "type": "dimension",
+      "value": 24,
+      "description": "The site's mark in the top line."
+    },
+    "app.artifacts.flip.size.switchHeight": {
+      "type": "dimension",
+      "value": 68,
+      "description": "The switch on the Mac."
+    },
+    "app.artifacts.flip.size.switchHeightPhone": {
+      "type": "dimension",
+      "value": 56,
+      "description": "The switch on the phone."
+    },
+    "app.artifacts.flip.size.lean": {
+      "type": "dimension",
+      "value": 14,
+      "description": "How far the switch's slash leans to each side of its middle."
+    },
+    "app.artifacts.flip.size.frameEdge": {
+      "type": "dimension",
+      "value": 3,
+      "description": "The edge round a picture: marigold for proposed, quiet for today."
+    },
+    "app.artifacts.flip.size.focusRing": {
+      "type": "dimension",
+      "value": 3
+    },
+    "app.artifacts.flip.size.focusOffset": {
+      "type": "dimension",
+      "value": 2
+    },
+    "app.artifacts.flip.size.wideBreakpoint": {
+      "type": "dimension",
+      "value": 1000,
+      "description": "From this width a screen shows its list, picture and words side by side. A media query repeats the number."
+    },
+    "app.artifacts.flip.radius.control": {
+      "type": "dimension",
+      "value": 14,
+      "description": "The switch, buttons and Search."
+    },
+    "app.artifacts.flip.radius.filter": {
+      "type": "dimension",
+      "value": 10
+    },
+    "app.artifacts.flip.radius.card": {
+      "type": "dimension",
+      "value": 22,
+      "description": "Cards and sheets."
+    },
+    "app.artifacts.flip.radius.frame": {
+      "type": "dimension",
+      "value": 18,
+      "description": "A screen's picture."
+    },
+    "app.artifacts.flip.radius.thumb": {
+      "type": "dimension",
+      "value": 9,
+      "description": "Small pictures and app icons."
+    },
+    "app.artifacts.flip.radius.tag": {
+      "type": "dimension",
+      "value": 5
+    },
+    "app.artifacts.flip.motion.glide": {
+      "type": "duration",
+      "value": 160,
+      "description": "The switch's slide. The picture swaps at once."
+    },
+    "app.artifacts.flip.motion.sheet": {
+      "type": "duration",
+      "value": 220,
+      "description": "Notes opening and closing."
+    },
+    "app.artifacts.flip.motion.hold": {
+      "type": "duration",
+      "value": 180,
+      "description": "How long a press rests before it shows Today."
+    },
+    "app.artifacts.flip.motion.ease": {
+      "type": "cubicBezier",
+      "value": [
+        0.3,
+        0.7,
+        0.2,
+        1
+      ]
+    },
     "app.drop.color.accent": {
       "type": "color",
       "light": "#137B85",
