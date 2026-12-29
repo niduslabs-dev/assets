@@ -2409,6 +2409,645 @@
         1
       ]
     },
+    "app.artifacts.quiet.color.page": {
+      "type": "color",
+      "light": "#FFFFFF",
+      "dark": "#1C1C1E",
+      "lightContrast": "#FFFFFF",
+      "darkContrast": "#1C1C1E",
+      "description": "A page that scrolls, its cards, menus and dialogs."
+    },
+    "app.artifacts.quiet.color.surface": {
+      "type": "color",
+      "light": "#FFFFFF",
+      "dark": "#242423",
+      "lightContrast": "#FFFFFF",
+      "darkContrast": "#242423",
+      "description": "The top bar over a page, and what floats over a canvas."
+    },
+    "app.artifacts.quiet.color.surface2": {
+      "type": "color",
+      "light": "#F7F7F5",
+      "dark": "#2C2C2A",
+      "lightContrast": "#F7F7F5",
+      "darkContrast": "#2C2C2A",
+      "description": "A field and a switch's body."
+    },
+    "app.artifacts.quiet.color.canvas": {
+      "type": "color",
+      "light": "#F2F2F0",
+      "dark": "#1A1A19",
+      "lightContrast": "#F2F2F0",
+      "darkContrast": "#1A1A19",
+      "description": "Behind the design on show."
+    },
+    "app.artifacts.quiet.color.text": {
+      "type": "color",
+      "light": "#1A1A1A",
+      "dark": "#ECECEA",
+      "lightContrast": "#000000",
+      "darkContrast": "#FFFFFF",
+      "description": "Names, headings, a chosen control."
+    },
+    "app.artifacts.quiet.color.secondary": {
+      "type": "color",
+      "light": "#4A4A4A",
+      "dark": "#B8B8B4",
+      "lightContrast": "#2E2E2E",
+      "darkContrast": "#D6D6D3",
+      "description": "Tabs and icons at rest."
+    },
+    "app.artifacts.quiet.color.tertiary": {
+      "type": "color",
+      "light": "#5C5C5C",
+      "dark": "#8F8F8A",
+      "lightContrast": "#3D3D3D",
+      "darkContrast": "#C4C4C0",
+      "description": "The quiet line under a name, counts, section labels. At least 4.5:1 on a page and on hover."
+    },
+    "app.artifacts.quiet.color.faint": {
+      "type": "color",
+      "light": "#8A8A8A",
+      "dark": "#6B6B67",
+      "lightContrast": "#6E6E6E",
+      "darkContrast": "#949490",
+      "description": "A disabled control and decoration. Never text to be read."
+    },
+    "app.artifacts.quiet.color.hover": {
+      "type": "color",
+      "light": "#F1F1F1",
+      "dark": "#2A2A2C",
+      "lightContrast": "#F1F1F1",
+      "darkContrast": "#2A2A2C",
+      "description": "Behind a row or control under the pointer, on a page."
+    },
+    "app.artifacts.quiet.color.wash": {
+      "type": "color",
+      "light": "rgba(0, 0, 0, 0.05)",
+      "dark": "rgba(255, 255, 255, 0.07)",
+      "lightContrast": "rgba(0, 0, 0, 0.05)",
+      "darkContrast": "rgba(255, 255, 255, 0.07)",
+      "description": "The same laid over any ground."
+    },
+    "app.artifacts.quiet.color.line": {
+      "type": "color",
+      "light": "#E2E2E2",
+      "dark": "#333335",
+      "lightContrast": "#767676",
+      "darkContrast": "#9A9A9A",
+      "description": "A hairline round a card, under the phone's bar."
+    },
+    "app.artifacts.quiet.color.lineStrong": {
+      "type": "color",
+      "light": "#CFCFCF",
+      "dark": "#4A4A4C",
+      "lightContrast": "#5C5C5C",
+      "darkContrast": "#B4B4B4",
+      "description": "Round a chip, a button or a checkbox."
+    },
+    "app.artifacts.quiet.color.lineOver": {
+      "type": "color",
+      "light": "rgba(0, 0, 0, 0.1)",
+      "dark": "rgba(255, 255, 255, 0.1)",
+      "lightContrast": "rgba(0, 0, 0, 0.5)",
+      "darkContrast": "rgba(255, 255, 255, 0.5)",
+      "description": "A hairline over any ground: the top bar's, a floating group's."
+    },
+    "app.artifacts.quiet.color.accent": {
+      "type": "color",
+      "light": "#2F5FE0",
+      "dark": "#5B84F0",
+      "lightContrast": "#1F47B8",
+      "darkContrast": "#9DB6FA",
+      "description": "Links, focus, a chosen filter and the main action."
+    },
+    "app.artifacts.quiet.color.onAccent": {
+      "type": "color",
+      "light": "#FFFFFF",
+      "dark": "#0B1220",
+      "lightContrast": "#FFFFFF",
+      "darkContrast": "#0B1220",
+      "description": "Text on the accent."
+    },
+    "app.artifacts.quiet.color.accentSoft": {
+      "type": "color",
+      "light": "rgba(47, 95, 224, 0.12)",
+      "dark": "rgba(91, 132, 240, 0.16)",
+      "lightContrast": "rgba(47, 95, 224, 0.12)",
+      "darkContrast": "rgba(91, 132, 240, 0.16)",
+      "description": "Behind a chosen control."
+    },
+    "app.artifacts.quiet.color.danger": {
+      "type": "color",
+      "light": "#D1373B",
+      "dark": "#F06A6E",
+      "lightContrast": "#D1373B",
+      "darkContrast": "#F06A6E",
+      "description": "Something went wrong."
+    },
+    "app.artifacts.quiet.color.warning": {
+      "type": "color",
+      "light": "#B26B00",
+      "dark": "#E0A43C",
+      "lightContrast": "#B26B00",
+      "darkContrast": "#E0A43C",
+      "description": "Something to know."
+    },
+    "app.artifacts.quiet.color.tip": {
+      "type": "color",
+      "light": "#1C1C1A",
+      "dark": "#EDEDEB",
+      "lightContrast": "#1C1C1A",
+      "darkContrast": "#EDEDEB",
+      "description": "A tooltip: the other look's ground."
+    },
+    "app.artifacts.quiet.color.onTip": {
+      "type": "color",
+      "light": "#FFFFFF",
+      "dark": "#242423",
+      "lightContrast": "#FFFFFF",
+      "darkContrast": "#242423",
+      "description": "Text on a tooltip."
+    },
+    "app.artifacts.quiet.color.dot": {
+      "type": "color",
+      "light": "rgba(0, 0, 0, 0.12)",
+      "dark": "rgba(255, 255, 255, 0.1)",
+      "lightContrast": "rgba(0, 0, 0, 0.12)",
+      "darkContrast": "rgba(255, 255, 255, 0.1)",
+      "description": "The dot grid behind a design."
+    },
+    "app.artifacts.quiet.color.shade": {
+      "type": "color",
+      "light": "rgba(0, 0, 0, 0.36)",
+      "dark": "rgba(0, 0, 0, 0.5)",
+      "lightContrast": "rgba(0, 0, 0, 0.36)",
+      "darkContrast": "rgba(0, 0, 0, 0.5)",
+      "description": "Behind an open sheet or dialog."
+    },
+    "app.artifacts.quiet.kind.design.wash": {
+      "type": "color",
+      "light": "#E4DEFF",
+      "dark": "#E4DEFF",
+      "lightContrast": "#E4DEFF",
+      "darkContrast": "#E4DEFF",
+      "description": "A canvas of boards. Its pale ground."
+    },
+    "app.artifacts.quiet.kind.design.ink": {
+      "type": "color",
+      "light": "#5437B8",
+      "dark": "#5437B8",
+      "lightContrast": "#5437B8",
+      "darkContrast": "#5437B8",
+      "description": "Its icon."
+    },
+    "app.artifacts.quiet.kind.design.tint": {
+      "type": "color",
+      "light": "#7A5CF0",
+      "dark": "#7A5CF0",
+      "lightContrast": "#7A5CF0",
+      "darkContrast": "#7A5CF0",
+      "description": "Its cover."
+    },
+    "app.artifacts.quiet.kind.page.wash": {
+      "type": "color",
+      "light": "#D6E4EE",
+      "dark": "#D6E4EE",
+      "lightContrast": "#D6E4EE",
+      "darkContrast": "#D6E4EE",
+      "description": "A page. Its pale ground."
+    },
+    "app.artifacts.quiet.kind.page.ink": {
+      "type": "color",
+      "light": "#2C5672",
+      "dark": "#2C5672",
+      "lightContrast": "#2C5672",
+      "darkContrast": "#2C5672",
+      "description": "Its icon."
+    },
+    "app.artifacts.quiet.kind.page.tint": {
+      "type": "color",
+      "light": "#4F86AD",
+      "dark": "#4F86AD",
+      "lightContrast": "#4F86AD",
+      "darkContrast": "#4F86AD",
+      "description": "Its cover."
+    },
+    "app.artifacts.quiet.kind.doc.wash": {
+      "type": "color",
+      "light": "#CCE3FD",
+      "dark": "#CCE3FD",
+      "lightContrast": "#CCE3FD",
+      "darkContrast": "#CCE3FD",
+      "description": "A doc. Its pale ground."
+    },
+    "app.artifacts.quiet.kind.doc.ink": {
+      "type": "color",
+      "light": "#1757AC",
+      "dark": "#1757AC",
+      "lightContrast": "#1757AC",
+      "darkContrast": "#1757AC",
+      "description": "Its icon."
+    },
+    "app.artifacts.quiet.kind.doc.tint": {
+      "type": "color",
+      "light": "#3F8EF0",
+      "dark": "#3F8EF0",
+      "lightContrast": "#3F8EF0",
+      "darkContrast": "#3F8EF0",
+      "description": "Its cover."
+    },
+    "app.artifacts.quiet.kind.system.wash": {
+      "type": "color",
+      "light": "#FBE6BD",
+      "dark": "#FBE6BD",
+      "lightContrast": "#FBE6BD",
+      "darkContrast": "#FBE6BD",
+      "description": "The tokens and the kit. Its pale ground."
+    },
+    "app.artifacts.quiet.kind.system.ink": {
+      "type": "color",
+      "light": "#865400",
+      "dark": "#865400",
+      "lightContrast": "#865400",
+      "darkContrast": "#865400",
+      "description": "Its icon."
+    },
+    "app.artifacts.quiet.kind.system.tint": {
+      "type": "color",
+      "light": "#C79A1B",
+      "dark": "#C79A1B",
+      "lightContrast": "#C79A1B",
+      "darkContrast": "#C79A1B",
+      "description": "Its cover."
+    },
+    "app.artifacts.quiet.font.family": {
+      "type": "fontFamily",
+      "value": "Inter",
+      "description": "Every piece of interface. Self-hosted in studio/design/fonts."
+    },
+    "app.artifacts.quiet.type.heading.size": {
+      "type": "dimension",
+      "value": 28,
+      "description": "A page's title."
+    },
+    "app.artifacts.quiet.type.heading.lineHeight": {
+      "type": "dimension",
+      "value": 36,
+      "description": "Its line."
+    },
+    "app.artifacts.quiet.type.heading.tracking": {
+      "type": "number",
+      "value": -0.01,
+      "description": "In ems."
+    },
+    "app.artifacts.quiet.type.section.size": {
+      "type": "dimension",
+      "value": 17,
+      "description": "A section's title."
+    },
+    "app.artifacts.quiet.type.section.lineHeight": {
+      "type": "dimension",
+      "value": 24,
+      "description": "Its line."
+    },
+    "app.artifacts.quiet.type.tab.size": {
+      "type": "dimension",
+      "value": 15,
+      "description": "A tab, and the title in the phone's bar."
+    },
+    "app.artifacts.quiet.type.tab.lineHeight": {
+      "type": "dimension",
+      "value": 22,
+      "description": "Its line."
+    },
+    "app.artifacts.quiet.type.body.size": {
+      "type": "dimension",
+      "value": 14,
+      "description": "Names, menus, buttons."
+    },
+    "app.artifacts.quiet.type.body.lineHeight": {
+      "type": "dimension",
+      "value": 20,
+      "description": "Its line."
+    },
+    "app.artifacts.quiet.type.ui.size": {
+      "type": "dimension",
+      "value": 13,
+      "description": "Controls in a bar, section labels, names on the phone."
+    },
+    "app.artifacts.quiet.type.ui.lineHeight": {
+      "type": "dimension",
+      "value": 18,
+      "description": "Its line."
+    },
+    "app.artifacts.quiet.type.small.size": {
+      "type": "dimension",
+      "value": 12,
+      "description": "The quiet line under a name, counts, tooltips."
+    },
+    "app.artifacts.quiet.type.small.lineHeight": {
+      "type": "dimension",
+      "value": 18,
+      "description": "Its line."
+    },
+    "app.artifacts.quiet.type.tiny.size": {
+      "type": "dimension",
+      "value": 11,
+      "description": "The quiet line on the phone, and a tag."
+    },
+    "app.artifacts.quiet.type.tiny.lineHeight": {
+      "type": "dimension",
+      "value": 16,
+      "description": "Its line."
+    },
+    "app.artifacts.quiet.type.weight.regular": {
+      "type": "fontWeight",
+      "value": 400,
+      "description": "Running text and tabs."
+    },
+    "app.artifacts.quiet.type.weight.medium": {
+      "type": "fontWeight",
+      "value": 500,
+      "description": "Names and buttons."
+    },
+    "app.artifacts.quiet.type.weight.strong": {
+      "type": "fontWeight",
+      "value": 600,
+      "description": "Titles."
+    },
+    "app.artifacts.quiet.size.content": {
+      "type": "dimension",
+      "value": 1120,
+      "description": "The widest a page's content gets."
+    },
+    "app.artifacts.quiet.size.bar": {
+      "type": "dimension",
+      "value": 48,
+      "description": "The top bar."
+    },
+    "app.artifacts.quiet.size.control": {
+      "type": "dimension",
+      "value": 32,
+      "description": "An icon button, a chip, a search field."
+    },
+    "app.artifacts.quiet.size.button": {
+      "type": "dimension",
+      "value": 34,
+      "description": "A button with words, a menu's row."
+    },
+    "app.artifacts.quiet.size.controlSmall": {
+      "type": "dimension",
+      "value": 28,
+      "description": "A control inside a floating group."
+    },
+    "app.artifacts.quiet.size.touch": {
+      "type": "dimension",
+      "value": 44,
+      "description": "The area a finger gets round any control."
+    },
+    "app.artifacts.quiet.size.icon": {
+      "type": "dimension",
+      "value": 16,
+      "description": "An icon in a bar, a menu, a chip."
+    },
+    "app.artifacts.quiet.size.iconLarge": {
+      "type": "dimension",
+      "value": 18,
+      "description": "An icon in the phone's bar and on a row."
+    },
+    "app.artifacts.quiet.size.iconStroke": {
+      "type": "dimension",
+      "value": 1.3,
+      "description": "An icon's line at 16 px. It grows with the icon."
+    },
+    "app.artifacts.quiet.size.tileIcon": {
+      "type": "dimension",
+      "value": 42,
+      "description": "The icon on a kind's tile."
+    },
+    "app.artifacts.quiet.size.glyph": {
+      "type": "dimension",
+      "value": 36,
+      "description": "The coloured square on a card."
+    },
+    "app.artifacts.quiet.size.glyphSmall": {
+      "type": "dimension",
+      "value": 28,
+      "description": "The same on a row of the phone."
+    },
+    "app.artifacts.quiet.size.tile": {
+      "type": "dimension",
+      "value": 112,
+      "description": "A tile's narrowest width."
+    },
+    "app.artifacts.quiet.size.card": {
+      "type": "dimension",
+      "value": 260,
+      "description": "A card's narrowest width."
+    },
+    "app.artifacts.quiet.size.menu": {
+      "type": "dimension",
+      "value": 200,
+      "description": "A menu's narrowest width."
+    },
+    "app.artifacts.quiet.size.dialog": {
+      "type": "dimension",
+      "value": 420,
+      "description": "A dialog's width."
+    },
+    "app.artifacts.quiet.size.hairline": {
+      "type": "dimension",
+      "value": 0.5,
+      "description": "The line round a card, a field, a menu."
+    },
+    "app.artifacts.quiet.size.focusRing": {
+      "type": "dimension",
+      "value": 2,
+      "description": "The focus ring, and the space round it."
+    },
+    "app.artifacts.quiet.size.dotGap": {
+      "type": "dimension",
+      "value": 24,
+      "description": "Between the dots behind a design."
+    },
+    "app.artifacts.quiet.radius.tag": {
+      "type": "dimension",
+      "value": 5,
+      "description": "A tag, a key, a chip's icon."
+    },
+    "app.artifacts.quiet.radius.control": {
+      "type": "dimension",
+      "value": 8,
+      "description": "An icon button, a chip, a field, a menu's row."
+    },
+    "app.artifacts.quiet.radius.button": {
+      "type": "dimension",
+      "value": 9,
+      "description": "A button with words, a card's icon."
+    },
+    "app.artifacts.quiet.radius.row": {
+      "type": "dimension",
+      "value": 10,
+      "description": "A row of a list."
+    },
+    "app.artifacts.quiet.radius.menu": {
+      "type": "dimension",
+      "value": 12,
+      "description": "A menu and a floating group."
+    },
+    "app.artifacts.quiet.radius.card": {
+      "type": "dimension",
+      "value": 14,
+      "description": "A card and a tile."
+    },
+    "app.artifacts.quiet.radius.sheet": {
+      "type": "dimension",
+      "value": 16,
+      "description": "A dialog, and a sheet's top corners."
+    },
+    "app.artifacts.quiet.shadow.paper": {
+      "type": "shadow",
+      "value": [
+        {
+          "color": "rgba(0, 0, 0, 0.25)",
+          "offsetX": 0,
+          "offsetY": 6,
+          "blur": 18,
+          "spread": -8
+        }
+      ],
+      "description": "The sheet drawn on a card's cover."
+    },
+    "app.artifacts.quiet.shadow.float": {
+      "type": "shadow",
+      "value": [
+        {
+          "color": "rgba(0, 0, 0, 0.06)",
+          "offsetX": 0,
+          "offsetY": 1,
+          "blur": 2,
+          "spread": 0
+        },
+        {
+          "color": "rgba(0, 0, 0, 0.08)",
+          "offsetX": 0,
+          "offsetY": 2,
+          "blur": 8,
+          "spread": 0
+        }
+      ],
+      "light": [
+        {
+          "color": "rgba(0, 0, 0, 0.06)",
+          "offsetX": 0,
+          "offsetY": 1,
+          "blur": 2,
+          "spread": 0
+        },
+        {
+          "color": "rgba(0, 0, 0, 0.08)",
+          "offsetX": 0,
+          "offsetY": 2,
+          "blur": 8,
+          "spread": 0
+        }
+      ],
+      "dark": [
+        {
+          "color": "rgba(0, 0, 0, 0.06)",
+          "offsetX": 0,
+          "offsetY": 1,
+          "blur": 2,
+          "spread": 0
+        },
+        {
+          "color": "rgba(0, 0, 0, 0.24)",
+          "offsetX": 0,
+          "offsetY": 2,
+          "blur": 8,
+          "spread": 0
+        }
+      ],
+      "lightContrast": [
+        {
+          "color": "rgba(0, 0, 0, 0.06)",
+          "offsetX": 0,
+          "offsetY": 1,
+          "blur": 2,
+          "spread": 0
+        },
+        {
+          "color": "rgba(0, 0, 0, 0.08)",
+          "offsetX": 0,
+          "offsetY": 2,
+          "blur": 8,
+          "spread": 0
+        }
+      ],
+      "darkContrast": [
+        {
+          "color": "rgba(0, 0, 0, 0.06)",
+          "offsetX": 0,
+          "offsetY": 1,
+          "blur": 2,
+          "spread": 0
+        },
+        {
+          "color": "rgba(0, 0, 0, 0.24)",
+          "offsetX": 0,
+          "offsetY": 2,
+          "blur": 8,
+          "spread": 0
+        }
+      ],
+      "description": "A floating group and a tooltip, over their hairline."
+    },
+    "app.artifacts.quiet.shadow.menu": {
+      "type": "shadow",
+      "value": [
+        {
+          "color": "rgba(0, 0, 0, 0.28)",
+          "offsetX": 0,
+          "offsetY": 8,
+          "blur": 28,
+          "spread": -6
+        }
+      ],
+      "description": "A menu."
+    },
+    "app.artifacts.quiet.shadow.dialog": {
+      "type": "shadow",
+      "value": [
+        {
+          "color": "rgba(0, 0, 0, 0.4)",
+          "offsetX": 0,
+          "offsetY": 18,
+          "blur": 48,
+          "spread": -12
+        }
+      ],
+      "description": "A dialog, a sheet and search."
+    },
+    "app.artifacts.quiet.motion.quick": {
+      "type": "duration",
+      "value": 120,
+      "description": "Hover, a menu, a tooltip."
+    },
+    "app.artifacts.quiet.motion.lift": {
+      "type": "duration",
+      "value": 200,
+      "description": "A tile growing, a card's paper rising, a sheet."
+    },
+    "app.artifacts.quiet.motion.ease": {
+      "type": "cubicBezier",
+      "value": [
+        0.2,
+        0.7,
+        0.3,
+        1
+      ]
+    },
     "app.drop.color.accent": {
       "type": "color",
       "light": "#137B85",
