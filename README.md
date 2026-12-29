@@ -247,7 +247,7 @@ Every copy of an icon file outside this repo is listed in `icons.consumers.json`
 `tokens.json` holds every shared design value, in the [Design Tokens Format Module 2025.10](https://www.designtokens.org/tr/2025.10/format/).
 
 - Why this format and generator, and how app palettes work: [docs/tokens.md](docs/tokens.md).
-- How apps use it (in the workspace repo): `../studio/design/language.md`, `../tools/design/MIGRATION.md`.
+- How apps use it (in the workspace repo): `../studio/design/language.md`, `../studio/design/token-adoption.md`.
 
 **Groups**
 

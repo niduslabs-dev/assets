@@ -18,7 +18,7 @@
  * lighter fill with dark text on it) or stays deep (a mid fill with off-white
  * text), per app.
  *
- * Settled with Jatin on 2026-12-04 (`studio/plans/app-palettes.md` and the
+ * Settled with Jatin on 2026-12-04 (`docs/tokens.md` and the
  * Identity › App palettes boards, in the workspace repo).
  */
 import { contrast, deltaE, fromOklch, hex, luminance, over, parse, toOklch } from './colour.mjs';

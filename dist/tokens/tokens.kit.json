@@ -1,5 +1,5 @@
 {
-  "$stamp": "tokens-stamp: source=e49621c4cc58 body=e51e49c27ceb",
+  "$stamp": "tokens-stamp: source=e49621c4cc58 body=dcc18775c2ce",
   "$note": "Generated from tokens.json by scripts/tokens/build.mjs (assets repo). Do not edit.",
   "modes": [
     "light",
@@ -3275,7 +3275,7 @@
     "app.pane.size.confirmationSheetWidth": {
       "type": "dimension",
       "value": 355,
-      "description": "Pane's confirmation sheets, narrower than size.sheet.confirmationWidth (420) to fit its window. A recorded deviation (tools/design/MIGRATION.md row 13)."
+      "description": "Pane's old confirmation sheets, narrower than size.sheet.confirmationWidth (420) to fit its window. Pane no longer reads it."
     },
     "app.pane.size.titleRow.height": {
       "type": "dimension",

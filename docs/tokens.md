@@ -3,7 +3,7 @@
 The decisions behind `tokens.json` and its generator (`scripts/tokens/`).
 
 - How to change a token: `../studio/design/language.md` (workspace repo).
-- Which values were settled and why (Drop's shipped values, the contrast fixes): `../tools/design/MIGRATION.md`.
+- Which values were settled and why (Drop's shipped values, the contrast fixes): `../studio/design/token-adoption.md` (workspace repo).
 - What's in the file and the commands: [README › Design tokens](../README.md#design-tokens).
 
 ## Format and generator
@@ -82,9 +82,25 @@ Generators considered (npm versions checked 2026-11-17):
 One engine gives each app its own colours, so the apps differ but read as one family.
 
 - Goal: palettes that feel designed (not an accent swap), with good blacks in dark.
-- Approved by Jatin on 2026-12-04 (Identity › App palettes 8e, and the plan `studio/plans/app-palettes.md`).
-- Keys uses its palette. The other apps adopt theirs separately.
+- Approved by Jatin on 2026-12-04 (Identity › App palettes 8e).
+- Keys, Drop, Pane and Splito all use theirs.
 - Engine: `scripts/tokens/palette.mjs`.
+
+### Decided with Jatin (2026-12-04)
+
+- **Each app picks an accent hue and a neutral tint.** Surfaces and greys lean slightly toward it, at very low chroma.
+- **Shared by every app:** role names, contrast rules, spacing, type, radii and motion.
+- **Status colours keep their meaning everywhere,** only nudged toward each palette.
+- **Brand colours** (ink, paper, moss, muted) stay the studio's.
+- **Dark grounds at L 0.16** and glowing dark solids for all four apps.
+- **Light page ground:** a whisper off white for Keys and Splito (about `#FDFDFD`), white for Drop and Pane, matching macOS windows.
+
+| App | His choice |
+|---|---|
+| Keys | Copper. Danger and warning at ΔE 9 to 10 from it are accepted |
+| Drop | Moss, with teal for success |
+| Pane | Signal blue |
+| Splito | Its purple. Greys stay near-neutral |
 
 ### Scales
 
@@ -190,13 +206,12 @@ The palette's `$extensions["dev.niduslabs.palette"]` holds:
 
 - `palettes.kit.json` adds the scales, the status hues and distances, and APCA.
 - The App palettes 8 boards' stylesheet, `studio/identity/boards/palettes-v2/proposed.css`, is generated from it by `tools/design/tools/build-palette-boards-css.mjs` (`pnpm build`; `pnpm check` fails when stale).
-- The shared outputs stay moss and byte-identical, so Drop and Pane, which read them, don't change.
+- The shared outputs stay moss. Each app reads its own.
 
 ### Accent tokens
 
-Follow adoption:
-- `app.keys.color.accent` is Keys' copper solid, matched again.
-- `app.pane.color.accent` stays as it is, unmatched, until Pane adopts its palette.
+- `app.keys.color.accent` is matched to Keys' copper solid.
+- `app.pane.color.accent` isn't matched to Pane's palette.
 
 ### Switches
 
