@@ -112,6 +112,7 @@ The studio's logo, icons, social images, store art and design tokens.
 
 - Files: `ThemeTokens.swift`, `tokens.css`, `tokens.ts`, `tokens.kit.json`, `splito.ts`, `palettes.kit.json`, and each app's palette in `<app>/`.
 - Use: generated from `tokens.json` for Swift, the web, React Native and the kit page. Never edit.
+- Each app holds a copy, kept in step by `scripts run tokens` ([Apps' copies](#apps-copies)).
 
 ## App icons
 
@@ -284,6 +285,32 @@ Which outputs get a value (`$extensions["dev.niduslabs.outputs"]`):
   | `app.drop`, `app.shelf`, `app.arca` | `["css", "kit"]` | Those apps' accents, used only by the viewer's Apps home so far |
 
 - **One token can name its own outputs,** replacing its group's list: `app.splito.color.primary` is `["splito", "css", "kit"]`, so the viewer's Apps home can use Splito's violet without the rest of Splito's palette.
+
+### Apps' copies
+
+Each app commits its own copy, so it builds without this repo. `token-consumers.json` lists every copy. One command compares and updates them (`~/.config/scripts/tokens.ts`):
+
+| Command | Does |
+| --- | --- |
+| `scripts run tokens -- status` | Each app: up to date, behind and by which tokens, or edited by hand. `--json` for tools |
+| `scripts run tokens -- diff <app>` | Every value, before and after |
+| `scripts run tokens -- sync <app>` (or `all`) | Updates the copy, runs the app's checks, prints what changed. Never commits |
+
+- `--worktree <name>` uses each repo's `.claude/worktrees/<name>`; `--root <repo>=<path>` names one checkout.
+- Exit codes: 0 up to date, 1 behind or a check failed, 2 wrong usage, 3 needs a person.
+- **The stamp** is the second line of every generated file: `tokens-stamp: source=… body=…` (`scripts/tokens/stamp.mjs`).
+  - `source` is a hash of the token values that file uses. Another app's token doesn't change it.
+  - `body` is a hash of the rest of the file. Each app's own check compares it, so an edit by hand fails there.
+
+**Adding an app**
+1. Give it a palette in `tokens.json` (`app.<name>.palette`), and build.
+2. Add an entry to `consumers` in `token-consumers.json`:
+   - `repo`: its folder, relative to the workspace;
+   - `files`: the file in `dist/tokens/`, and where the app keeps it;
+   - `checks`: the commands `sync` runs afterwards.
+   - A file another script makes goes in `prints` instead: its path, and a command that prints it with a stamp.
+3. Run `scripts run tokens -- sync <name>`.
+4. Copy the hand-edit check into the app: `drop/scripts/check-tokens.sh` for Swift, `keys/scripts/tokens-stamp.test.ts` for TypeScript and CSS. Leave the file out of the app's formatter.
 
 ## Build
 

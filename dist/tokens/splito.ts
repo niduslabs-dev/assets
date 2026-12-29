@@ -1,4 +1,5 @@
 // Generated from tokens.json by scripts/tokens/build.mjs (assets repo). Do not edit.
+// tokens-stamp: source=580d19907260 body=bebfbadc1078
 // Splito's palette (app.splito in tokens.json): mapped keys from its generated palette, the rest hand-set. Copy into apps/mobile/src/theme/.
 
 export const lightPalette = {

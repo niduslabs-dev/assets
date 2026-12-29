@@ -1,4 +1,5 @@
 // Generated from tokens.json by scripts/tokens/build.mjs (assets repo). Do not edit.
+// tokens-stamp: source=99d5d064cd40 body=f2c90a9b4132
 // swift-format-ignore-file
 
 import SwiftUI

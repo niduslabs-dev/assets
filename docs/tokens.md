@@ -48,6 +48,13 @@ Generators considered (npm versions checked 2026-11-17):
 
 - What let Pane drift.
 
+## Stamps and copies (2026-12-29)
+
+- **Copies, not a package.** An app builds without this repo. Swift can't use npm, and a package would need a publish per change.
+- **Two hashes.** `source` covers only the tokens a file uses, so an unrelated token doesn't make an app look behind. `body` lets an app's CI catch an edit by hand without this repo.
+- **`source` leaves descriptions out.** A copy with the same `source` and a different `body` holds the same values.
+- **The command reads values from the files themselves,** so its before and after doesn't depend on the generator being right.
+
 ## Contracts, guide and checks
 
 - **Contracts are YAML,** one file each, checked by a JSON Schema (ajv) and a validator that refuses raw numbers in value fields.

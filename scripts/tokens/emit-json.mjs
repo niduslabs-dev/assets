@@ -1,11 +1,7 @@
 import { GENERATED_NOTE, MODES, cssColour, milliseconds } from './model.mjs';
 
-/**
- * The flat token map the kit page, the contract tools and the board generator
- * read: dotted path to a plain value (numbers in points, durations in
- * milliseconds, colours as CSS strings per mode).
- */
-export function kitJson(tokens) {
+/** Dotted path to a plain value: numbers in points, durations in milliseconds, colours as CSS strings per mode. */
+export function kitEntries(tokens) {
   const out = {};
   for (const token of tokens) {
     const entry = { type: token.type };
@@ -20,7 +16,12 @@ export function kitJson(tokens) {
     if (token.description) entry.description = token.description;
     out[token.path] = entry;
   }
-  return `${JSON.stringify({ $note: GENERATED_NOTE, modes: MODES, tokens: out }, null, 2)}\n`;
+  return out;
+}
+
+/** The flat token map the kit page, the contract tools and the board generator read. */
+export function kitJson(tokens) {
+  return `${JSON.stringify({ $note: GENERATED_NOTE, modes: MODES, tokens: kitEntries(tokens) }, null, 2)}\n`;
 }
 
 /** A non-colour token as the plainest value that keeps its meaning. */

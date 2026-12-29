@@ -9,6 +9,9 @@
  * `scale.neutral.*`) and every `color.role` mapped to a step (`palette.mjs`).
  * Every palette must pass the contrast gate in all four looks, or the build
  * and the check fail.
+ *
+ * Every output carries a stamp (`stamp.mjs`): the version of the tokens it was
+ * built from and a hash of its own text.
  */
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -19,9 +22,10 @@ import { kitJson } from './emit-json.mjs';
 import { palettesJson } from './emit-palettes.mjs';
 import { swiftFile } from './emit-swift.mjs';
 import { typescriptFile } from './emit-ts.mjs';
-import { splitoFile } from './emit-splito.mjs';
+import { splitoFile, splitoTokens } from './emit-splito.mjs';
 import { flatten, rgba, scopedGroups } from './model.mjs';
 import { MODES, STEPS, appGate, checkRoles, gate, generate, isPaletteInput, paletteInputs } from './palette.mjs';
+import { hash, sourceOf, stamped } from './stamp.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const outDir = join(root, 'dist', 'tokens');
@@ -88,6 +92,11 @@ function colourValue({ r, g, b, a }) {
   return value;
 }
 
+/** A palette role's value in each look, as token-file values. */
+function roleModes(palette, role) {
+  return Object.fromEntries(MODES.map((mode) => [mode, colourValue(palette[role][mode])]));
+}
+
 const SCALE_NAMES = { accent: 'its accent', neutral: 'its neutral' };
 /** An app's two scales as colour tokens, `scale.accent.1` to `scale.neutral.12`, a value per look. */
 function scaleTokens(name, scales) {
@@ -111,33 +120,40 @@ function appTokens(name, palette, scales) {
   return [...tokens, ...scaleTokens(name, scales), ...own].map((token) => {
     const role = token.path.startsWith('color.role.') && token.path.slice('color.role.'.length);
     if (!role) return token;
-    const modes = Object.fromEntries(MODES.map((mode) => [mode, colourValue(palette[role][mode])]));
+    const modes = roleModes(palette, role);
     return { ...token, value: modes.light, modes };
   });
 }
 
 const APP_OUTPUTS = {
-  css: (name, t) => [`${name}/tokens.css`, cssFile(t)],
-  ts: (name, t) => [`${name}/tokens.ts`, typescriptFile(t)],
-  swift: (name, t) => [`${name}/ThemeTokens.swift`, swiftFile(t)],
+  css: ['tokens.css', cssFile],
+  ts: ['tokens.ts', typescriptFile],
+  swift: ['ThemeTokens.swift', swiftFile],
 };
 
-const outputs = {
-  'ThemeTokens.swift': swiftFile(tokens),
-  'tokens.css': cssFile(tokensWith('css')),
-  'tokens.ts': typescriptFile(tokens),
-  'tokens.kit.json': kitJson(kitTokens),
-  'palettes.kit.json': palettesJson(palettes),
+const outputs = {};
+const write = (file, text, source) => {
+  outputs[file] = stamped(file, text, source);
 };
+const writeTokens = (file, emit, list) => write(file, emit(list), sourceOf(list));
+
+writeTokens('ThemeTokens.swift', swiftFile, tokens);
+writeTokens('tokens.css', cssFile, tokensWith('css'));
+writeTokens('tokens.ts', typescriptFile, tokens);
+writeTokens('tokens.kit.json', kitJson, kitTokens);
+const palettesText = palettesJson(palettes);
+write('palettes.kit.json', palettesText, hash(palettesText));
 for (const [name, { input, palette, scales }] of Object.entries(palettes)) {
   for (const output of input.outputs) {
     if (output === 'splito') {
-      outputs['splito.ts'] = splitoFile(all, palette, input.roleKeys);
+      const roles = Object.entries(input.roleKeys).map(([key, role]) => ({ path: key, type: 'color', modes: roleModes(palette, role) }));
+      const source = sourceOf([...splitoTokens(all, input.roleKeys), ...roles]);
+      write('splito.ts', splitoFile(all, palette, input.roleKeys), source);
       continue;
     }
     if (!APP_OUTPUTS[output]) throw new Error(`app.${name}.palette: unknown output ${output}`);
-    const [file, text] = APP_OUTPUTS[output](name, appTokens(name, palette, scales));
-    outputs[file] = text;
+    const [file, emit] = APP_OUTPUTS[output];
+    writeTokens(`${name}/${file}`, emit, appTokens(name, palette, scales));
   }
 }
 

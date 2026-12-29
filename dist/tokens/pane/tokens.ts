@@ -1,4 +1,5 @@
 // Generated from tokens.json by scripts/tokens/build.mjs (assets repo). Do not edit.
+// tokens-stamp: source=c7952b58ddf3 body=4de0fa779943
 
 export const tokens = {
   "color": {

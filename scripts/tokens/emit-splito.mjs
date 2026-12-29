@@ -31,13 +31,20 @@ function splitoShadow(value) {
 /** A generated colour (`{r, g, b, a}`, 0 to 1) as a token-file value. */
 const generatedValue = ({ r, g, b, a }) => ({ colorSpace: 'srgb', components: [r, g, b], alpha: a });
 
+/** The hand-set tokens `splito.ts` carries: the ones it reads that its palette doesn't replace. */
+export function splitoTokens(tokens, roleKeys) {
+  const read = ['color.', 'shadow.', 'opacity.disabled', 'font.family'].map((path) => PREFIX + path);
+  return tokens
+    .filter((token) => read.some((path) => token.path.startsWith(path)))
+    .filter((token) => !(token.path.split('.').at(-1) in roleKeys));
+}
+
 function palette(tokens, mode, generated, roleKeys) {
   const fromRoles = Object.entries(roleKeys).map(
     ([name, role]) => `  ${name}: ${JSON.stringify(splitoColour(generatedValue(generated[role][mode])))},`,
   );
-  const handSet = tokens
+  const handSet = splitoTokens(tokens, roleKeys)
     .filter((token) => token.path.startsWith(`${PREFIX}color.`) || token.path.startsWith(`${PREFIX}shadow.`))
-    .filter((token) => !(token.path.split('.').at(-1) in roleKeys))
     .map((token) => {
       const name = token.path.split('.').at(-1);
       const value = token.type === 'color' ? splitoColour(token.modes[mode]) : splitoShadow(token.modes?.[mode] ?? token.value);

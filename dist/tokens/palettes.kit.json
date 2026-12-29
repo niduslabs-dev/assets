@@ -1,4 +1,5 @@
 {
+  "$stamp": "tokens-stamp: source=1ea99964e8c0 body=1ea99964e8c0",
   "$note": "Generated from tokens.json by scripts/tokens/build.mjs (assets repo). Do not edit.",
   "modes": [
     "light",

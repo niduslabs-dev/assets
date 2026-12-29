@@ -1,0 +1,55 @@
+{
+  "$note": "Every place that holds generated tokens, read by `scripts run tokens`. How to add an app: README.md, Design tokens. Repos are relative to the workspace folder; commands run in the repo with ROOT_<REPO> set to each checkout.",
+  "consumers": {
+    "splito": {
+      "repo": "splito",
+      "files": { "splito.ts": "apps/mobile/src/theme/palette.generated.ts" },
+      "checks": ["pnpm turbo run typecheck lint test --filter=mobile"]
+    },
+    "drop": {
+      "repo": "drop",
+      "files": { "drop/ThemeTokens.swift": "Sources/DropApp/Theme/ThemeTokens.swift" },
+      "checks": [".github/scripts/test.sh lint fixtures build test"]
+    },
+    "pane": {
+      "repo": "pane",
+      "files": { "pane/ThemeTokens.swift": "Sources/Pane/Theme/ThemeTokens.swift" },
+      "checks": [".github/scripts/test.sh lint build test"]
+    },
+    "keys": {
+      "repo": "../keys",
+      "files": { "keys/tokens.css": "src/styles/tokens.generated.css" },
+      "checks": ["pnpm check"]
+    },
+    "workspace": {
+      "repo": ".",
+      "files": {
+        "tokens.kit.json": "studio/design/tokens/tokens.kit.json",
+        "tokens.css": "studio/design/tokens/tokens.css",
+        "palettes.kit.json": "studio/design/tokens/palettes.kit.json"
+      },
+      "sync": "cd tools/design && pnpm run build",
+      "checks": ["cd tools/design && pnpm run check && pnpm run test"]
+    },
+    "splito-design-system": {
+      "repo": ".",
+      "reads": "splito",
+      "prints": {
+        "studio/splito/design-system/assets/splito-tokens.css": "node studio/splito/design-system/assets/build-tokens.mjs \"$ROOT_SPLITO\" --print"
+      },
+      "checks": []
+    },
+    "artifacts": {
+      "repo": "artifacts",
+      "reads": "workspace",
+      "prints": {
+        "public/_site/fallback-tokens.css": "ARTIFACTS_DIR=\"$ROOT_WORKSPACE\" pnpm exec tsx scripts/fallback-tokens.ts --print"
+      },
+      "checks": ["ARTIFACTS_DIR=\"$ROOT_WORKSPACE\" pnpm exec vitest run scripts/fallback-tokens.test.ts"]
+    }
+  },
+  "notOnTokens": {
+    "website": "Its pages hold their own colours.",
+    "dashboard": "Holds its own colours in src/styles/index.css."
+  }
+}
