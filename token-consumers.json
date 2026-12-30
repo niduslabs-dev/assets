@@ -57,6 +57,6 @@
     }
   },
   "notOnTokens": {
-    "dashboard": "Holds its own colours in src/styles/index.css."
+    "dashboard": "Has its own colours."
   }
 }
