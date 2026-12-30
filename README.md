@@ -303,14 +303,14 @@ Each app commits its own copy, so it builds without this repo. `token-consumers.
   - `body` is a hash of the rest of the file. Each app's own check compares it, so an edit by hand fails there.
 
 **Adding an app**
-1. Give it a palette in `tokens.json` (`app.<name>.palette`), and build.
+1. Give it a palette in `tokens.json` (`app.<name>.palette`), and build. An app without its own palette takes a shared file instead, as the website does with `tokens.css`.
 2. Add an entry to `consumers` in `token-consumers.json`:
    - `repo`: its folder, relative to the workspace;
    - `files`: the file in `dist/tokens/`, and where the app keeps it;
    - `checks`: the commands `sync` runs afterwards.
    - A file another script makes goes in `prints` instead: its path, and a command that prints it with a stamp.
 3. Run `scripts run tokens -- sync <name>`.
-4. Copy the hand-edit check into the app: `drop/scripts/check-tokens.sh` for Swift, `keys/scripts/tokens-stamp.test.ts` for TypeScript and CSS. Leave the file out of the app's formatter.
+4. Copy the hand-edit check into the app: `drop/scripts/check-tokens.sh` for Swift, `keys/scripts/tokens-stamp.test.ts` or `website/test/tokens.test.js` for TypeScript and CSS. Leave the file out of the app's formatter.
 
 ## Build
 

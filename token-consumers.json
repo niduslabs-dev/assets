@@ -21,6 +21,11 @@
       "files": { "keys/tokens.css": "src/styles/tokens.generated.css" },
       "checks": ["pnpm check"]
     },
+    "website": {
+      "repo": "website",
+      "files": { "tokens.css": "tokens/tokens.generated.css" },
+      "checks": ["pnpm test"]
+    },
     "workspace": {
       "repo": ".",
       "files": {
@@ -49,7 +54,6 @@
     }
   },
   "notOnTokens": {
-    "website": "Its pages hold their own colours.",
     "dashboard": "Holds its own colours in src/styles/index.css."
   }
 }
