@@ -12,6 +12,8 @@
  *
  * Every output carries a stamp (`stamp.mjs`): the version of the tokens it was
  * built from and a hash of its own text.
+ *
+ * A build ends by saving which apps are now behind (`save-status.mjs`).
  */
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -25,6 +27,7 @@ import { typescriptFile } from './emit-ts.mjs';
 import { splitoFile, splitoTokens } from './emit-splito.mjs';
 import { flatten, rgba, scopedGroups } from './model.mjs';
 import { MODES, STEPS, appGate, checkRoles, gate, generate, isPaletteInput, paletteInputs } from './palette.mjs';
+import { saveStatus } from './save-status.mjs';
 import { hash, sourceOf, stamped } from './stamp.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -185,3 +188,4 @@ for (const [name, text] of Object.entries(outputs)) {
 console.log(`${all.length} tokens (${tokens.length} shared); palettes: ${Object.keys(palettes).join(', ')}`);
 if (failures > 0) console.error(`${failures} palette failure(s): fix the inputs in tokens.json.`);
 if (stale > 0 || failures > 0) process.exit(1);
+if (!check) saveStatus(root);

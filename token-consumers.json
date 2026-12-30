@@ -1,5 +1,5 @@
 {
-  "$note": "Every place that holds generated tokens, read by `scripts run tokens`. How to add an app: README.md, Design tokens. Repos are relative to the workspace folder; commands run in the repo with ROOT_<REPO> set to each checkout.",
+  "$note": "Every place that holds generated tokens, read by `scripts run tokens`. How to add an app: README.md, Design tokens. `title` is the name the Tokens page shows, when it isn't the key with a capital; `check` is the app's name in the raw-value check, when it isn't the key. Repos are relative to the workspace folder; commands run in the repo with ROOT_<REPO> set to each checkout.",
   "consumers": {
     "splito": {
       "repo": "splito",
@@ -27,6 +27,8 @@
       "checks": ["pnpm test"]
     },
     "workspace": {
+      "title": "The kit",
+      "check": "kit",
       "repo": ".",
       "files": {
         "tokens.kit.json": "studio/design/tokens/tokens.kit.json",
@@ -37,6 +39,7 @@
       "checks": ["cd tools/design && pnpm run check && pnpm run test"]
     },
     "splito-design-system": {
+      "title": "Splito’s design system",
       "repo": ".",
       "reads": "splito",
       "prints": {

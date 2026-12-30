@@ -296,6 +296,10 @@ Each app commits its own copy, so it builds without this repo. `token-consumers.
 | `scripts run tokens -- diff <app>` | Every value, before and after |
 | `scripts run tokens -- sync <app>` (or `all`) | Updates the copy, runs the app's checks, prints what changed. Never commits |
 
+- **The Tokens page shows how the apps stand** (https://artifacts.niduslabs.dev/design/tokens ). `status` of all apps and `sync` save it in the workspace repo, in `studio/design/tokens/status.json`. Commit it there.
+  - `npm run build:tokens` ends with `status`, so a token change saves which apps it left behind. In a worktree it reads and saves in the worktrees of the same name.
+  - `--no-save` only looks.
+  - `scripts/tokens/version.mjs` says which token values `tokens.json` holds and since when.
 - `--worktree <name>` uses each repo's `.claude/worktrees/<name>`; `--root <repo>=<path>` names one checkout.
 - Exit codes: 0 up to date, 1 behind or a check failed, 2 wrong usage, 3 needs a person.
 - **The stamp** is the second line of every generated file: `tokens-stamp: source=… body=…` (`scripts/tokens/stamp.mjs`).
@@ -307,7 +311,8 @@ Each app commits its own copy, so it builds without this repo. `token-consumers.
 2. Add an entry to `consumers` in `token-consumers.json`:
    - `repo`: its folder, relative to the workspace;
    - `files`: the file in `dist/tokens/`, and where the app keeps it;
-   - `checks`: the commands `sync` runs afterwards.
+   - `checks`: the commands `sync` runs afterwards;
+   - `title`, when the Tokens page should show another name than the key; `check`, when the raw-value check calls it something else.
    - A file another script makes goes in `prints` instead: its path, and a command that prints it with a stamp.
 3. Run `scripts run tokens -- sync <name>`.
 4. Copy the hand-edit check into the app: `drop/scripts/check-tokens.sh` for Swift, `keys/scripts/tokens-stamp.test.ts` or `website/test/tokens.test.js` for TypeScript and CSS. Leave the file out of the app's formatter.
@@ -326,7 +331,7 @@ npm run build
 | `npm run build` | Artwork (`scripts/build.mjs`), the README cards, the icon copies' outputs, tokens, then `icons:check` |
 | `npm run icons:sync` | Copies the icons to every consumer ([Where the icons go](#where-the-icons-go)) |
 | `npm run icons:check` | Checks every copy matches |
-| `npm run build:tokens` | Writes `dist/tokens/`. Fails if a palette misses the contrast gate |
+| `npm run build:tokens` | Writes `dist/tokens/`, then saves which apps are behind. Fails if a palette misses the contrast gate |
 | `npm run check:tokens` | Checks outputs and palettes (below). Run before committing |
 | `npm test` | Palette and icon-copy tests |
 | `npm run render:splito` | Splito's store art (below) |
